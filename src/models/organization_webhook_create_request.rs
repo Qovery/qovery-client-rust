@@ -18,7 +18,7 @@ pub struct OrganizationWebhookCreateRequest {
     /// Set the public HTTP or HTTPS endpoint that will receive the specified events. The target URL must starts with `http://` or `https://`
     #[serde(rename = "target_url")]
     pub target_url: String,
-    /// Make sure you receive a payload to sign the Qovery request with your secret. Qovery will add a HTTP header `Qovery-Signature: <Your Secret>` to every webhook requests sent to your target URL.
+    /// Make sure you receive a payload to sign the Qovery request with your secret. Qovery will add a HTTP header `Qovery-Signature: <Your Secret>` to every webhook requests sent to your target URL. When editing a webhook, send `SECRET_VALUE_UNCHANGED` to keep the existing secret. Only accepted when `target_url` and `kind` are unchanged. Not accepted when creating a webhook.
     #[serde(rename = "target_secret", skip_serializing_if = "Option::is_none")]
     pub target_secret: Option<String>,
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
