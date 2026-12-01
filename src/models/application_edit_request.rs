@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// ApplicationEditRequest : `source` switches the application between an image and a Git repository; the flat fields never do. See `source` for the rules.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ApplicationEditRequest {
     #[serde(rename = "storage", skip_serializing_if = "Option::is_none")]
@@ -23,6 +24,8 @@ pub struct ApplicationEditRequest {
     pub description: Option<String>,
     #[serde(rename = "git_repository", skip_serializing_if = "Option::is_none")]
     pub git_repository: Option<models::ApplicationGitRepositoryRequest>,
+    #[serde(rename = "source", skip_serializing_if = "Option::is_none")]
+    pub source: Option<models::ContainerSourceRequest>,
     #[serde(rename = "build_mode", skip_serializing_if = "Option::is_none")]
     pub build_mode: Option<models::BuildModeEnum>,
     /// The path of the associated Dockerfile
@@ -71,7 +74,7 @@ pub struct ApplicationEditRequest {
     /// optional entrypoint when launching container
     #[serde(rename = "entrypoint", skip_serializing_if = "Option::is_none")]
     pub entrypoint: Option<String>,
-    /// Specify if the application will be automatically updated after receiving a new commit.
+    /// Specify if the application will be automatically updated after receiving a new commit. With an image source, `true` returns 400, unless it equals the stored value: see `source`.
     #[serde(
         rename = "auto_deploy",
         default,
@@ -111,12 +114,14 @@ pub struct ApplicationEditRequest {
 }
 
 impl ApplicationEditRequest {
+    /// `source` switches the application between an image and a Git repository; the flat fields never do. See `source` for the rules.
     pub fn new(healthchecks: models::Healthcheck) -> ApplicationEditRequest {
         ApplicationEditRequest {
             storage: None,
             name: None,
             description: None,
             git_repository: None,
+            source: None,
             build_mode: None,
             dockerfile_path: None,
             cpu: None,

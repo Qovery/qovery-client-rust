@@ -17,7 +17,7 @@ Method | HTTP request | Description
 > models::Status deploy_application(application_id, deploy_request)
 Deploy application
 
-You must provide a git commit id
+- For an application with a Git repository source, send `git_commit_id` to deploy another commit; when not sent, the stored commit is deployed. - For an application with an image source, send `image_tag` to deploy another tag; when not sent, the stored tag is deployed. 
 
 ### Parameters
 

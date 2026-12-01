@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ContainerGitRepositorySourceRequest : The Git repository and the Dockerfile that Qovery builds into the container image. `owner` and `name` are not needed: the repository is read from `url`. They are still accepted, and ignored.
+/// ContainerGitRepositorySourceRequest : The Git repository and the Dockerfile that Qovery builds into the service image. `owner` and `name` are not needed: the repository is read from `url`. They are still accepted, and ignored.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ContainerGitRepositorySourceRequest {
     /// Git repository URL
@@ -47,7 +47,7 @@ pub struct ContainerGitRepositorySourceRequest {
 }
 
 impl ContainerGitRepositorySourceRequest {
-    /// The Git repository and the Dockerfile that Qovery builds into the container image. `owner` and `name` are not needed: the repository is read from `url`. They are still accepted, and ignored.
+    /// The Git repository and the Dockerfile that Qovery builds into the service image. `owner` and `name` are not needed: the repository is read from `url`. They are still accepted, and ignored.
     pub fn new(
         url: String,
         provider: models::GitProviderEnum,

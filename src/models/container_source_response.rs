@@ -11,8 +11,8 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ContainerSourceResponse : Where the container image comes from: - `image`: an image from a container registry; - `git_repository`: a Git repository with a Dockerfile, that Qovery builds.  Only the key of the current source is returned. The other key is omitted, never sent as `null`.  Always returned by API servers that support container sources; absent on older servers.
-/// Where the container image comes from: - `image`: an image from a container registry; - `git_repository`: a Git repository with a Dockerfile, that Qovery builds.  Only the key of the current source is returned. The other key is omitted, never sent as `null`.  Always returned by API servers that support container sources; absent on older servers.
+/// ContainerSourceResponse : Where the image of a container or an application comes from: - `image`: an image from a container registry; - `git_repository`: a Git repository with a Dockerfile, that Qovery builds.  Only the key of the current source is returned. The other key is omitted, never sent as `null`.  Always returned by API servers that support sources for that kind of service; absent on older servers.
+/// Where the image of a container or an application comes from: - `image`: an image from a container registry; - `git_repository`: a Git repository with a Dockerfile, that Qovery builds.  Only the key of the current source is returned. The other key is omitted, never sent as `null`.  Always returned by API servers that support sources for that kind of service; absent on older servers.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ContainerSourceResponse {

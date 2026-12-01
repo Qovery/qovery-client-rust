@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ContainerGitRepositorySourceResponse : The Git repository and the Dockerfile that Qovery builds into the container image.
+/// ContainerGitRepositorySourceResponse : The Git repository and the Dockerfile that Qovery builds into the service image.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ContainerGitRepositorySourceResponse {
     #[serde(rename = "has_access", skip_serializing_if = "Option::is_none")]
@@ -77,7 +77,7 @@ pub struct ContainerGitRepositorySourceResponse {
 }
 
 impl ContainerGitRepositorySourceResponse {
-    /// The Git repository and the Dockerfile that Qovery builds into the container image.
+    /// The Git repository and the Dockerfile that Qovery builds into the service image.
     pub fn new(
         provider: models::GitProviderEnum,
         owner: String,

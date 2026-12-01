@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// Application : `source` says where the application image comes from. `git_repository`, `build_mode`, `dockerfile_path`, `docker_target_build_stage` and `build_settings` are returned only for an application with a Git repository source.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Application {
     #[serde(rename = "id")]
@@ -28,6 +29,8 @@ pub struct Application {
     pub environment: models::ReferenceObject,
     #[serde(rename = "git_repository", skip_serializing_if = "Option::is_none")]
     pub git_repository: Option<models::ApplicationGitRepository>,
+    #[serde(rename = "source", skip_serializing_if = "Option::is_none")]
+    pub source: Option<models::ContainerSourceResponse>,
     #[serde(rename = "build_settings", skip_serializing_if = "Option::is_none")]
     pub build_settings: Option<models::BuildSettings>,
     /// Maximum cpu that can be allocated to the application based on organization cluster configuration. unit is millicores (m). 1000m = 1 cpu
@@ -128,6 +131,7 @@ pub struct Application {
 }
 
 impl Application {
+    /// `source` says where the application image comes from. `git_repository`, `build_mode`, `dockerfile_path`, `docker_target_build_stage` and `build_settings` are returned only for an application with a Git repository source.
     pub fn new(
         id: uuid::Uuid,
         created_at: String,
@@ -145,6 +149,7 @@ impl Application {
             warnings: None,
             environment,
             git_repository: None,
+            source: None,
             build_settings: None,
             maximum_cpu: None,
             maximum_memory: None,

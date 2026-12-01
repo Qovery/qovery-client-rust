@@ -70,7 +70,7 @@ pub enum UninstallApplicationError {
     UnknownValue(serde_json::Value),
 }
 
-/// You must provide a git commit id
+/// - For an application with a Git repository source, send `git_commit_id` to deploy another commit; when not sent, the stored commit is deployed. - For an application with an image source, send `image_tag` to deploy another tag; when not sent, the stored tag is deployed.
 pub async fn deploy_application(
     configuration: &configuration::Configuration,
     application_id: &str,

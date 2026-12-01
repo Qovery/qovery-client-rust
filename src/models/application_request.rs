@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// ApplicationRequest : Send either `git_repository` or `source`: neither, or both, returns 400. See `source` for the rules.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ApplicationRequest {
     #[serde(rename = "storage", skip_serializing_if = "Option::is_none")]
@@ -23,8 +24,10 @@ pub struct ApplicationRequest {
     /// give a description to this application
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    #[serde(rename = "git_repository")]
-    pub git_repository: models::ApplicationGitRepositoryRequest,
+    #[serde(rename = "git_repository", skip_serializing_if = "Option::is_none")]
+    pub git_repository: Option<models::ApplicationGitRepositoryRequest>,
+    #[serde(rename = "source", skip_serializing_if = "Option::is_none")]
+    pub source: Option<models::ContainerSourceRequest>,
     #[serde(rename = "build_mode", skip_serializing_if = "Option::is_none")]
     pub build_mode: Option<models::BuildModeEnum>,
     /// The path of the associated Dockerfile. Only if you are using build_mode = DOCKER
@@ -76,7 +79,7 @@ pub struct ApplicationRequest {
     /// optional entrypoint when launching container
     #[serde(rename = "entrypoint", skip_serializing_if = "Option::is_none")]
     pub entrypoint: Option<String>,
-    /// Specify if the application will be automatically updated after receiving a new commit.
+    /// Specify if the application will be automatically updated after receiving a new commit. With an image source, `true` returns 400, unless it equals the stored value: see `source`.
     #[serde(
         rename = "auto_deploy",
         default,
@@ -116,17 +119,15 @@ pub struct ApplicationRequest {
 }
 
 impl ApplicationRequest {
-    pub fn new(
-        name: String,
-        git_repository: models::ApplicationGitRepositoryRequest,
-        healthchecks: models::Healthcheck,
-    ) -> ApplicationRequest {
+    /// Send either `git_repository` or `source`: neither, or both, returns 400. See `source` for the rules.
+    pub fn new(name: String, healthchecks: models::Healthcheck) -> ApplicationRequest {
         ApplicationRequest {
             storage: None,
             ports: None,
             name,
             description: None,
-            git_repository,
+            git_repository: None,
+            source: None,
             build_mode: None,
             dockerfile_path: None,
             cpu: None,

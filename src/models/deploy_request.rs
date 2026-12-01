@@ -13,13 +13,19 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DeployRequest {
-    /// Commit ID to deploy
-    #[serde(rename = "git_commit_id")]
-    pub git_commit_id: String,
+    /// Commit ID to deploy, for an application with a Git repository source. When not sent, the stored commit is deployed. Sending it for an application with an image source returns 400. An empty value counts as not sent.
+    #[serde(rename = "git_commit_id", skip_serializing_if = "Option::is_none")]
+    pub git_commit_id: Option<String>,
+    /// Image tag to deploy, for an application with an image source. When not sent, the stored tag is deployed. Sending it for an application with a Git repository source returns 400. An empty value counts as not sent.
+    #[serde(rename = "image_tag", skip_serializing_if = "Option::is_none")]
+    pub image_tag: Option<String>,
 }
 
 impl DeployRequest {
-    pub fn new(git_commit_id: String) -> DeployRequest {
-        DeployRequest { git_commit_id }
+    pub fn new() -> DeployRequest {
+        DeployRequest {
+            git_commit_id: None,
+            image_tag: None,
+        }
     }
 }

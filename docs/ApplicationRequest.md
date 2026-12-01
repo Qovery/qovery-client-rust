@@ -8,7 +8,8 @@ Name | Type | Description | Notes
 **ports** | Option<[**Vec<models::ServicePortRequestPortsInner>**](ServicePortRequestPortsInner.md)> |  | [optional]
 **name** | **String** | name is case insensitive | 
 **description** | Option<**String**> | give a description to this application | [optional][default to ]
-**git_repository** | [**models::ApplicationGitRepositoryRequest**](ApplicationGitRepositoryRequest.md) |  | 
+**git_repository** | Option<[**models::ApplicationGitRepositoryRequest**](ApplicationGitRepositoryRequest.md)> |  | [optional]
+**source** | Option<[**models::ContainerSourceRequest**](ContainerSourceRequest.md)> |  | [optional]
 **build_mode** | Option<[**models::BuildModeEnum**](BuildModeEnum.md)> |  | [optional]
 **dockerfile_path** | Option<**String**> | The path of the associated Dockerfile. Only if you are using build_mode = DOCKER | [optional]
 **cpu** | Option<**i32**> | unit is millicores (m). 1000m = 1 cpu | [optional][default to 500]
@@ -21,7 +22,7 @@ Name | Type | Description | Notes
 **auto_preview** | Option<**bool**> | Specify if the environment preview option is activated or not for this application.   If activated, a preview environment will be automatically cloned at each pull request.   If not specified, it takes the value of the `auto_preview` property from the associated environment.  | [optional]
 **arguments** | Option<**Vec<String>**> |  | [optional]
 **entrypoint** | Option<**String**> | optional entrypoint when launching container | [optional]
-**auto_deploy** | Option<**bool**> | Specify if the application will be automatically updated after receiving a new commit. | [optional]
+**auto_deploy** | Option<**bool**> | Specify if the application will be automatically updated after receiving a new commit. With an image source, `true` returns 400, unless it equals the stored value: see `source`.  | [optional]
 **annotations_groups** | Option<[**Vec<models::ServiceAnnotationRequest>**](ServiceAnnotationRequest.md)> |  | [optional]
 **labels_groups** | Option<[**Vec<models::ServiceLabelRequest>**](ServiceLabelRequest.md)> |  | [optional]
 **icon_uri** | Option<**String**> | Icon URI representing the application. | [optional]

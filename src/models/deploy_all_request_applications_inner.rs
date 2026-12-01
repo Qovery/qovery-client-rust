@@ -16,9 +16,12 @@ pub struct DeployAllRequestApplicationsInner {
     /// id of the application to be deployed.
     #[serde(rename = "application_id")]
     pub application_id: uuid::Uuid,
-    /// Commit ID to deploy. Can be empty only if the service has been already deployed (in this case the service version won't be changed)
+    /// Commit ID to deploy. Can be empty only if the service has been already deployed (in this case the service version won't be changed). Ignored for an application with an image source. An empty value counts as not sent.
     #[serde(rename = "git_commit_id", skip_serializing_if = "Option::is_none")]
     pub git_commit_id: Option<String>,
+    /// Image tag to deploy, for an application with an image source. When not sent, the stored tag is deployed. Sending it for an application with a Git repository source returns 400. An empty value counts as not sent.
+    #[serde(rename = "image_tag", skip_serializing_if = "Option::is_none")]
+    pub image_tag: Option<String>,
 }
 
 impl DeployAllRequestApplicationsInner {
@@ -26,6 +29,7 @@ impl DeployAllRequestApplicationsInner {
         DeployAllRequestApplicationsInner {
             application_id,
             git_commit_id: None,
+            image_tag: None,
         }
     }
 }
