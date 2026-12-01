@@ -16,12 +16,20 @@ pub struct MemberRoleUpdateRequest {
     /// specify the git provider user id
     #[serde(rename = "user_id")]
     pub user_id: String,
-    #[serde(rename = "role_id")]
-    pub role_id: uuid::Uuid,
+    /// Deprecated, use `role_ids`. Gives the member this single role, as `role_ids` does with one item. Send exactly one of `role_id` and `role_ids`.
+    #[serde(rename = "role_id", skip_serializing_if = "Option::is_none")]
+    pub role_id: Option<uuid::Uuid>,
+    /// The roles the member holds in the organization from now on. They replace every role the member had. Send exactly one of `role_id` and `role_ids`: sending both or none is a 400. Between 1 and 10 roles, each at most once, an unknown role is a 404. The organization owner cannot be given roles: that is a 400.
+    #[serde(rename = "role_ids", skip_serializing_if = "Option::is_none")]
+    pub role_ids: Option<Vec<uuid::Uuid>>,
 }
 
 impl MemberRoleUpdateRequest {
-    pub fn new(user_id: String, role_id: uuid::Uuid) -> MemberRoleUpdateRequest {
-        MemberRoleUpdateRequest { user_id, role_id }
+    pub fn new(user_id: String) -> MemberRoleUpdateRequest {
+        MemberRoleUpdateRequest {
+            user_id,
+            role_id: None,
+            role_ids: None,
+        }
     }
 }

@@ -1390,6 +1390,8 @@ pub mod member_access_role_updated;
 pub use self::member_access_role_updated::MemberAccessRoleUpdated;
 pub mod member_response_list;
 pub use self::member_response_list::MemberResponseList;
+pub mod member_role;
+pub use self::member_role::MemberRole;
 pub mod member_role_update_request;
 pub use self::member_role_update_request::MemberRoleUpdateRequest;
 pub mod metrics_configuration_managed_by_qovery;

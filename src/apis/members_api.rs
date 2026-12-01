@@ -214,7 +214,7 @@ pub async fn delete_member(
     }
 }
 
-/// Edit an organization member role
+/// Set the roles of a member of the organization with `role_ids`. The list replaces every role the member had in the organization. The organization owner cannot be given roles: ownership only changes through the transfer of ownership endpoint. The rules of the body (exactly one of `role_id` and `role_ids`, number of roles, unknown roles) are described on `MemberRoleUpdateRequest`.
 pub async fn edit_organization_member_role(
     configuration: &configuration::Configuration,
     organization_id: &str,

@@ -35,11 +35,15 @@ pub struct Member {
     pub last_activity_at: Option<String>,
     #[serde(rename = "role", skip_serializing_if = "Option::is_none")]
     pub role: Option<models::InviteMemberRoleEnum>,
-    /// the role linked to the user
+    /// the role linked to the user. It is the name of the first of `roles`, kept for clients that know a single role per member
     #[serde(rename = "role_name", skip_serializing_if = "Option::is_none")]
     pub role_name: Option<String>,
+    /// the id of the role linked to the user. It is the id of the first of `roles`, kept for clients that know a single role per member
     #[serde(rename = "role_id", skip_serializing_if = "Option::is_none")]
     pub role_id: Option<uuid::Uuid>,
+    /// Every role of the member in the organization, the first one first. The organization owner is listed with the owner role alone.
+    #[serde(rename = "roles", skip_serializing_if = "Option::is_none")]
+    pub roles: Option<Vec<models::MemberRole>>,
 }
 
 impl Member {
@@ -56,6 +60,7 @@ impl Member {
             role: None,
             role_name: None,
             role_id: None,
+            roles: None,
         }
     }
 }
