@@ -951,6 +951,13 @@ docs/Route53DnsProviderResponse.md
 docs/Route53StaticCredentialsRequest.md
 docs/Route53StaticCredentialsResponse.md
 docs/RoutingCapabilitiesResponse.md
+docs/RoutingModeMigrationBlocker.md
+docs/RoutingModeMigrationProblemResponse.md
+docs/RoutingModeMigrationResponse.md
+docs/RoutingModeMigrationServiceChange.md
+docs/RoutingModeMigrationServiceType.md
+docs/RoutingModeMigrationUnroutedService.md
+docs/RoutingModeMigrationVariableChange.md
 docs/ScalarArrayItemResponse.md
 docs/ScalarFieldSchemaResponse.md
 docs/ScalewayClusterCredentials.md
@@ -2101,6 +2108,13 @@ src/models/route53_dns_provider_response.rs
 src/models/route53_static_credentials_request.rs
 src/models/route53_static_credentials_response.rs
 src/models/routing_capabilities_response.rs
+src/models/routing_mode_migration_blocker.rs
+src/models/routing_mode_migration_problem_response.rs
+src/models/routing_mode_migration_response.rs
+src/models/routing_mode_migration_service_change.rs
+src/models/routing_mode_migration_service_type.rs
+src/models/routing_mode_migration_unrouted_service.rs
+src/models/routing_mode_migration_variable_change.rs
 src/models/scalar_array_item_response.rs
 src/models/scalar_field_schema_response.rs
 src/models/scaleway_cluster_credentials.rs

@@ -78,6 +78,18 @@ pub enum DeployEnvironmentError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`migrate_environment_routing_mode`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum MigrateEnvironmentRoutingModeError {
+    Status401(),
+    Status403(),
+    Status404(),
+    Status409(models::RoutingModeMigrationProblemResponse),
+    Status500(models::RoutingModeMigrationProblemResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`move_environment_to_project`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -533,6 +545,73 @@ pub async fn deploy_environment(
     } else {
         let content = resp.text().await?;
         let entity: Option<DeployEnvironmentError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
+/// Move the environment from `PER_ROUTER_LISTENER_SET` (one router per service) to `PER_HOSTNAME_LISTENER_SET` (one router for the environment), so several services can share a custom domain by path.  Beta: only organizations enabled by Qovery support can migrate. For the others, the response lists the `BETA_FEATURE_NOT_ENABLED` blocker. Needs the same permission as deploying the environment.  With `dryRun=true`, nothing changes: the response lists the blockers and what the migration would change. Call it first.  Without `dryRun`, the migration is refused with a 409 while any blocker applies. Otherwise it switches the routing mode, updates the services' `HOST_EXTERNAL` and `HOSTS_EXTERNAL` variables to the new hostnames, and queues a deploy of the whole environment. The deploy installs the environment router next to the service routers, then uninstalls the service routers once the new hostnames serve. Until then the old routing keeps serving. Legacy Qovery hostnames listed in `legacy_hostnames` stay served until the service is deleted. There is no reverse migration.
+pub async fn migrate_environment_routing_mode(
+    configuration: &configuration::Configuration,
+    environment_id: &str,
+    dry_run: Option<bool>,
+) -> Result<models::RoutingModeMigrationResponse, Error<MigrateEnvironmentRoutingModeError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_environment_id = environment_id;
+    let p_query_dry_run = dry_run;
+
+    let uri_str = format!(
+        "{}/environment/{environmentId}/routingMode/migrate",
+        configuration.base_path,
+        environmentId = crate::apis::urlencode(p_path_environment_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref param_value) = p_query_dry_run {
+        req_builder = req_builder.query(&[("dryRun", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::RoutingModeMigrationResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::RoutingModeMigrationResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<MigrateEnvironmentRoutingModeError> =
+            serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent {
             status,
             content,

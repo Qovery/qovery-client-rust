@@ -321,6 +321,7 @@ Class | Method | HTTP request | Description
 *EnvironmentActionsApi* | [**delete_selected_services**](docs/EnvironmentActionsApi.md#delete_selected_services) | **POST** /environment/{environmentId}/service/delete | Delete services
 *EnvironmentActionsApi* | [**deploy_all_services**](docs/EnvironmentActionsApi.md#deploy_all_services) | **POST** /environment/{environmentId}/service/deploy | Deploy services
 *EnvironmentActionsApi* | [**deploy_environment**](docs/EnvironmentActionsApi.md#deploy_environment) | **POST** /environment/{environmentId}/deploy | Deploy environment
+*EnvironmentActionsApi* | [**migrate_environment_routing_mode**](docs/EnvironmentActionsApi.md#migrate_environment_routing_mode) | **POST** /environment/{environmentId}/routingMode/migrate | Migrate the environment routing mode
 *EnvironmentActionsApi* | [**move_environment_to_project**](docs/EnvironmentActionsApi.md#move_environment_to_project) | **POST** /environment/{environmentId}/moveToProject/{projectId} | Move environment to another project and start it
 *EnvironmentActionsApi* | [**reboot_services**](docs/EnvironmentActionsApi.md#reboot_services) | **POST** /environment/{environmentId}/service/restart-service | Reboot services
 *EnvironmentActionsApi* | [**redeploy_environment**](docs/EnvironmentActionsApi.md#redeploy_environment) | **POST** /environment/{environmentId}/redeploy | Redeploy environment
@@ -1482,6 +1483,13 @@ Class | Method | HTTP request | Description
  - [Route53StaticCredentialsRequest](docs/Route53StaticCredentialsRequest.md)
  - [Route53StaticCredentialsResponse](docs/Route53StaticCredentialsResponse.md)
  - [RoutingCapabilitiesResponse](docs/RoutingCapabilitiesResponse.md)
+ - [RoutingModeMigrationBlocker](docs/RoutingModeMigrationBlocker.md)
+ - [RoutingModeMigrationProblemResponse](docs/RoutingModeMigrationProblemResponse.md)
+ - [RoutingModeMigrationResponse](docs/RoutingModeMigrationResponse.md)
+ - [RoutingModeMigrationServiceChange](docs/RoutingModeMigrationServiceChange.md)
+ - [RoutingModeMigrationServiceType](docs/RoutingModeMigrationServiceType.md)
+ - [RoutingModeMigrationUnroutedService](docs/RoutingModeMigrationUnroutedService.md)
+ - [RoutingModeMigrationVariableChange](docs/RoutingModeMigrationVariableChange.md)
  - [ScalarArrayItemResponse](docs/ScalarArrayItemResponse.md)
  - [ScalarFieldSchemaResponse](docs/ScalarFieldSchemaResponse.md)
  - [ScalewayClusterCredentials](docs/ScalewayClusterCredentials.md)

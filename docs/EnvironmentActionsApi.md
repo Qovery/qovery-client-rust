@@ -10,6 +10,7 @@ Method | HTTP request | Description
 [**delete_selected_services**](EnvironmentActionsApi.md#delete_selected_services) | **POST** /environment/{environmentId}/service/delete | Delete services
 [**deploy_all_services**](EnvironmentActionsApi.md#deploy_all_services) | **POST** /environment/{environmentId}/service/deploy | Deploy services
 [**deploy_environment**](EnvironmentActionsApi.md#deploy_environment) | **POST** /environment/{environmentId}/deploy | Deploy environment
+[**migrate_environment_routing_mode**](EnvironmentActionsApi.md#migrate_environment_routing_mode) | **POST** /environment/{environmentId}/routingMode/migrate | Migrate the environment routing mode
 [**move_environment_to_project**](EnvironmentActionsApi.md#move_environment_to_project) | **POST** /environment/{environmentId}/moveToProject/{projectId} | Move environment to another project and start it
 [**reboot_services**](EnvironmentActionsApi.md#reboot_services) | **POST** /environment/{environmentId}/service/restart-service | Reboot services
 [**redeploy_environment**](EnvironmentActionsApi.md#redeploy_environment) | **POST** /environment/{environmentId}/redeploy | Redeploy environment
@@ -201,6 +202,37 @@ Name | Type | Description  | Required | Notes
 
 - **Content-Type**: Not defined
 - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## migrate_environment_routing_mode
+
+> models::RoutingModeMigrationResponse migrate_environment_routing_mode(environment_id, dry_run)
+Migrate the environment routing mode
+
+Move the environment from `PER_ROUTER_LISTENER_SET` (one router per service) to `PER_HOSTNAME_LISTENER_SET` (one router for the environment), so several services can share a custom domain by path.  Beta: only organizations enabled by Qovery support can migrate. For the others, the response lists the `BETA_FEATURE_NOT_ENABLED` blocker. Needs the same permission as deploying the environment.  With `dryRun=true`, nothing changes: the response lists the blockers and what the migration would change. Call it first.  Without `dryRun`, the migration is refused with a 409 while any blocker applies. Otherwise it switches the routing mode, updates the services' `HOST_EXTERNAL` and `HOSTS_EXTERNAL` variables to the new hostnames, and queues a deploy of the whole environment. The deploy installs the environment router next to the service routers, then uninstalls the service routers once the new hostnames serve. Until then the old routing keeps serving. Legacy Qovery hostnames listed in `legacy_hostnames` stay served until the service is deleted. There is no reverse migration. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**environment_id** | **uuid::Uuid** | Environment ID | [required] |
+**dry_run** | Option<**bool**> | When `true`, change nothing and return what the migration would do, with its blockers. |  |[default to false]
+
+### Return type
+
+[**models::RoutingModeMigrationResponse**](RoutingModeMigrationResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
