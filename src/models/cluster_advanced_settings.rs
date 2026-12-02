@@ -196,6 +196,12 @@ pub struct ClusterAdvancedSettings {
     /// Select the size of the main load_balancer (only effective for Scaleway)
     #[serde(rename = "load_balancer.size", skip_serializing_if = "Option::is_none")]
     pub load_balancer_size: Option<String>,
+    /// Number of availability zones the cluster nodes run in. A value below 3 is only accepted on non-production AWS EKS clusters with Karpenter, Azure AKS clusters and Scaleway Kapsule clusters. AWS: nodes and NAT gateways run in the first zones of the region. The VPC keeps all its subnets in every zone, so managed databases are not affected; the private subnets of the other zones route through the first zone's NAT gateway. Azure: subnets, NAT gateways and node pools are created in the first zones of the region. Scaleway: node pools are created in the cluster zone first, where the public gateway runs. It can only be set before the first deployment of the cluster. When absent, it defaults to 3, which keeps the current zone layout.
+    #[serde(
+        rename = "cluster.zones_count",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cluster_zones_count: Option<i32>,
     /// Deny public access to any PostgreSQL database
     #[serde(
         rename = "database.postgresql.deny_any_access",
@@ -419,6 +425,7 @@ impl ClusterAdvancedSettings {
             aws_eks_efs_performance_mode: None,
             aws_eks_efs_transition_to_ia: None,
             load_balancer_size: None,
+            cluster_zones_count: None,
             database_postgresql_deny_any_access: None,
             database_postgresql_allowed_cidrs: None,
             database_mysql_deny_any_access: None,
