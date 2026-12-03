@@ -22,6 +22,8 @@ pub enum JobForceEvent {
     Delete,
     #[serde(rename = "CRON")]
     Cron,
+    #[serde(rename = "KEDA")]
+    Keda,
 }
 
 impl std::fmt::Display for JobForceEvent {
@@ -31,6 +33,7 @@ impl std::fmt::Display for JobForceEvent {
             Self::Stop => write!(f, "STOP"),
             Self::Delete => write!(f, "DELETE"),
             Self::Cron => write!(f, "CRON"),
+            Self::Keda => write!(f, "KEDA"),
         }
     }
 }

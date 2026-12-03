@@ -18,6 +18,8 @@ pub enum JobResponse {
     Lifecycle(models::LifecycleJobResponse),
     #[serde(rename = "CRON")]
     Cron(models::CronJobResponse),
+    #[serde(rename = "KEDA")]
+    Keda(models::KedaJobResponse),
 }
 
 impl Default for JobResponse {

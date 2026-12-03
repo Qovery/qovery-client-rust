@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// JobRequestAllOfSchedule : If you want to define a Cron job, only the `cronjob` property must be filled   A Lifecycle job should contain at least one property `on_XXX` among the 3 properties: `on_start`, `on_stop`, `on_delete`
+/// JobRequestAllOfSchedule : If you want to define a Cron job, only the `cronjob` property must be filled   If you want the job to be run by KEDA, one job per pending event of its scalers, only the `keda` property must be filled   A Lifecycle job should contain at least one property `on_XXX` among the 3 properties: `on_start`, `on_stop`, `on_delete`
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct JobRequestAllOfSchedule {
     #[serde(rename = "on_start", skip_serializing_if = "Option::is_none")]
@@ -22,18 +22,21 @@ pub struct JobRequestAllOfSchedule {
     pub on_delete: Option<models::JobRequestAllOfScheduleOnStart>,
     #[serde(rename = "cronjob", skip_serializing_if = "Option::is_none")]
     pub cronjob: Option<models::JobRequestAllOfScheduleCronjob>,
+    #[serde(rename = "keda", skip_serializing_if = "Option::is_none")]
+    pub keda: Option<models::JobKedaScheduleRequest>,
     #[serde(rename = "lifecycle_type", skip_serializing_if = "Option::is_none")]
     pub lifecycle_type: Option<models::JobLifecycleTypeEnum>,
 }
 
 impl JobRequestAllOfSchedule {
-    /// If you want to define a Cron job, only the `cronjob` property must be filled   A Lifecycle job should contain at least one property `on_XXX` among the 3 properties: `on_start`, `on_stop`, `on_delete`
+    /// If you want to define a Cron job, only the `cronjob` property must be filled   If you want the job to be run by KEDA, one job per pending event of its scalers, only the `keda` property must be filled   A Lifecycle job should contain at least one property `on_XXX` among the 3 properties: `on_start`, `on_stop`, `on_delete`
     pub fn new() -> JobRequestAllOfSchedule {
         JobRequestAllOfSchedule {
             on_start: None,
             on_stop: None,
             on_delete: None,
             cronjob: None,
+            keda: None,
             lifecycle_type: None,
         }
     }

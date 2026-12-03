@@ -19,6 +19,8 @@ pub enum JobTypeEnum {
     Lifecycle,
     #[serde(rename = "CRON")]
     Cron,
+    #[serde(rename = "KEDA")]
+    Keda,
 }
 
 impl std::fmt::Display for JobTypeEnum {
@@ -26,6 +28,7 @@ impl std::fmt::Display for JobTypeEnum {
         match self {
             Self::Lifecycle => write!(f, "LIFECYCLE"),
             Self::Cron => write!(f, "CRON"),
+            Self::Keda => write!(f, "KEDA"),
         }
     }
 }

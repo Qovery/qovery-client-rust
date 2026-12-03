@@ -679,6 +679,8 @@ docs/JobDeploymentRestrictionResponse.md
 docs/JobDeploymentRestrictionResponseList.md
 docs/JobEnvironmentVariableApi.md
 docs/JobForceEvent.md
+docs/JobKedaScheduleRequest.md
+docs/JobKedaScheduleResponse.md
 docs/JobLifecycleTypeEnum.md
 docs/JobLifecyleSchedule.md
 docs/JobMainCallsApi.md
@@ -709,6 +711,10 @@ docs/KarpenterNodePoolRequirementOperator.md
 docs/KarpenterStableNodePoolOverride.md
 docs/KedaAutoscalingRequest.md
 docs/KedaAutoscalingResponse.md
+docs/KedaJobResponse.md
+docs/KedaJobResponseAllOfSchedule.md
+docs/KedaJobScalingStrategy.md
+docs/KedaMultipleScalersCalculation.md
 docs/KedaScalerRequest.md
 docs/KedaScalerResponse.md
 docs/KedaScalerRole.md
@@ -1862,6 +1868,8 @@ src/models/job_deployment_restriction_request.rs
 src/models/job_deployment_restriction_response.rs
 src/models/job_deployment_restriction_response_list.rs
 src/models/job_force_event.rs
+src/models/job_keda_schedule_request.rs
+src/models/job_keda_schedule_response.rs
 src/models/job_lifecycle_type_enum.rs
 src/models/job_lifecyle_schedule.rs
 src/models/job_request.rs
@@ -1889,6 +1897,10 @@ src/models/karpenter_node_pool_requirement_operator.rs
 src/models/karpenter_stable_node_pool_override.rs
 src/models/keda_autoscaling_request.rs
 src/models/keda_autoscaling_response.rs
+src/models/keda_job_response.rs
+src/models/keda_job_response_all_of_schedule.rs
+src/models/keda_job_scaling_strategy.rs
+src/models/keda_multiple_scalers_calculation.rs
 src/models/keda_scaler_request.rs
 src/models/keda_scaler_response.rs
 src/models/keda_scaler_role.rs

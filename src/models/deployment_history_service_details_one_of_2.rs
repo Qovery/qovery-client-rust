@@ -63,6 +63,8 @@ pub enum JobType {
     Cron,
     #[serde(rename = "LIFECYCLE")]
     Lifecycle,
+    #[serde(rename = "KEDA")]
+    Keda,
 }
 
 impl Default for JobType {
