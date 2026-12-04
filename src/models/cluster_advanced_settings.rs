@@ -353,6 +353,12 @@ pub struct ClusterAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub envoy_gateway_api_retry_per_try_timeout_seconds: Option<Option<i32>>,
+    /// Offer the hybrid post-quantum TLS key exchange X25519MLKEM768 to clients on the cluster's Envoy Gateway listeners, before X25519 and P-256. When false or absent, only X25519 and P-256 are offered. Available on non-production clusters only: setting it to true on a production cluster is refused with a 400, and a cluster with it set to true can't be made production until it is set back to false. Applies on cluster deploy; environments whose services have several custom domains, a wildcard domain, or more than one public HTTP/gRPC port, with a Qovery-generated certificate, need a redeploy. Changing it makes long-lived connections (WebSocket, gRPC, SSE) on the affected listeners reconnect once. Not available on catalog-managed clusters: the key is not returned and is not kept if sent.
+    #[serde(
+        rename = "envoy.enable_post_quantum_key_exchange",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_enable_post_quantum_key_exchange: Option<bool>,
     /// hpa cpu threshold in percentage
     #[serde(
         rename = "nginx.hpa.cpu_utilization_percentage_threshold",
@@ -450,6 +456,7 @@ impl ClusterAdvancedSettings {
             envoy_gateway_api_retry_retry_on: None,
             envoy_gateway_api_retry_http_status_codes: None,
             envoy_gateway_api_retry_per_try_timeout_seconds: None,
+            envoy_enable_post_quantum_key_exchange: None,
             nginx_hpa_cpu_utilization_percentage_threshold: None,
             nginx_hpa_min_number_instances: None,
             nginx_hpa_max_number_instances: None,
