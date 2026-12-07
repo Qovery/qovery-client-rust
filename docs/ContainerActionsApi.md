@@ -17,7 +17,7 @@ Method | HTTP request | Description
 > models::Status deploy_container(container_id, container_deploy_request)
 Deploy container
 
-For a container with an image source, you must provide a container image tag in `image_tag`. For a container with a Git repository source, you can provide a commit in `git_commit_id`.  Returns 400 when: - `image_tag` is sent for a container with a Git repository source, or `git_commit_id` for a container with an image source. 
+For a container with an image source, you must provide a container image tag in `image_tag`. For a container with a Git repository source, you can provide a commit in `git_commit_id`.  Returns 400 when: - `image_tag` is sent for a container with a Git repository source, or `git_commit_id` for a container with an image source.  Deprecated: use `POST /service/{serviceId}/deploy` (operationId `deployService`), which takes any application, container or job id. 
 
 ### Parameters
 
@@ -76,6 +76,8 @@ Name | Type | Description  | Required | Notes
 > models::Status redeploy_container(container_id)
 Redeploy container
 
+Deprecated: use `POST /service/{serviceId}/redeploy` (operationId `redeployService`), which takes any application, container or job id. 
+
 ### Parameters
 
 
@@ -103,6 +105,8 @@ Name | Type | Description  | Required | Notes
 
 > models::Status stop_container(container_id)
 Stop container
+
+Deprecated: use `POST /service/{serviceId}/stop` (operationId `stopService`), which takes any application, container or job id. 
 
 ### Parameters
 
@@ -132,7 +136,7 @@ Name | Type | Description  | Required | Notes
 > models::Status uninstall_container(container_id, body)
 Uninstall container
 
-Delete the resources of the container but keep Qovery configuration
+Delete the resources of the container but keep Qovery configuration  Deprecated: use `POST /service/{serviceId}/uninstall` (operationId `uninstallService`), which takes any application, container or job id. 
 
 ### Parameters
 

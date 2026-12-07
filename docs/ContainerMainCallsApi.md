@@ -108,6 +108,8 @@ Name | Type | Description  | Required | Notes
 > models::Status get_container_status(container_id)
 Get container status
 
+Deprecated: use `GET /service/{serviceId}/status` (operationId `getServiceStatus`), which takes any application, container or job id. 
+
 ### Parameters
 
 

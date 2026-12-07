@@ -70,7 +70,8 @@ pub enum UninstallContainerError {
     UnknownValue(serde_json::Value),
 }
 
-/// For a container with an image source, you must provide a container image tag in `image_tag`. For a container with a Git repository source, you can provide a commit in `git_commit_id`.  Returns 400 when: - `image_tag` is sent for a container with a Git repository source, or `git_commit_id` for a container with an image source.
+/// For a container with an image source, you must provide a container image tag in `image_tag`. For a container with a Git repository source, you can provide a commit in `git_commit_id`.  Returns 400 when: - `image_tag` is sent for a container with a Git repository source, or `git_commit_id` for a container with an image source.  Deprecated: use `POST /service/{serviceId}/deploy` (operationId `deployService`), which takes any application, container or job id.
+#[deprecated]
 pub async fn deploy_container(
     configuration: &configuration::Configuration,
     container_id: &str,
@@ -194,6 +195,8 @@ pub async fn reboot_container(
     }
 }
 
+/// Deprecated: use `POST /service/{serviceId}/redeploy` (operationId `redeployService`), which takes any application, container or job id.
+#[deprecated]
 pub async fn redeploy_container(
     configuration: &configuration::Configuration,
     container_id: &str,
@@ -254,6 +257,8 @@ pub async fn redeploy_container(
     }
 }
 
+/// Deprecated: use `POST /service/{serviceId}/stop` (operationId `stopService`), which takes any application, container or job id.
+#[deprecated]
 pub async fn stop_container(
     configuration: &configuration::Configuration,
     container_id: &str,
@@ -314,7 +319,8 @@ pub async fn stop_container(
     }
 }
 
-/// Delete the resources of the container but keep Qovery configuration
+/// Delete the resources of the container but keep Qovery configuration  Deprecated: use `POST /service/{serviceId}/uninstall` (operationId `uninstallService`), which takes any application, container or job id.
+#[deprecated]
 pub async fn uninstall_container(
     configuration: &configuration::Configuration,
     container_id: &str,

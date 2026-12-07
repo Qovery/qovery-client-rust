@@ -126,7 +126,8 @@ pub async fn clean_failed_job(
     }
 }
 
-/// You must provide a git commit id or an image tag depending on the source location of your code (git vs image repository).
+/// You must provide a git commit id or an image tag depending on the source location of your code (git vs image repository).  Deprecated: use `POST /service/{serviceId}/deploy` (operationId `deployService`), which takes any application, container or job id.
+#[deprecated]
 pub async fn deploy_job(
     configuration: &configuration::Configuration,
     job_id: &str,
@@ -195,6 +196,8 @@ pub async fn deploy_job(
     }
 }
 
+/// Deprecated: use `POST /service/{serviceId}/redeploy` (operationId `redeployService`), which takes any application, container or job id.
+#[deprecated]
 pub async fn redeploy_job(
     configuration: &configuration::Configuration,
     job_id: &str,
@@ -260,6 +263,8 @@ pub async fn redeploy_job(
     }
 }
 
+/// Deprecated: use `POST /service/{serviceId}/stop` (operationId `stopService`), which takes any application, container or job id.
+#[deprecated]
 pub async fn stop_job(
     configuration: &configuration::Configuration,
     job_id: &str,
@@ -320,7 +325,8 @@ pub async fn stop_job(
     }
 }
 
-/// Delete the resources of the job but keep Qovery configuration
+/// Delete the resources of the job but keep Qovery configuration  Deprecated: use `POST /service/{serviceId}/uninstall` (operationId `uninstallService`), which takes any application, container or job id.
+#[deprecated]
 pub async fn uninstall_job(
     configuration: &configuration::Configuration,
     job_id: &str,

@@ -17,7 +17,7 @@ Method | HTTP request | Description
 > models::Status deploy_application(application_id, deploy_request)
 Deploy application
 
-- For an application with a Git repository source, send `git_commit_id` to deploy another commit; when not sent, the stored commit is deployed. - For an application with an image source, send `image_tag` to deploy another tag; when not sent, the stored tag is deployed. 
+- For an application with a Git repository source, send `git_commit_id` to deploy another commit; when not sent, the stored commit is deployed. - For an application with an image source, send `image_tag` to deploy another tag; when not sent, the stored tag is deployed.  Deprecated: use `POST /service/{serviceId}/deploy` (operationId `deployService`), which takes any application, container or job id. 
 
 ### Parameters
 
@@ -76,6 +76,8 @@ Name | Type | Description  | Required | Notes
 > models::Status redeploy_application(application_id)
 Redeploy application
 
+Deprecated: use `POST /service/{serviceId}/redeploy` (operationId `redeployService`), which takes any application, container or job id. 
+
 ### Parameters
 
 
@@ -103,6 +105,8 @@ Name | Type | Description  | Required | Notes
 
 > models::Status stop_application(application_id)
 Stop application
+
+Deprecated: use `POST /service/{serviceId}/stop` (operationId `stopService`), which takes any application, container or job id. 
 
 ### Parameters
 
@@ -132,7 +136,7 @@ Name | Type | Description  | Required | Notes
 > models::Status uninstall_application(application_id, body)
 Uninstall application
 
-Delete the resources of an application but keep the Qovery config. 
+Delete the resources of an application but keep the Qovery config.  Deprecated: use `POST /service/{serviceId}/uninstall` (operationId `uninstallService`), which takes any application, container or job id. 
 
 ### Parameters
 

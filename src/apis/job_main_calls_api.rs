@@ -240,6 +240,8 @@ pub async fn get_job(
     }
 }
 
+/// Deprecated: use `GET /service/{serviceId}/status` (operationId `getServiceStatus`), which takes any application, container or job id.
+#[deprecated]
 pub async fn get_job_status(
     configuration: &configuration::Configuration,
     job_id: &str,

@@ -107,6 +107,8 @@ Name | Type | Description  | Required | Notes
 > models::Status get_job_status(job_id)
 Get job status
 
+Deprecated: use `GET /service/{serviceId}/status` (operationId `getServiceStatus`), which takes any application, container or job id. 
+
 ### Parameters
 
 

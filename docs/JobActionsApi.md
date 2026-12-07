@@ -45,7 +45,7 @@ Name | Type | Description  | Required | Notes
 > models::Status deploy_job(job_id, force_event, job_deploy_request)
 Deploy job
 
-You must provide a git commit id or an image tag depending on the source location of your code (git vs image repository).
+You must provide a git commit id or an image tag depending on the source location of your code (git vs image repository).  Deprecated: use `POST /service/{serviceId}/deploy` (operationId `deployService`), which takes any application, container or job id. 
 
 ### Parameters
 
@@ -77,6 +77,8 @@ Name | Type | Description  | Required | Notes
 > models::Status redeploy_job(job_id, force_event)
 Redeploy job
 
+Deprecated: use `POST /service/{serviceId}/redeploy` (operationId `redeployService`), which takes any application, container or job id. 
+
 ### Parameters
 
 
@@ -106,6 +108,8 @@ Name | Type | Description  | Required | Notes
 > models::Status stop_job(job_id)
 Stop job
 
+Deprecated: use `POST /service/{serviceId}/stop` (operationId `stopService`), which takes any application, container or job id. 
+
 ### Parameters
 
 
@@ -134,7 +138,7 @@ Name | Type | Description  | Required | Notes
 > models::Status uninstall_job(job_id, body)
 Uninstall job
 
-Delete the resources of the job but keep Qovery configuration
+Delete the resources of the job but keep Qovery configuration  Deprecated: use `POST /service/{serviceId}/uninstall` (operationId `uninstallService`), which takes any application, container or job id. 
 
 ### Parameters
 

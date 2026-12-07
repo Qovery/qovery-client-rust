@@ -70,7 +70,8 @@ pub enum UninstallApplicationError {
     UnknownValue(serde_json::Value),
 }
 
-/// - For an application with a Git repository source, send `git_commit_id` to deploy another commit; when not sent, the stored commit is deployed. - For an application with an image source, send `image_tag` to deploy another tag; when not sent, the stored tag is deployed.
+/// - For an application with a Git repository source, send `git_commit_id` to deploy another commit; when not sent, the stored commit is deployed. - For an application with an image source, send `image_tag` to deploy another tag; when not sent, the stored tag is deployed.  Deprecated: use `POST /service/{serviceId}/deploy` (operationId `deployService`), which takes any application, container or job id.
+#[deprecated]
 pub async fn deploy_application(
     configuration: &configuration::Configuration,
     application_id: &str,
@@ -194,6 +195,8 @@ pub async fn reboot_application(
     }
 }
 
+/// Deprecated: use `POST /service/{serviceId}/redeploy` (operationId `redeployService`), which takes any application, container or job id.
+#[deprecated]
 pub async fn redeploy_application(
     configuration: &configuration::Configuration,
     application_id: &str,
@@ -254,6 +257,8 @@ pub async fn redeploy_application(
     }
 }
 
+/// Deprecated: use `POST /service/{serviceId}/stop` (operationId `stopService`), which takes any application, container or job id.
+#[deprecated]
 pub async fn stop_application(
     configuration: &configuration::Configuration,
     application_id: &str,
@@ -314,7 +319,8 @@ pub async fn stop_application(
     }
 }
 
-/// Delete the resources of an application but keep the Qovery config.
+/// Delete the resources of an application but keep the Qovery config.  Deprecated: use `POST /service/{serviceId}/uninstall` (operationId `uninstallService`), which takes any application, container or job id.
+#[deprecated]
 pub async fn uninstall_application(
     configuration: &configuration::Configuration,
     application_id: &str,

@@ -584,10 +584,15 @@ Class | Method | HTTP request | Description
 *SecretManagerAccessApi* | [**list_upstream_secrets_from_secret_provider**](docs/SecretManagerAccessApi.md#list_upstream_secrets_from_secret_provider) | **GET** /secretManagerAccess/{secretManagerAccessId}/secrets | List upstream secrets from secret provider
 *ServiceMainCallsApi* | [**create_service_deployment_restriction**](docs/ServiceMainCallsApi.md#create_service_deployment_restriction) | **POST** /service/{serviceId}/deploymentRestriction | Create a service deployment restriction
 *ServiceMainCallsApi* | [**delete_service_deployment_restriction**](docs/ServiceMainCallsApi.md#delete_service_deployment_restriction) | **DELETE** /service/{serviceId}/deploymentRestriction/{deploymentRestrictionId} | Delete a service deployment restriction
+*ServiceMainCallsApi* | [**deploy_service**](docs/ServiceMainCallsApi.md#deploy_service) | **POST** /service/{serviceId}/deploy | Deploy service
 *ServiceMainCallsApi* | [**edit_service_deployment_restriction**](docs/ServiceMainCallsApi.md#edit_service_deployment_restriction) | **PUT** /service/{serviceId}/deploymentRestriction/{deploymentRestrictionId} | Edit a service deployment restriction
 *ServiceMainCallsApi* | [**get_service_git_webhook_status**](docs/ServiceMainCallsApi.md#get_service_git_webhook_status) | **GET** /service/{serviceId}/gitWebhookStatus | Get git webhook status for a service
+*ServiceMainCallsApi* | [**get_service_status**](docs/ServiceMainCallsApi.md#get_service_status) | **GET** /service/{serviceId}/status | Get service status
 *ServiceMainCallsApi* | [**list_service_deployment_restrictions**](docs/ServiceMainCallsApi.md#list_service_deployment_restrictions) | **GET** /service/{serviceId}/deploymentRestriction | List service deployment restrictions
+*ServiceMainCallsApi* | [**redeploy_service**](docs/ServiceMainCallsApi.md#redeploy_service) | **POST** /service/{serviceId}/redeploy | Redeploy service
+*ServiceMainCallsApi* | [**stop_service**](docs/ServiceMainCallsApi.md#stop_service) | **POST** /service/{serviceId}/stop | Stop service
 *ServiceMainCallsApi* | [**sync_service_git_webhook**](docs/ServiceMainCallsApi.md#sync_service_git_webhook) | **POST** /service/{serviceId}/gitWebhook/sync | Synchronize git webhook for a service
+*ServiceMainCallsApi* | [**uninstall_service**](docs/ServiceMainCallsApi.md#uninstall_service) | **POST** /service/{serviceId}/uninstall | Uninstall service
 *ServiceStatusApi* | [**get_ingress_deployment_status**](docs/ServiceStatusApi.md#get_ingress_deployment_status) | **GET** /{serviceType}/{serviceId}/ingressDeploymentStatus | Get Ingress Deployment Status By Service
 *SkillPresetsApi* | [**create_skill_preset**](docs/SkillPresetsApi.md#create_skill_preset) | **POST** /organization/{organizationId}/skillPreset | Create a skill preset
 *SkillPresetsApi* | [**delete_skill_preset**](docs/SkillPresetsApi.md#delete_skill_preset) | **DELETE** /skillPreset/{skillPresetId} | Delete a skill preset
