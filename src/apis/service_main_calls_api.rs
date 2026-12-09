@@ -13,10 +13,34 @@ use crate::{apis::ResponseContent, models};
 use reqwest;
 use serde::{de::Error as _, Deserialize, Serialize};
 
+/// struct for typed errors of method [`create_service`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateServiceError {
+    Status400(),
+    Status401(),
+    Status403(),
+    Status404(),
+    Status409(),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_service_deployment_restriction`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateServiceDeploymentRestrictionError {
+    Status400(),
+    Status401(),
+    Status403(),
+    Status404(),
+    Status409(),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`delete_service`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteServiceError {
     Status400(),
     Status401(),
     Status403(),
@@ -48,6 +72,18 @@ pub enum DeployServiceError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`edit_service`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum EditServiceError {
+    Status400(),
+    Status401(),
+    Status403(),
+    Status404(),
+    Status409(),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`edit_service_deployment_restriction`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -57,6 +93,17 @@ pub enum EditServiceDeploymentRestrictionError {
     Status403(),
     Status404(),
     Status409(),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_service`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetServiceError {
+    Status400(),
+    Status401(),
+    Status403(),
+    Status404(),
     UnknownValue(serde_json::Value),
 }
 
@@ -75,6 +122,17 @@ pub enum GetServiceGitWebhookStatusError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetServiceStatusError {
+    Status400(),
+    Status401(),
+    Status403(),
+    Status404(),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_project_services`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListProjectServicesError {
     Status400(),
     Status401(),
     Status403(),
@@ -142,6 +200,70 @@ pub enum UninstallServiceError {
     UnknownValue(serde_json::Value),
 }
 
+/// Creates a service of the given `kind` in the project. Only `BUILD` is served for now. Applications, containers, jobs and the other kinds keep their own create routes, such as `POST /environment/{environmentId}/application`.  Requires MANAGER role on every environment type of the project, and ENV_CREATOR role on the cluster `cluster_id`.  A Build belongs to the project and to no environment. Its home cluster `cluster_id` is set here and never changes: Qovery pushes the Build's images to that cluster's registry. Its build arguments are the variables with `variable_scope` `BUILD` and the Build's id as `variable_parent_id` (`POST /variable`).  The repository, its token, the branch, the Dockerfile and the build settings go through the same checks, with the same errors, as a container created from a Git repository with `POST /environment/{environmentId}/container`. Nothing is created when a check fails.  Returns 400 when: - `kind` is not `BUILD`; - `cluster_id` is not a cluster of the project's organization. An unknown cluster and a cluster of another organization get the same answer, before any role or setting of the cluster is checked; - `cluster_id` names a cluster with no build registry; - `cluster_id` names a cluster whose engine runs client side or is self-managed: a Build's home cluster needs an engine that Qovery runs.
+pub async fn create_service(
+    configuration: &configuration::Configuration,
+    project_id: &str,
+    body: Option<models::BuildRequest>,
+) -> Result<models::BuildResponse, Error<CreateServiceError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_project_id = project_id;
+    let p_body_body = body;
+
+    let uri_str = format!(
+        "{}/project/{projectId}/service",
+        configuration.base_path,
+        projectId = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_body_body);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::BuildResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::BuildResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<CreateServiceError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
 /// Creates a deployment restriction on a service. Works for applications, jobs, Helm, Terraform and containers. Restrictions filter which pushes to the source branch deploy the service, by changed file path.  Returns 400 when the service cannot have restrictions: a job or container with an image source, a Helm or Terraform service not using a Git repository, or a kind without restrictions: a database or an agentic workflow.
 pub async fn create_service_deployment_restriction(
     configuration: &configuration::Configuration,
@@ -202,6 +324,56 @@ pub async fn create_service_deployment_restriction(
         let content = resp.text().await?;
         let entity: Option<CreateServiceDeploymentRestrictionError> =
             serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
+/// Deletes a service from its id alone. Only Builds are served for now. Requires MANAGER role on every environment type of the service's project. Deleting a Build also deletes its variables, its Git repository link and its build settings. A Build that an application, a container or a job still uses can't be deleted.  Returns 400 when the service is of another kind: delete it with the route of its kind. The kind is checked after the caller's access: a service the caller can't access answers 403 or 404, whatever its kind.
+pub async fn delete_service(
+    configuration: &configuration::Configuration,
+    service_id: &str,
+) -> Result<(), Error<DeleteServiceError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_service_id = service_id;
+
+    let uri_str = format!(
+        "{}/service/{serviceId}",
+        configuration.base_path,
+        serviceId = crate::apis::urlencode(p_path_service_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(reqwest::Method::DELETE, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        Ok(())
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<DeleteServiceError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent {
             status,
             content,
@@ -333,6 +505,68 @@ pub async fn deploy_service(
     }
 }
 
+/// Edits a service from its id alone. Only Builds are served for now, and `kind` must be the service's kind. Requires MANAGER role on every environment type of the service's project.  On a Build, the body replaces the stored name and Git repository. The repository, its token, the branch, the Dockerfile and the build settings go through the same checks as on create. The home cluster `cluster_id` is read-only: the body has none, and a `cluster_id` sent anyway is ignored.  Returns 400 when the service is of another kind, or when `kind` is not the service's kind. The kind is checked after the caller's access: a service the caller can't access answers 403 or 404, whatever its kind.
+pub async fn edit_service(
+    configuration: &configuration::Configuration,
+    service_id: &str,
+    body: Option<models::BuildEditRequest>,
+) -> Result<models::BuildResponse, Error<EditServiceError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_service_id = service_id;
+    let p_body_body = body;
+
+    let uri_str = format!(
+        "{}/service/{serviceId}",
+        configuration.base_path,
+        serviceId = crate::apis::urlencode(p_path_service_id)
+    );
+    let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_body_body);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::BuildResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::BuildResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<EditServiceError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
 /// Edits a deployment restriction of a service. Works for applications, jobs, Helm, Terraform and containers.  Returns 400 when the service is a container with an image source, or a kind that cannot have deployment restrictions: a database or an agentic workflow.
 pub async fn edit_service_deployment_restriction(
     configuration: &configuration::Configuration,
@@ -394,6 +628,65 @@ pub async fn edit_service_deployment_restriction(
         let content = resp.text().await?;
         let entity: Option<EditServiceDeploymentRestrictionError> =
             serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
+/// Returns a service from its id alone, with its `kind`. Only Builds are served for now. Requires VIEWER role on the service's project.  Returns 400 when the service is of another kind, such as an application, a container or a job: get it with the route of its kind. The kind is checked after the caller's access: a service the caller can't access answers 403 or 404, whatever its kind.
+pub async fn get_service(
+    configuration: &configuration::Configuration,
+    service_id: &str,
+) -> Result<models::BuildResponse, Error<GetServiceError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_service_id = service_id;
+
+    let uri_str = format!(
+        "{}/service/{serviceId}",
+        configuration.base_path,
+        serviceId = crate::apis::urlencode(p_path_service_id)
+    );
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::BuildResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::BuildResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetServiceError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent {
             status,
             content,
@@ -512,6 +805,86 @@ pub async fn get_service_status(
     } else {
         let content = resp.text().await?;
         let entity: Option<GetServiceStatusError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
+/// Lists the services of a project that the generic service routes serve, with their `kind`. Only Builds are served for now. Requires VIEWER role on the project.  Applications, containers, jobs and the other kinds are not listed here: list them per environment with `GET /environment/{environmentId}/services`, which never lists a Build.
+pub async fn list_project_services(
+    configuration: &configuration::Configuration,
+    project_id: &str,
+    kind: Option<Vec<models::ServiceKindEnum>>,
+) -> Result<models::ServiceResponseList, Error<ListProjectServicesError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_project_id = project_id;
+    let p_query_kind = kind;
+
+    let uri_str = format!(
+        "{}/project/{projectId}/service",
+        configuration.base_path,
+        projectId = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_kind {
+        req_builder = match "multi" {
+            "multi" => req_builder.query(
+                &param_value
+                    .into_iter()
+                    .map(|p| ("kind".to_owned(), p.to_string()))
+                    .collect::<Vec<(std::string::String, std::string::String)>>(),
+            ),
+            _ => req_builder.query(&[(
+                "kind",
+                &param_value
+                    .into_iter()
+                    .map(|p| p.to_string())
+                    .collect::<Vec<String>>()
+                    .join(",")
+                    .to_string(),
+            )]),
+        };
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ServiceResponseList`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ServiceResponseList`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ListProjectServicesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent {
             status,
             content,

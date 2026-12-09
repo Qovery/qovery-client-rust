@@ -11,7 +11,8 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-///
+/// ApiVariableScopeEnum : Where a variable is attached.  `BUILD`: the variables of a Build, with the Build's id as `variable_parent_id`. They are build arguments only: they go to the Build's image build, are never inherited by another service, and are never listed with another scope. `GET /variable` with scope `BUILD` lists the Build's variables and those of its project, never those of an environment.  A Build variable is a plain value or a secret: a file (`mount_path`) or an external secret (`secret_manager_access_id`) returns 400. Creating, editing or deleting one requires DEPLOYER role on every environment type of the project.  A build argument that a `RUN` instruction uses stays in the image history: anyone who can pull the image can read it, a secret value included. Read a secret with `RUN --mount=type=secret,id=<NAME>` instead, where `<NAME>` is the variable's key: the image does not keep it.
+/// Where a variable is attached.  `BUILD`: the variables of a Build, with the Build's id as `variable_parent_id`. They are build arguments only: they go to the Build's image build, are never inherited by another service, and are never listed with another scope. `GET /variable` with scope `BUILD` lists the Build's variables and those of its project, never those of an environment.  A Build variable is a plain value or a secret: a file (`mount_path`) or an external secret (`secret_manager_access_id`) returns 400. Creating, editing or deleting one requires DEPLOYER role on every environment type of the project.  A build argument that a `RUN` instruction uses stays in the image history: anyone who can pull the image can read it, a secret value included. Read a secret with `RUN --mount=type=secret,id=<NAME>` instead, where `<NAME>` is the variable's key: the image does not keep it.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum ApiVariableScopeEnum {
     #[serde(rename = "APPLICATION")]
@@ -32,6 +33,8 @@ pub enum ApiVariableScopeEnum {
     Terraform,
     #[serde(rename = "AGENTIC_WORKFLOW")]
     AgenticWorkflow,
+    #[serde(rename = "BUILD")]
+    Build,
 }
 
 impl std::fmt::Display for ApiVariableScopeEnum {
@@ -46,6 +49,7 @@ impl std::fmt::Display for ApiVariableScopeEnum {
             Self::Helm => write!(f, "HELM"),
             Self::Terraform => write!(f, "TERRAFORM"),
             Self::AgenticWorkflow => write!(f, "AGENTIC_WORKFLOW"),
+            Self::Build => write!(f, "BUILD"),
         }
     }
 }
