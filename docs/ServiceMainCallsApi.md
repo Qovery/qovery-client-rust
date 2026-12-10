@@ -4,6 +4,7 @@ All URIs are relative to *https://api.qovery.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**create_pod_access_credential**](ServiceMainCallsApi.md#create_pod_access_credential) | **POST** /service/{serviceId}/podAccessCredential | Create a pod access credential
 [**create_service**](ServiceMainCallsApi.md#create_service) | **POST** /project/{projectId}/service | Create a service
 [**create_service_deployment_restriction**](ServiceMainCallsApi.md#create_service_deployment_restriction) | **POST** /service/{serviceId}/deploymentRestriction | Create a service deployment restriction
 [**delete_service**](ServiceMainCallsApi.md#delete_service) | **DELETE** /service/{serviceId} | Delete service
@@ -21,6 +22,37 @@ Method | HTTP request | Description
 [**sync_service_git_webhook**](ServiceMainCallsApi.md#sync_service_git_webhook) | **POST** /service/{serviceId}/gitWebhook/sync | Synchronize git webhook for a service
 [**uninstall_service**](ServiceMainCallsApi.md#uninstall_service) | **POST** /service/{serviceId}/uninstall | Uninstall service
 
+
+
+## create_pod_access_credential
+
+> models::PodAccessCredentialResponse create_pod_access_credential(service_id, pod_access_credential_request)
+Create a pod access credential
+
+Returns a credential for one action, a shell or a port-forward, on one pod of an application or a container, valid until `expires_at` (at most 1 hour). The response also holds the cluster's Kubernetes API URL and CA, so the client connects to the pod through the cluster's API instead of the Qovery relay. `qovery shell --direct` and `qovery port-forward --direct` use it. Ask for a new credential for each connection; never reuse one.  Requires the shell right for `SHELL`, or the port-forward right for `PORT_FORWARD`, on the service's environment: the same check as the relay. Every credential issued and every permission denial (403) is written to the audit log before the answer. A 409 or a 429 grants nothing: it is counted and logged, not audited.  Works for applications and containers, on managed AWS EKS clusters, not catalog-managed, on Kubernetes 1.30 or later with the cluster advanced setting `k8s.api.pod_access.enabled`. Anything else answers 409 with a `reason`.  Limits of a credential: - it is pinned to the pod's name, not to one instance of the pod: a StatefulSet pod recreated under the same name stays reachable until `expires_at`; - right after the issue, the cluster can refuse a connection for up to 3 seconds, until every API server knows the credential's pod: retry within that time; - removing the caller's role in Qovery doesn't revoke a credential already issued; - a connection already open stays open after a role removal and after `expires_at`, until the client closes it or the pod stops: clients close it at `expires_at`.  Any answer other than 201, 401 or 403 means \"use the Qovery relay and print why\": a 409 with any `reason`, one the client doesn't know included, a 404, a 429 or a 500. On `agent_timeout` and `agent_error`, a client may first retry with backoff, then use the relay.  Returns 400 when `action` is missing or unknown, when `pod_name` is not a DNS-1123 subdomain of at most 253 characters, or when `container_name` is not a DNS-1123 label of at most 63 characters.  Policy api tokens: a policy that refuses requests by path must also cover `/service/{serviceId}/...`, or test the service kind in `input.qovery_metadata.service_type`. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**service_id** | **uuid::Uuid** | Service ID of an application/job/container/database | [required] |
+**pod_access_credential_request** | [**PodAccessCredentialRequest**](PodAccessCredentialRequest.md) |  | [required] |
+
+### Return type
+
+[**models::PodAccessCredentialResponse**](PodAccessCredentialResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## create_service

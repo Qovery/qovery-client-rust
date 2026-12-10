@@ -13,6 +13,19 @@ use crate::{apis::ResponseContent, models};
 use reqwest;
 use serde::{de::Error as _, Deserialize, Serialize};
 
+/// struct for typed errors of method [`create_pod_access_credential`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreatePodAccessCredentialError {
+    Status400(),
+    Status401(),
+    Status403(),
+    Status404(),
+    Status409(models::PodAccessCredentialErrorResponse),
+    Status429(models::PodAccessCredentialErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_service`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -198,6 +211,70 @@ pub enum UninstallServiceError {
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
+}
+
+/// Returns a credential for one action, a shell or a port-forward, on one pod of an application or a container, valid until `expires_at` (at most 1 hour). The response also holds the cluster's Kubernetes API URL and CA, so the client connects to the pod through the cluster's API instead of the Qovery relay. `qovery shell --direct` and `qovery port-forward --direct` use it. Ask for a new credential for each connection; never reuse one.  Requires the shell right for `SHELL`, or the port-forward right for `PORT_FORWARD`, on the service's environment: the same check as the relay. Every credential issued and every permission denial (403) is written to the audit log before the answer. A 409 or a 429 grants nothing: it is counted and logged, not audited.  Works for applications and containers, on managed AWS EKS clusters, not catalog-managed, on Kubernetes 1.30 or later with the cluster advanced setting `k8s.api.pod_access.enabled`. Anything else answers 409 with a `reason`.  Limits of a credential: - it is pinned to the pod's name, not to one instance of the pod: a StatefulSet pod recreated under the same name stays reachable until `expires_at`; - right after the issue, the cluster can refuse a connection for up to 3 seconds, until every API server knows the credential's pod: retry within that time; - removing the caller's role in Qovery doesn't revoke a credential already issued; - a connection already open stays open after a role removal and after `expires_at`, until the client closes it or the pod stops: clients close it at `expires_at`.  Any answer other than 201, 401 or 403 means \"use the Qovery relay and print why\": a 409 with any `reason`, one the client doesn't know included, a 404, a 429 or a 500. On `agent_timeout` and `agent_error`, a client may first retry with backoff, then use the relay.  Returns 400 when `action` is missing or unknown, when `pod_name` is not a DNS-1123 subdomain of at most 253 characters, or when `container_name` is not a DNS-1123 label of at most 63 characters.  Policy api tokens: a policy that refuses requests by path must also cover `/service/{serviceId}/...`, or test the service kind in `input.qovery_metadata.service_type`.
+pub async fn create_pod_access_credential(
+    configuration: &configuration::Configuration,
+    service_id: &str,
+    pod_access_credential_request: models::PodAccessCredentialRequest,
+) -> Result<models::PodAccessCredentialResponse, Error<CreatePodAccessCredentialError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_service_id = service_id;
+    let p_body_pod_access_credential_request = pod_access_credential_request;
+
+    let uri_str = format!(
+        "{}/service/{serviceId}/podAccessCredential",
+        configuration.base_path,
+        serviceId = crate::apis::urlencode(p_path_service_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_body_pod_access_credential_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PodAccessCredentialResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PodAccessCredentialResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<CreatePodAccessCredentialError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
 }
 
 /// Creates a service of the given `kind` in the project. Only `BUILD` is served for now. Applications, containers, jobs and the other kinds keep their own create routes, such as `POST /environment/{environmentId}/application`.  Requires MANAGER role on every environment type of the project, and ENV_CREATOR role on the cluster `cluster_id`.  A Build belongs to the project and to no environment. Its home cluster `cluster_id` is set here and never changes: Qovery pushes the Build's images to that cluster's registry. Its build arguments are the variables with `variable_scope` `BUILD` and the Build's id as `variable_parent_id` (`POST /variable`).  The repository, its token, the branch, the Dockerfile and the build settings go through the same checks, with the same errors, as a container created from a Git repository with `POST /environment/{environmentId}/container`. Nothing is created when a check fails.  Returns 400 when: - `kind` is not `BUILD`; - `cluster_id` is not a cluster of the project's organization. An unknown cluster and a cluster of another organization get the same answer, before any role or setting of the cluster is checked; - `cluster_id` names a cluster with no build registry; - `cluster_id` names a cluster whose engine runs client side or is self-managed: a Build's home cluster needs an engine that Qovery runs.

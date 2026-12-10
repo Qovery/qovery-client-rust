@@ -909,6 +909,10 @@ docs/PlatformTemplateComponentResponse.md
 docs/PlatformTemplateLayerResponse.md
 docs/PlatformTemplateReleaseStatus.md
 docs/PlatformTemplateSummaryResponse.md
+docs/PodAccessCredentialAction.md
+docs/PodAccessCredentialErrorResponse.md
+docs/PodAccessCredentialRequest.md
+docs/PodAccessCredentialResponse.md
 docs/PortProtocolEnum.md
 docs/PreCheckStepMetric.md
 docs/Probe.md
@@ -2085,6 +2089,10 @@ src/models/platform_template_component_response.rs
 src/models/platform_template_layer_response.rs
 src/models/platform_template_release_status.rs
 src/models/platform_template_summary_response.rs
+src/models/pod_access_credential_action.rs
+src/models/pod_access_credential_error_response.rs
+src/models/pod_access_credential_request.rs
+src/models/pod_access_credential_response.rs
 src/models/port_protocol_enum.rs
 src/models/pre_check_step_metric.rs
 src/models/probe.rs

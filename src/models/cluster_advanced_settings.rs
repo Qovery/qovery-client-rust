@@ -395,6 +395,12 @@ pub struct ClusterAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub k8s_api_allowed_public_access_cidrs: Option<Vec<String>>,
+    /// Lets members with the shell or port-forward right on an environment open a shell or a port-forward to one of its pods through the cluster's Kubernetes API, instead of the Qovery relay (`qovery shell --direct`, `qovery port-forward --direct`). Takes effect after a cluster update, then one redeploy of each environment. Direct pod access must also be turned on for the organization. Only managed AWS EKS clusters, not catalog-managed, on Kubernetes 1.30 or later use it: other clusters ignore it and stay on the relay. Laptops must reach the cluster's API endpoint: see `qovery.static_ip_mode` and `k8s.api.allowed_public_access_cidrs`. When false or absent, `POST /service/{serviceId}/podAccessCredential` answers 409 with reason `setting_off` (`flag_off` first, when the organization doesn't have direct pod access), and every shell and port-forward goes through the relay.
+    #[serde(
+        rename = "k8s.api.pod_access.enabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub k8s_api_pod_access_enabled: Option<bool>,
 }
 
 impl ClusterAdvancedSettings {
@@ -463,6 +469,7 @@ impl ClusterAdvancedSettings {
             storageclass_fast_ssd: None,
             qovery_static_ip_mode: None,
             k8s_api_allowed_public_access_cidrs: None,
+            k8s_api_pod_access_enabled: None,
         }
     }
 }
