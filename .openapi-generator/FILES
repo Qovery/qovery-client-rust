@@ -212,6 +212,7 @@ docs/BuildModeEnum.md
 docs/BuildRequest.md
 docs/BuildResponse.md
 docs/BuildSettings.md
+docs/BuildSource.md
 docs/BuilderUsage.md
 docs/CancelAgenticWorkflowDeploymentRequest.md
 docs/CancelEnvironmentDeploymentRequest.md
@@ -374,6 +375,7 @@ docs/ContainerSource.md
 docs/ContainerSourceRequest.md
 docs/ContainerSourceRequestOneOf.md
 docs/ContainerSourceRequestOneOf1.md
+docs/ContainerSourceRequestOneOf2.md
 docs/ContainerSourceRequestOneOfImage.md
 docs/ContainerSourceResponse.md
 docs/ContainerSourceResponseOneOf.md
@@ -1455,6 +1457,7 @@ src/models/build_mode_enum.rs
 src/models/build_request.rs
 src/models/build_response.rs
 src/models/build_settings.rs
+src/models/build_source.rs
 src/models/builder_usage.rs
 src/models/cancel_agentic_workflow_deployment_request.rs
 src/models/cancel_environment_deployment_request.rs
@@ -1604,6 +1607,7 @@ src/models/container_source.rs
 src/models/container_source_request.rs
 src/models/container_source_request_one_of.rs
 src/models/container_source_request_one_of_1.rs
+src/models/container_source_request_one_of_2.rs
 src/models/container_source_request_one_of_image.rs
 src/models/container_source_response.rs
 src/models/container_source_response_one_of.rs

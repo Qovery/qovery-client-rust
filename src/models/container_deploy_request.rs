@@ -20,7 +20,7 @@ pub struct ContainerDeployRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub id: Option<Option<uuid::Uuid>>,
-    /// Image tag to deploy, for a container with an image source. Sending it for a container with a Git repository source returns 400. A `null` value counts as not sent.
+    /// Image tag to deploy, for a container with an image source. Sending it for a container with a Git repository source returns 400. A `null` value counts as not sent. For a container with a `build` source, it is a pinned tag and must be in the Build's history, else 400 (see `BuildSource`).
     #[serde(
         rename = "image_tag",
         default,
@@ -28,7 +28,7 @@ pub struct ContainerDeployRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub image_tag: Option<Option<String>>,
-    /// Commit to deploy, for a container with a Git repository source. When not specified, the container's stored commit is deployed. Sending it for a container with an image source returns 400. A `null` value counts as not sent.
+    /// Commit to deploy, for a container with a Git repository source. When not specified, the container's stored commit is deployed. Sending it for a container with an image or a `build` source returns 400. A `null` value counts as not sent.
     #[serde(
         rename = "git_commit_id",
         default,

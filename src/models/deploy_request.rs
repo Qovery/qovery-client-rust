@@ -13,10 +13,10 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DeployRequest {
-    /// Commit ID to deploy, for an application with a Git repository source. When not sent, the stored commit is deployed. Sending it for an application with an image source returns 400. An empty value counts as not sent.
+    /// Commit ID to deploy, for an application with a Git repository source. When not sent, the stored commit is deployed. Sending it for an application with an image source, or for a service with a `build` source, returns 400. An empty value counts as not sent.
     #[serde(rename = "git_commit_id", skip_serializing_if = "Option::is_none")]
     pub git_commit_id: Option<String>,
-    /// Image tag to deploy, for an application with an image source. When not sent, the stored tag is deployed. Sending it for an application with a Git repository source returns 400. An empty value counts as not sent.
+    /// Image tag to deploy, for an application with an image source. When not sent, the stored tag is deployed. Sending it for an application with a Git repository source returns 400. An empty value counts as not sent. For a service with a `build` source, it is a pinned tag and must be in the Build's history, else 400 (see `BuildSource`).
     #[serde(rename = "image_tag", skip_serializing_if = "Option::is_none")]
     pub image_tag: Option<String>,
 }

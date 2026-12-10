@@ -11,6 +11,8 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// BaseJobResponseAllOfSource : Where the job image comes from: `image`, `docker`, or `build` beside `image`. With a `build` source, `image` holds the image last deployed from the Build (see `BuildSource`), so a client that doesn't know `build` reads the job as running that image.
+/// Where the job image comes from: `image`, `docker`, or `build` beside `image`. With a `build` source, `image` holds the image last deployed from the Build (see `BuildSource`), so a client that doesn't know `build` reads the job as running that image.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum BaseJobResponseAllOfSource {

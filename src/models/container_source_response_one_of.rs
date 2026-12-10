@@ -15,10 +15,13 @@ use serde::{Deserialize, Serialize};
 pub struct ContainerSourceResponseOneOf {
     #[serde(rename = "image")]
     pub image: models::ContainerSource,
+    /// The Build and the tag the service follows, when its source is a Build. Absent otherwise.
+    #[serde(rename = "build", skip_serializing_if = "Option::is_none")]
+    pub build: Option<models::BuildSource>,
 }
 
 impl ContainerSourceResponseOneOf {
     pub fn new(image: models::ContainerSource) -> ContainerSourceResponseOneOf {
-        ContainerSourceResponseOneOf { image }
+        ContainerSourceResponseOneOf { image, build: None }
     }
 }
