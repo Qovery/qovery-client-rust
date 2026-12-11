@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PreCheckStepMetric {
-    /// CLOUD_CREDENTIALS_CHECK (once per deployment) or GIT_CHECK (once per service built or fetched from Git). A string, not an enum, so a new check never breaks a client: accept values not listed here. Log lines of the check carry the same value in `step_name`.
+    /// CLOUD_CREDENTIALS_CHECK (once per deployment), GIT_CHECK (once per service built or fetched from Git) or IMAGE_CHECK (once per service with a `build` source: the check of its Build's image before the deploy). A string, not an enum, so a new check never breaks a client: accept values not listed here. Log lines of the check carry the same value in `step_name`.
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "status")]
@@ -29,7 +29,7 @@ pub struct PreCheckStepMetric {
         skip_serializing_if = "Option::is_none"
     )]
     pub started_at: Option<Option<String>>,
-    /// The service whose Git configuration was checked. Only set on GIT_CHECK.
+    /// The service the check ran for. Only set on GIT_CHECK and IMAGE_CHECK.
     #[serde(rename = "service_id", skip_serializing_if = "Option::is_none")]
     pub service_id: Option<uuid::Uuid>,
 }
