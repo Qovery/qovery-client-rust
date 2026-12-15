@@ -111,7 +111,7 @@ pub async fn bulk_delete_organization_custom_domain(
     }
 }
 
-/// Check the DNS of the custom domains of a page of the organization domains list, in one call. Only organization admins can call it. The query parameters are the ones of `listOrganizationCustomDomain`: the same values select the same domains, in the same order. There is one result per domain name of one environment, and one check per service the domain routes to. A check that could not run (cluster unreachable, timeout, service never deployed) has a `null` `status`; the other checks are still returned.
+/// Check the DNS of the custom domains of a page of the organization domains list, in one call. Only organization admins can call it. The query parameters are the ones of `listOrganizationCustomDomain`, `sortBy` and `sortOrder` included: the same values select the same domains, in the same order. There is one result per domain name of one environment, and one check per service the domain routes to. A check that could not run (cluster unreachable, timeout, service never deployed) has a `null` `status`; the other checks are still returned.
 pub async fn check_organization_custom_domains(
     configuration: &configuration::Configuration,
     organization_id: &str,
@@ -121,6 +121,8 @@ pub async fn check_organization_custom_domains(
     page: Option<i32>,
     page_size: Option<i32>,
     environment_name: Option<&str>,
+    sort_by: Option<models::OrganizationCustomDomainSortBy>,
+    sort_order: Option<models::SortOrder>,
 ) -> Result<
     models::OrganizationCustomDomainCheckListResponse,
     Error<CheckOrganizationCustomDomainsError>,
@@ -133,6 +135,8 @@ pub async fn check_organization_custom_domains(
     let p_query_page = page;
     let p_query_page_size = page_size;
     let p_query_environment_name = environment_name;
+    let p_query_sort_by = sort_by;
+    let p_query_sort_order = sort_order;
 
     let uri_str = format!(
         "{}/organization/{organizationId}/customDomain/check",
@@ -158,6 +162,12 @@ pub async fn check_organization_custom_domains(
     }
     if let Some(ref param_value) = p_query_environment_name {
         req_builder = req_builder.query(&[("environmentName", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_sort_by {
+        req_builder = req_builder.query(&[("sortBy", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_sort_order {
+        req_builder = req_builder.query(&[("sortOrder", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
@@ -204,7 +214,7 @@ pub async fn check_organization_custom_domains(
     }
 }
 
-/// List the custom domains of every environment of the organization. Only organization admins can call it. Each result is one domain name of one environment, with every route that serves it: a domain shared by several services of an environment is a single result. Results are sorted by project name, environment name, environment id, then domain. A page never splits a domain.
+/// List the custom domains of every environment of the organization. Only organization admins can call it. Each result is one domain name of one environment, with every route that serves it: a domain shared by several services of an environment is a single result. By default, results are sorted by project name, environment name, environment id, then domain. `sortBy` and `sortOrder` change that order. A page never splits a domain.
 pub async fn list_organization_custom_domain(
     configuration: &configuration::Configuration,
     organization_id: &str,
@@ -214,6 +224,8 @@ pub async fn list_organization_custom_domain(
     page: Option<i32>,
     page_size: Option<i32>,
     environment_name: Option<&str>,
+    sort_by: Option<models::OrganizationCustomDomainSortBy>,
+    sort_order: Option<models::SortOrder>,
 ) -> Result<
     models::OrganizationCustomDomainPaginatedResponseList,
     Error<ListOrganizationCustomDomainError>,
@@ -226,6 +238,8 @@ pub async fn list_organization_custom_domain(
     let p_query_page = page;
     let p_query_page_size = page_size;
     let p_query_environment_name = environment_name;
+    let p_query_sort_by = sort_by;
+    let p_query_sort_order = sort_order;
 
     let uri_str = format!(
         "{}/organization/{organizationId}/customDomain",
@@ -251,6 +265,12 @@ pub async fn list_organization_custom_domain(
     }
     if let Some(ref param_value) = p_query_environment_name {
         req_builder = req_builder.query(&[("environmentName", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_sort_by {
+        req_builder = req_builder.query(&[("sortBy", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_sort_order {
+        req_builder = req_builder.query(&[("sortOrder", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());

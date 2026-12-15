@@ -43,10 +43,10 @@ Name | Type | Description  | Required | Notes
 
 ## check_organization_custom_domains
 
-> models::OrganizationCustomDomainCheckListResponse check_organization_custom_domains(organization_id, project_id, environment_id, search, page, page_size, environment_name)
+> models::OrganizationCustomDomainCheckListResponse check_organization_custom_domains(organization_id, project_id, environment_id, search, page, page_size, environment_name, sort_by, sort_order)
 Check the DNS of the organization's custom domains
 
-Check the DNS of the custom domains of a page of the organization domains list, in one call. Only organization admins can call it. The query parameters are the ones of `listOrganizationCustomDomain`: the same values select the same domains, in the same order. There is one result per domain name of one environment, and one check per service the domain routes to. A check that could not run (cluster unreachable, timeout, service never deployed) has a `null` `status`; the other checks are still returned. 
+Check the DNS of the custom domains of a page of the organization domains list, in one call. Only organization admins can call it. The query parameters are the ones of `listOrganizationCustomDomain`, `sortBy` and `sortOrder` included: the same values select the same domains, in the same order. There is one result per domain name of one environment, and one check per service the domain routes to. A check that could not run (cluster unreachable, timeout, service never deployed) has a `null` `status`; the other checks are still returned. 
 
 ### Parameters
 
@@ -60,6 +60,8 @@ Name | Type | Description  | Required | Notes
 **page** | Option<**i32**> | The page to check, starting at 1. A page after the last one has no results. |  |[default to 1]
 **page_size** | Option<**i32**> | The number of domains per page. |  |[default to 20]
 **environment_name** | Option<**String**> | Only list the domains of the environments with this name, in every project. The name is trimmed and matched exactly, ignoring case. A blank value does not filter. |  |
+**sort_by** | Option<[**OrganizationCustomDomainSortBy**](OrganizationCustomDomainSortBy.md)> | The primary sort key. Absent keeps the default order: project name, environment name, environment id, then domain.  - `DOMAIN`: domain name, then project name, environment name, environment id. - `PROJECT`: project name, then environment name, environment id, domain. - `ENVIRONMENT`: environment name, then project name, environment id, domain.  Names compare ignoring case. Sorting applies to the filtered results, before pagination. An unknown value returns 400.  |  |
+**sort_order** | Option<[**SortOrder**](SortOrder.md)> | The direction of the `sortBy` key, `ASC` by default. `DESC` reverses only that key; the keys that break ties stay ascending. Ignored when `sortBy` is absent. An unknown value returns 400.  |  |
 
 ### Return type
 
@@ -79,10 +81,10 @@ Name | Type | Description  | Required | Notes
 
 ## list_organization_custom_domain
 
-> models::OrganizationCustomDomainPaginatedResponseList list_organization_custom_domain(organization_id, project_id, environment_id, search, page, page_size, environment_name)
+> models::OrganizationCustomDomainPaginatedResponseList list_organization_custom_domain(organization_id, project_id, environment_id, search, page, page_size, environment_name, sort_by, sort_order)
 List organization custom domains
 
-List the custom domains of every environment of the organization. Only organization admins can call it. Each result is one domain name of one environment, with every route that serves it: a domain shared by several services of an environment is a single result. Results are sorted by project name, environment name, environment id, then domain. A page never splits a domain. 
+List the custom domains of every environment of the organization. Only organization admins can call it. Each result is one domain name of one environment, with every route that serves it: a domain shared by several services of an environment is a single result. By default, results are sorted by project name, environment name, environment id, then domain. `sortBy` and `sortOrder` change that order. A page never splits a domain. 
 
 ### Parameters
 
@@ -96,6 +98,8 @@ Name | Type | Description  | Required | Notes
 **page** | Option<**i32**> | The page to return, starting at 1. A page after the last one has no results. |  |[default to 1]
 **page_size** | Option<**i32**> | The number of domains per page. |  |[default to 20]
 **environment_name** | Option<**String**> | Only list the domains of the environments with this name, in every project. The name is trimmed and matched exactly, ignoring case. A blank value does not filter. |  |
+**sort_by** | Option<[**OrganizationCustomDomainSortBy**](OrganizationCustomDomainSortBy.md)> | The primary sort key. Absent keeps the default order: project name, environment name, environment id, then domain.  - `DOMAIN`: domain name, then project name, environment name, environment id. - `PROJECT`: project name, then environment name, environment id, domain. - `ENVIRONMENT`: environment name, then project name, environment id, domain.  Names compare ignoring case. Sorting applies to the filtered results, before pagination. An unknown value returns 400.  |  |
+**sort_order** | Option<[**SortOrder**](SortOrder.md)> | The direction of the `sortBy` key, `ASC` by default. `DESC` reverses only that key; the keys that break ties stay ascending. Ignored when `sortBy` is absent. An unknown value returns 400.  |  |
 
 ### Return type
 
