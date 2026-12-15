@@ -120,6 +120,7 @@ pub async fn check_organization_custom_domains(
     search: Option<&str>,
     page: Option<i32>,
     page_size: Option<i32>,
+    environment_name: Option<&str>,
 ) -> Result<
     models::OrganizationCustomDomainCheckListResponse,
     Error<CheckOrganizationCustomDomainsError>,
@@ -131,6 +132,7 @@ pub async fn check_organization_custom_domains(
     let p_query_search = search;
     let p_query_page = page;
     let p_query_page_size = page_size;
+    let p_query_environment_name = environment_name;
 
     let uri_str = format!(
         "{}/organization/{organizationId}/customDomain/check",
@@ -153,6 +155,9 @@ pub async fn check_organization_custom_domains(
     }
     if let Some(ref param_value) = p_query_page_size {
         req_builder = req_builder.query(&[("pageSize", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_environment_name {
+        req_builder = req_builder.query(&[("environmentName", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
@@ -208,6 +213,7 @@ pub async fn list_organization_custom_domain(
     search: Option<&str>,
     page: Option<i32>,
     page_size: Option<i32>,
+    environment_name: Option<&str>,
 ) -> Result<
     models::OrganizationCustomDomainPaginatedResponseList,
     Error<ListOrganizationCustomDomainError>,
@@ -219,6 +225,7 @@ pub async fn list_organization_custom_domain(
     let p_query_search = search;
     let p_query_page = page;
     let p_query_page_size = page_size;
+    let p_query_environment_name = environment_name;
 
     let uri_str = format!(
         "{}/organization/{organizationId}/customDomain",
@@ -241,6 +248,9 @@ pub async fn list_organization_custom_domain(
     }
     if let Some(ref param_value) = p_query_page_size {
         req_builder = req_builder.query(&[("pageSize", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_environment_name {
+        req_builder = req_builder.query(&[("environmentName", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
