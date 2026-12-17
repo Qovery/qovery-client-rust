@@ -18,6 +18,8 @@ pub enum AlertReceiverCreationRequest {
     Slack(models::SlackAlertReceiverCreationRequest),
     #[serde(rename = "EMAIL")]
     Email(models::EmailAlertReceiverCreationRequest),
+    #[serde(rename = "WEBHOOK")]
+    Webhook(models::WebhookAlertReceiverCreationRequest),
 }
 
 impl Default for AlertReceiverCreationRequest {

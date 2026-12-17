@@ -1156,6 +1156,9 @@ docs/VariableResponse.md
 docs/VariableResponseList.md
 docs/Version.md
 docs/VersionResponseList.md
+docs/WebhookAlertReceiverCreationRequest.md
+docs/WebhookAlertReceiverEditRequest.md
+docs/WebhookAlertReceiverResponse.md
 docs/WebhookEventResponse.md
 docs/WebhookEventResponseList.md
 docs/WeekdayEnum.md
@@ -2319,6 +2322,9 @@ src/models/variable_response.rs
 src/models/variable_response_list.rs
 src/models/version.rs
 src/models/version_response_list.rs
+src/models/webhook_alert_receiver_creation_request.rs
+src/models/webhook_alert_receiver_edit_request.rs
+src/models/webhook_alert_receiver_response.rs
 src/models/webhook_event_response.rs
 src/models/webhook_event_response_list.rs
 src/models/weekday_enum.rs

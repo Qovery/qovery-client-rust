@@ -170,7 +170,7 @@ Name | Type | Description  | Required | Notes
 > validate_existing_alert_receiver(alert_receiver_id, alert_receiver_validation_request)
 Validate Existing Alert Receiver
 
-Validate an existing alert receiver by sending a test message for example.
+Validate an existing alert receiver by sending a test message for example. Not available for `WEBHOOK` alert receivers, which answer 400.
 
 ### Parameters
 
@@ -201,7 +201,7 @@ Name | Type | Description  | Required | Notes
 > validate_new_alert_receiver(alert_receiver_creation_validation_request)
 Validate New Alert Receiver
 
-Validate a future alert receiver by sending a test message.
+Validate a future alert receiver by sending a test message. Not available for `WEBHOOK` alert receivers, which answer 400.
 
 ### Parameters
 

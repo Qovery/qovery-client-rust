@@ -18,6 +18,8 @@ pub enum AlertReceiverType {
     Slack,
     #[serde(rename = "EMAIL")]
     Email,
+    #[serde(rename = "WEBHOOK")]
+    Webhook,
 }
 
 impl std::fmt::Display for AlertReceiverType {
@@ -25,6 +27,7 @@ impl std::fmt::Display for AlertReceiverType {
         match self {
             Self::Slack => write!(f, "SLACK"),
             Self::Email => write!(f, "EMAIL"),
+            Self::Webhook => write!(f, "WEBHOOK"),
         }
     }
 }

@@ -374,7 +374,7 @@ pub async fn get_alert_receivers(
     }
 }
 
-/// Validate an existing alert receiver by sending a test message for example.
+/// Validate an existing alert receiver by sending a test message for example. Not available for `WEBHOOK` alert receivers, which answer 400.
 pub async fn validate_existing_alert_receiver(
     configuration: &configuration::Configuration,
     alert_receiver_id: &str,
@@ -428,7 +428,7 @@ pub async fn validate_existing_alert_receiver(
     }
 }
 
-/// Validate a future alert receiver by sending a test message.
+/// Validate a future alert receiver by sending a test message. Not available for `WEBHOOK` alert receivers, which answer 400.
 pub async fn validate_new_alert_receiver(
     configuration: &configuration::Configuration,
     alert_receiver_creation_validation_request: Option<

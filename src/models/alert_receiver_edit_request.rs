@@ -18,6 +18,8 @@ pub enum AlertReceiverEditRequest {
     Slack(models::SlackAlertReceiverEditRequest),
     #[serde(rename = "EMAIL")]
     Email(models::EmailAlertReceiverEditRequest),
+    #[serde(rename = "WEBHOOK")]
+    Webhook(models::WebhookAlertReceiverEditRequest),
 }
 
 impl Default for AlertReceiverEditRequest {
