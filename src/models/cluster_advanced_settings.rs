@@ -262,6 +262,18 @@ pub struct ClusterAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub aws_eks_ec2_metadata_imds: Option<AwsEksEc2MetadataImds>,
+    /// AWS EKS only, Kubernetes 1.34 or later. Turns on the VPC CNI network policy agent's event logs, written on each node to `/var/log/aws-routed-eni/network-policy-agent.log` (not sent to CloudWatch). Send the value as a string (`\"true\"`, not `true`). Applied on the next cluster update, which restarts the `aws-node` pods on every node. `deny-only` is not available yet.
+    #[serde(
+        rename = "aws.eks.vpc_cni.enable_policy_event_logs",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aws_eks_vpc_cni_enable_policy_event_logs: Option<AwsEksVpcCniEnablePolicyEventLogs>,
+    /// AWS EKS only. Log level of the VPC CNI network policy agent, applied only when `aws.eks.vpc_cni.enable_policy_event_logs` is `\"true\"`. At `info` the agent logs denied connections; `debug` also logs accepted ones. While event logs are on, changing the level restarts the `aws-node` pods on every node at the next cluster update.
+    #[serde(
+        rename = "aws.eks.vpc_cni.network_policy_log_level",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aws_eks_vpc_cni_network_policy_log_level: Option<AwsEksVpcCniNetworkPolicyLogLevel>,
     /// Select the AMI to use for EKS worker nodes (Karpenter only):   * `AmazonLinux2`: Amazon Linux 2   * `AmazonLinux2023`: Amazon Linux 2023 (default)   * `Bottlerocket`: Bottlerocket OS   * `ami-xxx` or `my-custom-ami-*`: A custom AMI ID or name pattern (assumes AL2023-based)   * `al2:ami-xxx`: A custom AMI based on Amazon Linux 2   * `al2023:ami-xxx`: A custom AMI based on Amazon Linux 2023   * `bottlerocket:ami-xxx`: A custom AMI based on Bottlerocket
     #[serde(rename = "aws.eks.ec2.ami", skip_serializing_if = "Option::is_none")]
     pub aws_eks_ec2_ami: Option<String>,
@@ -353,6 +365,14 @@ pub struct ClusterAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub envoy_gateway_api_retry_per_try_timeout_seconds: Option<Option<i32>>,
+    /// Maximum number of request headers the cluster's public gateway accepts (Envoy `max_headers_count`). When null or absent, Envoy's default of 100 applies. A request with more headers gets a 431 response on HTTP/1.1 and a stream reset on HTTP/2. Applies on the next cluster deploy, not on an environment deploy. Setting or unsetting it drains the open connections on the cluster's public gateway. Only on managed AWS, GCP, Scaleway and Azure clusters with `k8s.deploy_api_gateway` set to true. Not available on catalog-managed clusters: the key is not returned and is not kept if sent. The total request header size limit (60 KiB) still applies.
+    #[serde(
+        rename = "envoy.gateway_api.http_max_request_headers_count",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_gateway_api_http_max_request_headers_count: Option<Option<i32>>,
     /// Offer the hybrid post-quantum TLS key exchange X25519MLKEM768 to clients on the cluster's Envoy Gateway listeners, before X25519 and P-256. When false or absent, only X25519 and P-256 are offered. Applies on cluster deploy; environments whose services have several custom domains, a wildcard domain, or more than one public HTTP/gRPC port, with a Qovery-generated certificate, need a redeploy. Changing it makes long-lived connections (WebSocket, gRPC, SSE) on the affected listeners reconnect once. Not available on catalog-managed clusters: the key is not returned and is not kept if sent.
     #[serde(
         rename = "envoy.enable_post_quantum_key_exchange",
@@ -448,6 +468,8 @@ impl ClusterAdvancedSettings {
             database_redis_allowed_cidrs: None,
             aws_iam_admin_group: None,
             aws_eks_ec2_metadata_imds: None,
+            aws_eks_vpc_cni_enable_policy_event_logs: None,
+            aws_eks_vpc_cni_network_policy_log_level: None,
             aws_eks_ec2_ami: None,
             aws_eks_karpenter_private_pool_cpu_manager_policy_static: None,
             pleco_resources_ttl: None,
@@ -462,6 +484,7 @@ impl ClusterAdvancedSettings {
             envoy_gateway_api_retry_retry_on: None,
             envoy_gateway_api_retry_http_status_codes: None,
             envoy_gateway_api_retry_per_try_timeout_seconds: None,
+            envoy_gateway_api_http_max_request_headers_count: None,
             envoy_enable_post_quantum_key_exchange: None,
             nginx_hpa_cpu_utilization_percentage_threshold: None,
             nginx_hpa_min_number_instances: None,
@@ -573,5 +596,37 @@ pub enum AwsEksEc2MetadataImds {
 impl Default for AwsEksEc2MetadataImds {
     fn default() -> AwsEksEc2MetadataImds {
         Self::Optional
+    }
+}
+/// AWS EKS only, Kubernetes 1.34 or later. Turns on the VPC CNI network policy agent's event logs, written on each node to `/var/log/aws-routed-eni/network-policy-agent.log` (not sent to CloudWatch). Send the value as a string (`\"true\"`, not `true`). Applied on the next cluster update, which restarts the `aws-node` pods on every node. `deny-only` is not available yet.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum AwsEksVpcCniEnablePolicyEventLogs {
+    #[serde(rename = "false")]
+    False,
+    #[serde(rename = "true")]
+    True,
+}
+
+impl Default for AwsEksVpcCniEnablePolicyEventLogs {
+    fn default() -> AwsEksVpcCniEnablePolicyEventLogs {
+        Self::False
+    }
+}
+/// AWS EKS only. Log level of the VPC CNI network policy agent, applied only when `aws.eks.vpc_cni.enable_policy_event_logs` is `\"true\"`. At `info` the agent logs denied connections; `debug` also logs accepted ones. While event logs are on, changing the level restarts the `aws-node` pods on every node at the next cluster update.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum AwsEksVpcCniNetworkPolicyLogLevel {
+    #[serde(rename = "info")]
+    Info,
+    #[serde(rename = "debug")]
+    Debug,
+    #[serde(rename = "warn")]
+    Warn,
+    #[serde(rename = "error")]
+    Error,
+}
+
+impl Default for AwsEksVpcCniNetworkPolicyLogLevel {
+    fn default() -> AwsEksVpcCniNetworkPolicyLogLevel {
+        Self::Info
     }
 }
