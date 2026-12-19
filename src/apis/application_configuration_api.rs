@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum EditAdvancedSettingsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -30,7 +30,7 @@ pub enum EditAdvancedSettingsError {
 pub enum EditApplicationNetworkError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -40,7 +40,7 @@ pub enum EditApplicationNetworkError {
 #[serde(untagged)]
 pub enum GetAdvancedSettingsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -50,7 +50,7 @@ pub enum GetAdvancedSettingsError {
 #[serde(untagged)]
 pub enum GetApplicationNetworkError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

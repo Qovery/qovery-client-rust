@@ -30,6 +30,9 @@ pub struct OrganizationApiTokenCreate {
     pub role_name: Option<String>,
     #[serde(rename = "role_id", skip_serializing_if = "Option::is_none")]
     pub role_id: Option<uuid::Uuid>,
+    /// The client IP ranges the token works from, as sent at creation except that a bare address is returned as a /32 or /128 and an IPv6 range in its canonical form (RFC 5952). Fixed at creation. Empty when the token works from any address; treat an absent field the same way.
+    #[serde(rename = "allowed_cidrs", skip_serializing_if = "Option::is_none")]
+    pub allowed_cidrs: Option<Vec<String>>,
 }
 
 impl OrganizationApiTokenCreate {
@@ -43,6 +46,7 @@ impl OrganizationApiTokenCreate {
             token: None,
             role_name: None,
             role_id: None,
+            allowed_cidrs: None,
         }
     }
 }

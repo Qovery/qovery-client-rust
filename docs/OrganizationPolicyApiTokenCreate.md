@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **creator_name** | Option<**String**> |  | [optional]
 **user_sub** | Option<**String**> |  | [optional]
 **expires_at** | Option<**String**> |  | [optional]
+**allowed_cidrs** | Option<**Vec<String>**> | The client IP ranges the token works from, as sent at creation except that a bare address is returned as a /32 or /128 and an IPv6 range in its canonical form (RFC 5952). Fixed at creation. Empty when the token works from any address; treat an absent field the same way. | [optional][readonly]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -18,7 +18,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[serde(untagged)]
 pub enum GetOrganizationEventTargetsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -28,7 +28,7 @@ pub enum GetOrganizationEventTargetsError {
 #[serde(untagged)]
 pub enum GetOrganizationEventsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

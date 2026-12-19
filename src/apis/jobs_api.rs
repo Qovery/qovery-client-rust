@@ -18,7 +18,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[serde(untagged)]
 pub enum CloneJobError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -30,7 +30,7 @@ pub enum CloneJobError {
 pub enum CreateJobError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -41,7 +41,7 @@ pub enum CreateJobError {
 #[serde(untagged)]
 pub enum GetDefaultJobAdvancedSettingsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -50,7 +50,7 @@ pub enum GetDefaultJobAdvancedSettingsError {
 #[serde(untagged)]
 pub enum GetEnvironmentJobStatusError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -60,7 +60,7 @@ pub enum GetEnvironmentJobStatusError {
 #[serde(untagged)]
 pub enum ListJobsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

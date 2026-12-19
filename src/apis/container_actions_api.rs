@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum DeployContainerError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -30,7 +30,7 @@ pub enum DeployContainerError {
 #[serde(untagged)]
 pub enum RebootContainerError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -41,7 +41,7 @@ pub enum RebootContainerError {
 #[serde(untagged)]
 pub enum RedeployContainerError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -52,7 +52,7 @@ pub enum RedeployContainerError {
 #[serde(untagged)]
 pub enum StopContainerError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -64,7 +64,7 @@ pub enum StopContainerError {
 pub enum UninstallContainerError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),

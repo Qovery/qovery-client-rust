@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum CreateUserSignUpError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -29,7 +29,7 @@ pub enum CreateUserSignUpError {
 #[serde(untagged)]
 pub enum GetUserSignUpError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

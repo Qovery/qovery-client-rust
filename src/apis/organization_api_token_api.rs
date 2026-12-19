@@ -17,9 +17,9 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateOrganizationApiTokenError {
-    Status400(),
+    Status400(models::ApiTokenCreateProblemResponse),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -30,7 +30,7 @@ pub enum CreateOrganizationApiTokenError {
 #[serde(untagged)]
 pub enum DeleteOrganizationApiTokenError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -40,7 +40,7 @@ pub enum DeleteOrganizationApiTokenError {
 #[serde(untagged)]
 pub enum ListOrganizationApiTokensError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

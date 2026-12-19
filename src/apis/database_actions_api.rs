@@ -18,7 +18,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[serde(untagged)]
 pub enum DeployDatabaseError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -29,7 +29,7 @@ pub enum DeployDatabaseError {
 #[serde(untagged)]
 pub enum RebootDatabaseError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -40,7 +40,7 @@ pub enum RebootDatabaseError {
 #[serde(untagged)]
 pub enum RedeployDatabaseError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -51,7 +51,7 @@ pub enum RedeployDatabaseError {
 #[serde(untagged)]
 pub enum StopDatabaseError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -62,7 +62,7 @@ pub enum StopDatabaseError {
 #[serde(untagged)]
 pub enum UninstallDatabaseError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),

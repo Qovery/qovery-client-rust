@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum CreateContainerEnvironmentVariableError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -30,7 +30,7 @@ pub enum CreateContainerEnvironmentVariableError {
 pub enum CreateContainerEnvironmentVariableAliasError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -41,7 +41,7 @@ pub enum CreateContainerEnvironmentVariableAliasError {
 pub enum CreateContainerEnvironmentVariableOverrideError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -51,7 +51,7 @@ pub enum CreateContainerEnvironmentVariableOverrideError {
 #[serde(untagged)]
 pub enum DeleteContainerEnvironmentVariableError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -62,7 +62,7 @@ pub enum DeleteContainerEnvironmentVariableError {
 pub enum EditContainerEnvironmentVariableError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -73,7 +73,7 @@ pub enum EditContainerEnvironmentVariableError {
 pub enum ImportContainerEnvironmentVariableError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -83,7 +83,7 @@ pub enum ImportContainerEnvironmentVariableError {
 #[serde(untagged)]
 pub enum ListContainerEnvironmentVariableError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

@@ -18,7 +18,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[serde(untagged)]
 pub enum CloneApplicationError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -30,7 +30,7 @@ pub enum CloneApplicationError {
 pub enum CreateApplicationError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -41,7 +41,7 @@ pub enum CreateApplicationError {
 #[serde(untagged)]
 pub enum GetDefaultApplicationAdvancedSettingsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -50,7 +50,7 @@ pub enum GetDefaultApplicationAdvancedSettingsError {
 #[serde(untagged)]
 pub enum GetEnvironmentApplicationStatusError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -60,7 +60,7 @@ pub enum GetEnvironmentApplicationStatusError {
 #[serde(untagged)]
 pub enum ListApplicationError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

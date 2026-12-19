@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum CreateProjectEnvironmentVariableError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -31,7 +31,7 @@ pub enum CreateProjectEnvironmentVariableError {
 pub enum CreateProjectEnvironmentVariableAliasError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -42,7 +42,7 @@ pub enum CreateProjectEnvironmentVariableAliasError {
 pub enum CreateProjectEnvironmentVariableOverrideError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -52,7 +52,7 @@ pub enum CreateProjectEnvironmentVariableOverrideError {
 #[serde(untagged)]
 pub enum DeleteProjectEnvironmentVariableError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -63,7 +63,7 @@ pub enum DeleteProjectEnvironmentVariableError {
 pub enum EditProjectEnvironmentVariableError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -73,7 +73,7 @@ pub enum EditProjectEnvironmentVariableError {
 #[serde(untagged)]
 pub enum ListProjectEnvironmentVariableError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

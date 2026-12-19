@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum BulkDeleteOrganizationCustomDomainError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -30,7 +30,7 @@ pub enum BulkDeleteOrganizationCustomDomainError {
 pub enum CheckOrganizationCustomDomainsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -41,7 +41,7 @@ pub enum CheckOrganizationCustomDomainsError {
 pub enum ListOrganizationCustomDomainError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

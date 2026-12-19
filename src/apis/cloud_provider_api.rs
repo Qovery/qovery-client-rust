@@ -18,7 +18,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[serde(untagged)]
 pub enum ListAwsFeaturesError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -28,7 +28,7 @@ pub enum ListAwsFeaturesError {
 #[serde(untagged)]
 pub enum ListAwsManagedDatabaseInstanceTypeError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -38,7 +38,7 @@ pub enum ListAwsManagedDatabaseInstanceTypeError {
 #[serde(untagged)]
 pub enum ListAwsManagedDatabaseTypeError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -48,7 +48,7 @@ pub enum ListAwsManagedDatabaseTypeError {
 #[serde(untagged)]
 pub enum ListAwsRegionsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -58,7 +58,7 @@ pub enum ListAwsRegionsError {
 #[serde(untagged)]
 pub enum ListAwseksInstanceTypeError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -68,7 +68,7 @@ pub enum ListAwseksInstanceTypeError {
 #[serde(untagged)]
 pub enum ListAzureAksInstanceTypeError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -78,7 +78,7 @@ pub enum ListAzureAksInstanceTypeError {
 #[serde(untagged)]
 pub enum ListAzureFeaturesError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -88,7 +88,7 @@ pub enum ListAzureFeaturesError {
 #[serde(untagged)]
 pub enum ListAzureRegionsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -98,7 +98,7 @@ pub enum ListAzureRegionsError {
 #[serde(untagged)]
 pub enum ListCloudProviderError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -108,7 +108,7 @@ pub enum ListCloudProviderError {
 #[serde(untagged)]
 pub enum ListGcpFeaturesError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -118,7 +118,7 @@ pub enum ListGcpFeaturesError {
 #[serde(untagged)]
 pub enum ListGcpRegionsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -128,7 +128,7 @@ pub enum ListGcpRegionsError {
 #[serde(untagged)]
 pub enum ListOnPremiseClusterFeaturesError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -138,7 +138,7 @@ pub enum ListOnPremiseClusterFeaturesError {
 #[serde(untagged)]
 pub enum ListOnPremiseInstanceTypesError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -148,7 +148,7 @@ pub enum ListOnPremiseInstanceTypesError {
 #[serde(untagged)]
 pub enum ListOnPremiseRegionsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -158,7 +158,7 @@ pub enum ListOnPremiseRegionsError {
 #[serde(untagged)]
 pub enum ListScalewayFeaturesError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -168,7 +168,7 @@ pub enum ListScalewayFeaturesError {
 #[serde(untagged)]
 pub enum ListScalewayKapsuleInstanceTypeError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -178,7 +178,7 @@ pub enum ListScalewayKapsuleInstanceTypeError {
 #[serde(untagged)]
 pub enum ListScalewayRegionsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

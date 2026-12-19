@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum CreateApplicationSecretError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -30,7 +30,7 @@ pub enum CreateApplicationSecretError {
 pub enum CreateApplicationSecretAliasError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -41,7 +41,7 @@ pub enum CreateApplicationSecretAliasError {
 pub enum CreateApplicationSecretOverrideError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -51,7 +51,7 @@ pub enum CreateApplicationSecretOverrideError {
 #[serde(untagged)]
 pub enum DeleteApplicationSecretError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -62,7 +62,7 @@ pub enum DeleteApplicationSecretError {
 pub enum EditApplicationSecretError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -72,7 +72,7 @@ pub enum EditApplicationSecretError {
 #[serde(untagged)]
 pub enum ListApplicationSecretsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

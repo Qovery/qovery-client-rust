@@ -20,7 +20,7 @@ pub enum CreateEnvironmentError {
     Status400(),
     Status401(),
     Status402(models::PaymentRequiredProblemResponse),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -31,7 +31,7 @@ pub enum CreateEnvironmentError {
 #[serde(untagged)]
 pub enum GetProjectEnvironmentServiceNumberError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -41,7 +41,7 @@ pub enum GetProjectEnvironmentServiceNumberError {
 #[serde(untagged)]
 pub enum GetProjectEnvironmentsOverviewError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -51,7 +51,7 @@ pub enum GetProjectEnvironmentsOverviewError {
 #[serde(untagged)]
 pub enum GetProjectEnvironmentsStatusError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -61,7 +61,7 @@ pub enum GetProjectEnvironmentsStatusError {
 #[serde(untagged)]
 pub enum ListEnvironmentError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

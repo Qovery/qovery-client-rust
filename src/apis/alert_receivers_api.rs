@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum CreateAlertReceiverError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -28,7 +28,7 @@ pub enum CreateAlertReceiverError {
 #[serde(untagged)]
 pub enum DeleteAlertReceiverError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -39,7 +39,7 @@ pub enum DeleteAlertReceiverError {
 pub enum EditAlertReceiverError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -49,7 +49,7 @@ pub enum EditAlertReceiverError {
 #[serde(untagged)]
 pub enum GetAlertReceiverError {
     Status400(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -59,7 +59,7 @@ pub enum GetAlertReceiverError {
 #[serde(untagged)]
 pub enum GetAlertReceiversError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -70,7 +70,7 @@ pub enum GetAlertReceiversError {
 pub enum ValidateExistingAlertReceiverError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -81,7 +81,7 @@ pub enum ValidateExistingAlertReceiverError {
 pub enum ValidateNewAlertReceiverError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

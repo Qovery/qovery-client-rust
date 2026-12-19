@@ -18,7 +18,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[serde(untagged)]
 pub enum CheckBlueprintUpdateError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status422(),
     Status502(),
@@ -31,7 +31,7 @@ pub enum CheckBlueprintUpdateError {
 pub enum CreateBlueprintError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     Status422(),
@@ -45,7 +45,7 @@ pub enum CreateBlueprintError {
 pub enum CreateBlueprintDeploymentError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     Status422(),
@@ -59,7 +59,7 @@ pub enum CreateBlueprintDeploymentError {
 pub enum DeployBlueprintError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status500(),
     UnknownValue(serde_json::Value),
@@ -70,7 +70,7 @@ pub enum DeployBlueprintError {
 #[serde(untagged)]
 pub enum GetBlueprintError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -80,7 +80,7 @@ pub enum GetBlueprintError {
 #[serde(untagged)]
 pub enum GetBlueprintCatalogError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status502(),
     UnknownValue(serde_json::Value),
@@ -91,7 +91,7 @@ pub enum GetBlueprintCatalogError {
 #[serde(untagged)]
 pub enum GetBlueprintDatabaseError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -101,7 +101,7 @@ pub enum GetBlueprintDatabaseError {
 #[serde(untagged)]
 pub enum GetBlueprintDatabaseMasterCredentialsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -111,7 +111,7 @@ pub enum GetBlueprintDatabaseMasterCredentialsError {
 #[serde(untagged)]
 pub enum GetBlueprintVariablesError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -122,7 +122,7 @@ pub enum GetBlueprintVariablesError {
 pub enum PreviewBlueprintUpdateError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status422(),
     Status502(),
@@ -135,7 +135,7 @@ pub enum PreviewBlueprintUpdateError {
 pub enum UpdateBlueprintError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status422(),
     UnknownValue(serde_json::Value),

@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum CreateProjectSecretError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -31,7 +31,7 @@ pub enum CreateProjectSecretError {
 pub enum CreateProjectSecretAliasError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -42,7 +42,7 @@ pub enum CreateProjectSecretAliasError {
 pub enum CreateProjectSecretOverrideError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -52,7 +52,7 @@ pub enum CreateProjectSecretOverrideError {
 #[serde(untagged)]
 pub enum DeleteProjectSecretError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -63,7 +63,7 @@ pub enum DeleteProjectSecretError {
 pub enum EditProjectSecretError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -73,7 +73,7 @@ pub enum EditProjectSecretError {
 #[serde(untagged)]
 pub enum ListProjectSecretsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

@@ -77,6 +77,8 @@ docs/AlertTargetType.md
 docs/AlertingConfig.md
 docs/Annotation.md
 docs/AnnotationsGroupAssociatedItemType.md
+docs/ApiTokenAllowedCidrErrorResponse.md
+docs/ApiTokenCreateProblemResponse.md
 docs/ApiVariableScopeEnum.md
 docs/ApiVariableTypeEnum.md
 docs/Application.md
@@ -559,6 +561,7 @@ docs/ExternalSecretAssociatedServiceResponseList.md
 docs/FieldSchemaConstraintsResponse.md
 docs/FieldSchemaResponse.md
 docs/FieldTemplateResponse.md
+docs/ForbiddenErrorResponse.md
 docs/GatewayConditionEntryResponse.md
 docs/GatewayStatusResponse.md
 docs/GcpCredentialsRequest.md
@@ -1345,6 +1348,8 @@ src/models/alert_target_type.rs
 src/models/alerting_config.rs
 src/models/annotation.rs
 src/models/annotations_group_associated_item_type.rs
+src/models/api_token_allowed_cidr_error_response.rs
+src/models/api_token_create_problem_response.rs
 src/models/api_variable_scope_enum.rs
 src/models/api_variable_type_enum.rs
 src/models/application.rs
@@ -1781,6 +1786,7 @@ src/models/external_secret_associated_service_response_list.rs
 src/models/field_schema_constraints_response.rs
 src/models/field_schema_response.rs
 src/models/field_template_response.rs
+src/models/forbidden_error_response.rs
 src/models/gateway_condition_entry_response.rs
 src/models/gateway_status_response.rs
 src/models/gcp_credentials_request.rs

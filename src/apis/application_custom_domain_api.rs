@@ -18,7 +18,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[serde(untagged)]
 pub enum CheckApplicationCustomDomainError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -29,7 +29,7 @@ pub enum CheckApplicationCustomDomainError {
 pub enum CreateApplicationCustomDomainError {
     Status400(models::CustomDomainProblemResponse),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -39,7 +39,7 @@ pub enum CreateApplicationCustomDomainError {
 #[serde(untagged)]
 pub enum DeleteCustomDomainError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -50,7 +50,7 @@ pub enum DeleteCustomDomainError {
 pub enum EditCustomDomainError {
     Status400(models::CustomDomainProblemResponse),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -60,7 +60,7 @@ pub enum EditCustomDomainError {
 #[serde(untagged)]
 pub enum GetApplicationCustomDomainError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -70,7 +70,7 @@ pub enum GetApplicationCustomDomainError {
 #[serde(untagged)]
 pub enum ListApplicationCustomDomainError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -80,7 +80,7 @@ pub enum ListApplicationCustomDomainError {
 #[serde(untagged)]
 pub enum ListApplicationCustomDomainViewError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

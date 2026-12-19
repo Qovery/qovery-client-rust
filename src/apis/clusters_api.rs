@@ -20,7 +20,7 @@ pub enum CreateClusterError {
     Status400(),
     Status401(),
     Status402(models::PaymentRequiredProblemResponse),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -32,7 +32,7 @@ pub enum CreateSelfManagedClusterError {
     Status400(),
     Status401(),
     Status402(models::PaymentRequiredProblemResponse),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     Status500(),
@@ -45,7 +45,7 @@ pub enum CreateSelfManagedClusterError {
 #[serde(untagged)]
 pub enum DeleteClusterError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -56,7 +56,7 @@ pub enum DeleteClusterError {
 pub enum DeployClusterError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -67,7 +67,7 @@ pub enum DeployClusterError {
 pub enum EditClusterError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -78,7 +78,7 @@ pub enum EditClusterError {
 pub enum EditClusterAdvancedSettingsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -89,7 +89,7 @@ pub enum EditClusterAdvancedSettingsError {
 pub enum EditClusterDnsProviderError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -99,7 +99,7 @@ pub enum EditClusterDnsProviderError {
 #[serde(untagged)]
 pub enum EditClusterKubeconfigError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -110,7 +110,7 @@ pub enum EditClusterKubeconfigError {
 pub enum EditRoutingTableError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -120,7 +120,7 @@ pub enum EditRoutingTableError {
 #[serde(untagged)]
 pub enum GetClusterAdvancedSettingsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -130,7 +130,7 @@ pub enum GetClusterAdvancedSettingsError {
 #[serde(untagged)]
 pub enum GetClusterAnalysisError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -140,7 +140,7 @@ pub enum GetClusterAnalysisError {
 #[serde(untagged)]
 pub enum GetClusterDnsProviderError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -150,7 +150,7 @@ pub enum GetClusterDnsProviderError {
 #[serde(untagged)]
 pub enum GetClusterKubeconfigError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -181,7 +181,7 @@ pub enum GetClusterMetricsError {
 #[serde(untagged)]
 pub enum GetClusterStatusError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -191,7 +191,7 @@ pub enum GetClusterStatusError {
 #[serde(untagged)]
 pub enum GetDefaultClusterAdvancedSettingsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -201,7 +201,7 @@ pub enum GetDefaultClusterAdvancedSettingsError {
 pub enum GetEksAnywhereClusterJwtError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -211,7 +211,7 @@ pub enum GetEksAnywhereClusterJwtError {
 #[serde(untagged)]
 pub enum GetEnvironmentsByClusterIdError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -221,7 +221,7 @@ pub enum GetEnvironmentsByClusterIdError {
 #[serde(untagged)]
 pub enum GetInstallationHelmValuesError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -231,7 +231,7 @@ pub enum GetInstallationHelmValuesError {
 #[serde(untagged)]
 pub enum GetLatestClusterFailureContextError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -241,7 +241,7 @@ pub enum GetLatestClusterFailureContextError {
 #[serde(untagged)]
 pub enum GetOrganizationCloudProviderInfoError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -251,7 +251,7 @@ pub enum GetOrganizationCloudProviderInfoError {
 #[serde(untagged)]
 pub enum GetOrganizationClusterStatusError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -261,7 +261,7 @@ pub enum GetOrganizationClusterStatusError {
 #[serde(untagged)]
 pub enum GetRoutingTableError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -271,7 +271,7 @@ pub enum GetRoutingTableError {
 #[serde(untagged)]
 pub enum ListClusterAnalysesError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -281,7 +281,7 @@ pub enum ListClusterAnalysesError {
 #[serde(untagged)]
 pub enum ListClusterAnalysisLogsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -291,7 +291,7 @@ pub enum ListClusterAnalysisLogsError {
 #[serde(untagged)]
 pub enum ListClusterLogsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -301,7 +301,7 @@ pub enum ListClusterLogsError {
 #[serde(untagged)]
 pub enum ListEksAnywhereCommitsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -311,7 +311,7 @@ pub enum ListEksAnywhereCommitsError {
 #[serde(untagged)]
 pub enum ListOrganizationClusterError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -332,7 +332,7 @@ pub enum LockClusterError {
 pub enum SpecifyClusterCloudProviderInfoError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -343,7 +343,7 @@ pub enum SpecifyClusterCloudProviderInfoError {
 pub enum StartClusterAnalysisError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -354,7 +354,7 @@ pub enum StartClusterAnalysisError {
 #[serde(untagged)]
 pub enum StopClusterError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -376,7 +376,7 @@ pub enum UnlockClusterError {
 pub enum UpdateEksAnywhereCommitError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -387,7 +387,7 @@ pub enum UpdateEksAnywhereCommitError {
 pub enum UpdateKarpenterPrivateFargateSubnetIdsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -398,7 +398,7 @@ pub enum UpdateKarpenterPrivateFargateSubnetIdsError {
 pub enum UpgradeClusterError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

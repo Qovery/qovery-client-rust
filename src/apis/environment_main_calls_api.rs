@@ -18,7 +18,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[serde(untagged)]
 pub enum DeleteEnvironmentError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -29,7 +29,7 @@ pub enum DeleteEnvironmentError {
 pub enum EditEnvironmentError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -40,7 +40,7 @@ pub enum EditEnvironmentError {
 #[serde(untagged)]
 pub enum GetEnvironmentError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -50,7 +50,7 @@ pub enum GetEnvironmentError {
 #[serde(untagged)]
 pub enum GetEnvironmentStatusError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -60,7 +60,7 @@ pub enum GetEnvironmentStatusError {
 #[serde(untagged)]
 pub enum GetEnvironmentStatusesError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -70,7 +70,7 @@ pub enum GetEnvironmentStatusesError {
 #[serde(untagged)]
 pub enum GetEnvironmentStatusesWithStagesError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

@@ -29,7 +29,7 @@ pub enum GetPublicServiceVersionError {
 pub enum ListUserSignUpsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -40,7 +40,7 @@ pub enum ListUserSignUpsError {
 pub enum StoreCliDemoDebugLogsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

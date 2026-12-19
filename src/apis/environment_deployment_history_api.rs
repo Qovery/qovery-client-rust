@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum GenerateDeploymentBuildUsageReportError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -29,7 +29,7 @@ pub enum GenerateDeploymentBuildUsageReportError {
 #[serde(untagged)]
 pub enum ListEnvironmentDeploymentHistoryError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -39,7 +39,7 @@ pub enum ListEnvironmentDeploymentHistoryError {
 #[serde(untagged)]
 pub enum ListEnvironmentDeploymentHistoryV2Error {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

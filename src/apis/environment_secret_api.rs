@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum CreateEnvironmentSecretError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -31,7 +31,7 @@ pub enum CreateEnvironmentSecretError {
 pub enum CreateEnvironmentSecretAliasError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -42,7 +42,7 @@ pub enum CreateEnvironmentSecretAliasError {
 pub enum CreateEnvironmentSecretOverrideError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -52,7 +52,7 @@ pub enum CreateEnvironmentSecretOverrideError {
 #[serde(untagged)]
 pub enum DeleteEnvironmentSecretError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -63,7 +63,7 @@ pub enum DeleteEnvironmentSecretError {
 pub enum EditEnvironmentSecretError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -73,7 +73,7 @@ pub enum EditEnvironmentSecretError {
 #[serde(untagged)]
 pub enum GetSecretByIdError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -83,7 +83,7 @@ pub enum GetSecretByIdError {
 #[serde(untagged)]
 pub enum ListEnvironmentSecretsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum CreateApplicationEnvironmentVariableError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -30,7 +30,7 @@ pub enum CreateApplicationEnvironmentVariableError {
 pub enum CreateApplicationEnvironmentVariableAliasError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -41,7 +41,7 @@ pub enum CreateApplicationEnvironmentVariableAliasError {
 pub enum CreateApplicationEnvironmentVariableOverrideError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -51,7 +51,7 @@ pub enum CreateApplicationEnvironmentVariableOverrideError {
 #[serde(untagged)]
 pub enum DeleteApplicationEnvironmentVariableError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -62,7 +62,7 @@ pub enum DeleteApplicationEnvironmentVariableError {
 pub enum EditApplicationEnvironmentVariableError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -73,7 +73,7 @@ pub enum EditApplicationEnvironmentVariableError {
 pub enum ImportEnvironmentVariableError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -83,7 +83,7 @@ pub enum ImportEnvironmentVariableError {
 #[serde(untagged)]
 pub enum ListApplicationEnvironmentVariableError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

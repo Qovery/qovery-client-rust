@@ -18,7 +18,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[serde(untagged)]
 pub enum GetClusterPlatformBindingError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status500(),
     Status503(),
@@ -30,7 +30,7 @@ pub enum GetClusterPlatformBindingError {
 #[serde(untagged)]
 pub enum GetClusterPlatformConfigurationError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status500(),
     Status503(),
@@ -43,7 +43,7 @@ pub enum GetClusterPlatformConfigurationError {
 pub enum ListPlatformTemplatesError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status500(),
     Status503(),
     UnknownValue(serde_json::Value),
@@ -55,7 +55,7 @@ pub enum ListPlatformTemplatesError {
 pub enum ResolveClusterPlatformComponentConfigurationError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status500(),
     Status503(),
@@ -68,7 +68,7 @@ pub enum ResolveClusterPlatformComponentConfigurationError {
 pub enum ResolvePlatformComponentConfigurationError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status503(),
     UnknownValue(serde_json::Value),
@@ -80,7 +80,7 @@ pub enum ResolvePlatformComponentConfigurationError {
 pub enum ResolvePlatformTemplateComponentConfigurationError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status503(),
     UnknownValue(serde_json::Value),
@@ -92,7 +92,7 @@ pub enum ResolvePlatformTemplateComponentConfigurationError {
 pub enum UpdateClusterPlatformBindingError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status500(),
     Status503(),
@@ -105,7 +105,7 @@ pub enum UpdateClusterPlatformBindingError {
 pub enum UpdateClusterPlatformConfigurationError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     Status500(),

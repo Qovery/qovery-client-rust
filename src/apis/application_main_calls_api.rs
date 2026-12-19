@@ -18,7 +18,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[serde(untagged)]
 pub enum DeleteApplicationError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -29,7 +29,7 @@ pub enum DeleteApplicationError {
 pub enum EditApplicationError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -40,7 +40,7 @@ pub enum EditApplicationError {
 #[serde(untagged)]
 pub enum GetApplicationError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -50,7 +50,7 @@ pub enum GetApplicationError {
 #[serde(untagged)]
 pub enum GetApplicationStatusError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -60,7 +60,7 @@ pub enum GetApplicationStatusError {
 #[serde(untagged)]
 pub enum ListApplicationCommitError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -70,7 +70,7 @@ pub enum ListApplicationCommitError {
 #[serde(untagged)]
 pub enum ListApplicationLinksError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum CreateTerraformDeploymentRestrictionError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status409(),
     UnknownValue(serde_json::Value),
 }
@@ -29,7 +29,7 @@ pub enum CreateTerraformDeploymentRestrictionError {
 #[serde(untagged)]
 pub enum DeleteTerraformDeploymentRestrictionError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -40,7 +40,7 @@ pub enum DeleteTerraformDeploymentRestrictionError {
 pub enum EditTerraformDeploymentRestrictionError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -50,7 +50,7 @@ pub enum EditTerraformDeploymentRestrictionError {
 #[serde(untagged)]
 pub enum GetTerraformDeploymentRestrictionsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

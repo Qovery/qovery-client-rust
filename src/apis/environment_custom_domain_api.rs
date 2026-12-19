@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum CreateEnvironmentCustomDomainError {
     Status400(models::CustomDomainProblemResponse),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -30,7 +30,7 @@ pub enum CreateEnvironmentCustomDomainError {
 pub enum DeleteEnvironmentCustomDomainError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -41,7 +41,7 @@ pub enum DeleteEnvironmentCustomDomainError {
 pub enum EditEnvironmentCustomDomainError {
     Status400(models::CustomDomainProblemResponse),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -51,7 +51,7 @@ pub enum EditEnvironmentCustomDomainError {
 #[serde(untagged)]
 pub enum GetEnvironmentCustomDomainCnameTargetError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -61,7 +61,7 @@ pub enum GetEnvironmentCustomDomainCnameTargetError {
 #[serde(untagged)]
 pub enum ListEnvironmentCustomDomainError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -72,7 +72,7 @@ pub enum ListEnvironmentCustomDomainError {
 pub enum ValidateEnvironmentCustomDomainError {
     Status400(models::CustomDomainProblemResponse),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

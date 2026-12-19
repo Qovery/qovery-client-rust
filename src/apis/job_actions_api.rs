@@ -26,7 +26,7 @@ pub enum CleanFailedJobError {
 pub enum DeployJobError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -37,7 +37,7 @@ pub enum DeployJobError {
 #[serde(untagged)]
 pub enum RedeployJobError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -48,7 +48,7 @@ pub enum RedeployJobError {
 #[serde(untagged)]
 pub enum StopJobError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -60,7 +60,7 @@ pub enum StopJobError {
 pub enum UninstallJobError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),

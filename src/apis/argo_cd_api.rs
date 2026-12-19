@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum CheckArgoCdConnectionError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -29,7 +29,7 @@ pub enum CheckArgoCdConnectionError {
 #[serde(untagged)]
 pub enum DeleteArgoCdCredentialsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -40,7 +40,7 @@ pub enum DeleteArgoCdCredentialsError {
 pub enum DeleteArgoCdDestinationClusterMappingError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -50,7 +50,7 @@ pub enum DeleteArgoCdDestinationClusterMappingError {
 #[serde(untagged)]
 pub enum GetArgoCdAppError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -60,7 +60,7 @@ pub enum GetArgoCdAppError {
 #[serde(untagged)]
 pub enum GetArgoCdAppManifestError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -70,7 +70,7 @@ pub enum GetArgoCdAppManifestError {
 #[serde(untagged)]
 pub enum GetArgoCdAssociatedServicesError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -80,7 +80,7 @@ pub enum GetArgoCdAssociatedServicesError {
 #[serde(untagged)]
 pub enum GetArgoCdCredentialsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -90,7 +90,7 @@ pub enum GetArgoCdCredentialsError {
 #[serde(untagged)]
 pub enum ListArgoCdDestinationClusterMappingsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -101,7 +101,7 @@ pub enum ListArgoCdDestinationClusterMappingsError {
 pub enum SaveArgoCdCredentialsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -112,7 +112,7 @@ pub enum SaveArgoCdCredentialsError {
 pub enum SaveArgoCdDestinationClusterMappingError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

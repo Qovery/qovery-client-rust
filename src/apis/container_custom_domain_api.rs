@@ -18,7 +18,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[serde(untagged)]
 pub enum CheckContainerCustomDomainError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -29,7 +29,7 @@ pub enum CheckContainerCustomDomainError {
 pub enum CreateContainerCustomDomainError {
     Status400(models::CustomDomainProblemResponse),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -39,7 +39,7 @@ pub enum CreateContainerCustomDomainError {
 #[serde(untagged)]
 pub enum DeleteContainerCustomDomainError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -50,7 +50,7 @@ pub enum DeleteContainerCustomDomainError {
 pub enum EditContainerCustomDomainError {
     Status400(models::CustomDomainProblemResponse),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -60,7 +60,7 @@ pub enum EditContainerCustomDomainError {
 #[serde(untagged)]
 pub enum GetContainerCustomDomainError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -70,7 +70,7 @@ pub enum GetContainerCustomDomainError {
 #[serde(untagged)]
 pub enum ListContainerCustomDomainError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -80,7 +80,7 @@ pub enum ListContainerCustomDomainError {
 #[serde(untagged)]
 pub enum ListContainerCustomDomainViewError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum CreateJobDeploymentRestrictionError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status409(),
     UnknownValue(serde_json::Value),
 }
@@ -29,7 +29,7 @@ pub enum CreateJobDeploymentRestrictionError {
 #[serde(untagged)]
 pub enum DeleteJobDeploymentRestrictionError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -40,7 +40,7 @@ pub enum DeleteJobDeploymentRestrictionError {
 pub enum EditJobDeploymentRestrictionError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -50,7 +50,7 @@ pub enum EditJobDeploymentRestrictionError {
 #[serde(untagged)]
 pub enum GetJobDeploymentRestrictionsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

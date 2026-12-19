@@ -32,7 +32,7 @@ pub enum CreatePodAccessCredentialError {
 pub enum CreateServiceError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -44,7 +44,7 @@ pub enum CreateServiceError {
 pub enum CreateServiceDeploymentRestrictionError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -56,7 +56,7 @@ pub enum CreateServiceDeploymentRestrictionError {
 pub enum DeleteServiceError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -68,7 +68,7 @@ pub enum DeleteServiceError {
 pub enum DeleteServiceDeploymentRestrictionError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -79,7 +79,7 @@ pub enum DeleteServiceDeploymentRestrictionError {
 pub enum DeployServiceError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -91,7 +91,7 @@ pub enum DeployServiceError {
 pub enum EditServiceError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -103,7 +103,7 @@ pub enum EditServiceError {
 pub enum EditServiceDeploymentRestrictionError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -115,7 +115,7 @@ pub enum EditServiceDeploymentRestrictionError {
 pub enum GetServiceError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -126,7 +126,7 @@ pub enum GetServiceError {
 pub enum GetServiceGitWebhookStatusError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -137,7 +137,7 @@ pub enum GetServiceGitWebhookStatusError {
 pub enum GetServiceStatusError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -148,7 +148,7 @@ pub enum GetServiceStatusError {
 pub enum ListProjectServicesError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -159,7 +159,7 @@ pub enum ListProjectServicesError {
 pub enum ListServiceDeploymentRestrictionsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -170,7 +170,7 @@ pub enum ListServiceDeploymentRestrictionsError {
 pub enum RedeployServiceError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -182,7 +182,7 @@ pub enum RedeployServiceError {
 pub enum StopServiceError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -194,7 +194,7 @@ pub enum StopServiceError {
 pub enum SyncServiceGitWebhookError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status424(),
     Status429(),
@@ -207,7 +207,7 @@ pub enum SyncServiceGitWebhookError {
 pub enum UninstallServiceError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),

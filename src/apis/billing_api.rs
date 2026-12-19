@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum AddCreditCardError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -30,7 +30,7 @@ pub enum AddCreditCardError {
 pub enum AddCreditCodeError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -41,7 +41,7 @@ pub enum AddCreditCodeError {
 pub enum ChangePlanError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -51,7 +51,7 @@ pub enum ChangePlanError {
 #[serde(untagged)]
 pub enum DeleteCreditCardError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -62,7 +62,7 @@ pub enum DeleteCreditCardError {
 pub enum EditOrganizationBillingInfoError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -73,7 +73,7 @@ pub enum EditOrganizationBillingInfoError {
 pub enum GenerateBillingUsageReportError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -83,7 +83,7 @@ pub enum GenerateBillingUsageReportError {
 #[serde(untagged)]
 pub enum GetOrganizationBillingExternalIdError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -93,7 +93,7 @@ pub enum GetOrganizationBillingExternalIdError {
 #[serde(untagged)]
 pub enum GetOrganizationBillingInfoError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -103,7 +103,7 @@ pub enum GetOrganizationBillingInfoError {
 #[serde(untagged)]
 pub enum GetOrganizationBillingStatusError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -113,7 +113,7 @@ pub enum GetOrganizationBillingStatusError {
 #[serde(untagged)]
 pub enum GetOrganizationCurrentCostError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -123,7 +123,7 @@ pub enum GetOrganizationCurrentCostError {
 #[serde(untagged)]
 pub enum GetOrganizationInvoiceError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -133,7 +133,7 @@ pub enum GetOrganizationInvoiceError {
 #[serde(untagged)]
 pub enum GetOrganizationInvoicePdfError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -143,7 +143,7 @@ pub enum GetOrganizationInvoicePdfError {
 #[serde(untagged)]
 pub enum ListOrganizationCreditCardsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -153,7 +153,7 @@ pub enum ListOrganizationCreditCardsError {
 #[serde(untagged)]
 pub enum ListOrganizationInvoiceError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

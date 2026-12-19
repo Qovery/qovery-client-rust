@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum CreateMcpServerError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -31,7 +31,7 @@ pub enum CreateMcpServerError {
 pub enum CreateQoveryMcpServerError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status409(),
     UnknownValue(serde_json::Value),
 }
@@ -41,7 +41,7 @@ pub enum CreateQoveryMcpServerError {
 #[serde(untagged)]
 pub enum DeleteMcpServerError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -63,7 +63,7 @@ pub enum EditMcpServerError {
 #[serde(untagged)]
 pub enum GetMcpServerError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -73,7 +73,7 @@ pub enum GetMcpServerError {
 #[serde(untagged)]
 pub enum ListMcpServersError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

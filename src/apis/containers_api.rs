@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum AutoDeployContainerEnvironmentsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -30,7 +30,7 @@ pub enum AutoDeployContainerEnvironmentsError {
 #[serde(untagged)]
 pub enum CloneContainerError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -42,7 +42,7 @@ pub enum CloneContainerError {
 pub enum CreateContainerError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -53,7 +53,7 @@ pub enum CreateContainerError {
 #[serde(untagged)]
 pub enum GetContainerRegistryContainerStatusError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -63,7 +63,7 @@ pub enum GetContainerRegistryContainerStatusError {
 #[serde(untagged)]
 pub enum GetDefaultContainerAdvancedSettingsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -72,7 +72,7 @@ pub enum GetDefaultContainerAdvancedSettingsError {
 #[serde(untagged)]
 pub enum GetEnvironmentContainerStatusError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -82,7 +82,7 @@ pub enum GetEnvironmentContainerStatusError {
 #[serde(untagged)]
 pub enum ListContainerError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -93,7 +93,7 @@ pub enum ListContainerError {
 pub enum PreviewContainerEnvironmentsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),

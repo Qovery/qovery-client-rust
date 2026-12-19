@@ -18,7 +18,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[serde(untagged)]
 pub enum CancelEnvironmentDeploymentError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -37,7 +37,7 @@ pub enum CleanFailedJobsError {
 pub enum CloneEnvironmentError {
     Status401(),
     Status402(models::PaymentRequiredProblemResponse),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -49,7 +49,7 @@ pub enum CloneEnvironmentError {
 pub enum DeleteSelectedServicesError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -61,7 +61,7 @@ pub enum DeleteSelectedServicesError {
 pub enum DeployAllServicesError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -72,7 +72,7 @@ pub enum DeployAllServicesError {
 #[serde(untagged)]
 pub enum DeployEnvironmentError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -83,7 +83,7 @@ pub enum DeployEnvironmentError {
 #[serde(untagged)]
 pub enum MigrateEnvironmentRoutingModeError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(models::RoutingModeMigrationProblemResponse),
     Status500(models::RoutingModeMigrationProblemResponse),
@@ -95,7 +95,7 @@ pub enum MigrateEnvironmentRoutingModeError {
 #[serde(untagged)]
 pub enum MoveEnvironmentToProjectError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -106,7 +106,7 @@ pub enum MoveEnvironmentToProjectError {
 pub enum RebootServicesError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -117,7 +117,7 @@ pub enum RebootServicesError {
 #[serde(untagged)]
 pub enum RedeployEnvironmentError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -128,7 +128,7 @@ pub enum RedeployEnvironmentError {
 #[serde(untagged)]
 pub enum RestartEnvironmentError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -138,7 +138,7 @@ pub enum RestartEnvironmentError {
 #[serde(untagged)]
 pub enum StopEnvironmentError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -150,7 +150,7 @@ pub enum StopEnvironmentError {
 pub enum StopSelectedServicesError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -161,7 +161,7 @@ pub enum StopSelectedServicesError {
 #[serde(untagged)]
 pub enum UninstallEnvironmentError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -173,7 +173,7 @@ pub enum UninstallEnvironmentError {
 pub enum UninstallSelectedServicesError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),

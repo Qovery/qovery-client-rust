@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum CreateOrganizationWebhookError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -28,7 +28,7 @@ pub enum CreateOrganizationWebhookError {
 #[serde(untagged)]
 pub enum DeleteOrganizationWebhookError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -39,7 +39,7 @@ pub enum DeleteOrganizationWebhookError {
 pub enum EditOrganizationWebhookError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -49,7 +49,7 @@ pub enum EditOrganizationWebhookError {
 #[serde(untagged)]
 pub enum GetOrganizationWebhookError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -59,7 +59,7 @@ pub enum GetOrganizationWebhookError {
 #[serde(untagged)]
 pub enum ListOrganizationWebHooksError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -69,7 +69,7 @@ pub enum ListOrganizationWebHooksError {
 #[serde(untagged)]
 pub enum ListWebhookEventError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

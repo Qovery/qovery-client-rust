@@ -18,7 +18,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[serde(untagged)]
 pub enum CancelAgenticWorkflowDeploymentError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -30,7 +30,7 @@ pub enum CancelAgenticWorkflowDeploymentError {
 pub enum CreateAgenticWorkflowError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -40,7 +40,7 @@ pub enum CreateAgenticWorkflowError {
 #[serde(untagged)]
 pub enum DeleteAgenticWorkflowError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -52,7 +52,7 @@ pub enum DeleteAgenticWorkflowError {
 pub enum DeployAgenticWorkflowError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -64,7 +64,7 @@ pub enum DeployAgenticWorkflowError {
 pub enum EditAgenticWorkflowError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -74,7 +74,7 @@ pub enum EditAgenticWorkflowError {
 #[serde(untagged)]
 pub enum GetAgenticWorkflowError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -84,7 +84,7 @@ pub enum GetAgenticWorkflowError {
 #[serde(untagged)]
 pub enum ListAgenticWorkflowDeploymentHistoryV2Error {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -95,7 +95,7 @@ pub enum ListAgenticWorkflowDeploymentHistoryV2Error {
 pub enum ListAgenticWorkflowRunHistoryError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -105,7 +105,7 @@ pub enum ListAgenticWorkflowRunHistoryError {
 #[serde(untagged)]
 pub enum ListAgenticWorkflowsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

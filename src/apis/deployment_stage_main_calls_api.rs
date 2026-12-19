@@ -18,7 +18,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[serde(untagged)]
 pub enum AttachServiceToDeploymentStageError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -28,7 +28,7 @@ pub enum AttachServiceToDeploymentStageError {
 #[serde(untagged)]
 pub enum CreateEnvironmentDeploymentStageError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -38,7 +38,7 @@ pub enum CreateEnvironmentDeploymentStageError {
 #[serde(untagged)]
 pub enum DeleteDeploymentStageError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -48,7 +48,7 @@ pub enum DeleteDeploymentStageError {
 #[serde(untagged)]
 pub enum EditDeploymentStageError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -58,7 +58,7 @@ pub enum EditDeploymentStageError {
 #[serde(untagged)]
 pub enum GetDeploymentStageError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -68,7 +68,7 @@ pub enum GetDeploymentStageError {
 #[serde(untagged)]
 pub enum GetServiceDeploymentStageError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -78,7 +78,7 @@ pub enum GetServiceDeploymentStageError {
 #[serde(untagged)]
 pub enum ListEnvironmentDeploymentStageError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -88,7 +88,7 @@ pub enum ListEnvironmentDeploymentStageError {
 #[serde(untagged)]
 pub enum MoveAfterDeploymentStageError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -98,7 +98,7 @@ pub enum MoveAfterDeploymentStageError {
 #[serde(untagged)]
 pub enum MoveBeforeDeploymentStageError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

@@ -18,7 +18,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[serde(untagged)]
 pub enum DeleteInviteMemberError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -28,7 +28,7 @@ pub enum DeleteInviteMemberError {
 #[serde(untagged)]
 pub enum DeleteMemberError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -39,7 +39,7 @@ pub enum DeleteMemberError {
 pub enum EditOrganizationMemberRoleError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -49,7 +49,7 @@ pub enum EditOrganizationMemberRoleError {
 #[serde(untagged)]
 pub enum GetMemberInvitationError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -59,7 +59,7 @@ pub enum GetMemberInvitationError {
 #[serde(untagged)]
 pub enum GetOrganizationInvitedMembersError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -69,7 +69,7 @@ pub enum GetOrganizationInvitedMembersError {
 #[serde(untagged)]
 pub enum GetOrganizationMembersError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -80,7 +80,7 @@ pub enum GetOrganizationMembersError {
 pub enum PostAcceptInviteMemberError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -93,7 +93,7 @@ pub enum PostInviteMemberError {
     Status400(),
     Status401(),
     Status402(models::PaymentRequiredProblemResponse),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -105,7 +105,7 @@ pub enum PostInviteMemberError {
 pub enum PostOrganizationTransferOwnershipError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

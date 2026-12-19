@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum GetEnterpriseConnectionRolesError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -29,7 +29,7 @@ pub enum GetEnterpriseConnectionRolesError {
 #[serde(untagged)]
 pub enum GetOrganizationEnterpriseConnectionError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -39,7 +39,7 @@ pub enum GetOrganizationEnterpriseConnectionError {
 #[serde(untagged)]
 pub enum ListOrganizationEnterpriseConnectionsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -50,7 +50,7 @@ pub enum ListOrganizationEnterpriseConnectionsError {
 pub enum NotifyEnterpriseMemberAccessUpdatedError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -60,7 +60,7 @@ pub enum NotifyEnterpriseMemberAccessUpdatedError {
 #[serde(untagged)]
 pub enum UpdateOrganizationEnterpriseConnectionError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

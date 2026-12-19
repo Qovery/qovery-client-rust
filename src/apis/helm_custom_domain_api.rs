@@ -18,7 +18,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[serde(untagged)]
 pub enum CheckHelmCustomDomainError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -29,7 +29,7 @@ pub enum CheckHelmCustomDomainError {
 pub enum CreateHelmCustomDomainError {
     Status400(models::CustomDomainProblemResponse),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -39,7 +39,7 @@ pub enum CreateHelmCustomDomainError {
 #[serde(untagged)]
 pub enum DeleteHelmCustomDomainError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -50,7 +50,7 @@ pub enum DeleteHelmCustomDomainError {
 pub enum EditHelmCustomDomainError {
     Status400(models::CustomDomainProblemResponse),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -61,7 +61,7 @@ pub enum EditHelmCustomDomainError {
 pub enum GetHelmCustomDomainError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -71,7 +71,7 @@ pub enum GetHelmCustomDomainError {
 #[serde(untagged)]
 pub enum ListHelmCustomDomainError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -81,7 +81,7 @@ pub enum ListHelmCustomDomainError {
 #[serde(untagged)]
 pub enum ListHelmCustomDomainViewError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

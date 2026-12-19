@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum CreateApplicationDeploymentRestrictionError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status409(),
     UnknownValue(serde_json::Value),
 }
@@ -29,7 +29,7 @@ pub enum CreateApplicationDeploymentRestrictionError {
 #[serde(untagged)]
 pub enum DeleteApplicationDeploymentRestrictionError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -40,7 +40,7 @@ pub enum DeleteApplicationDeploymentRestrictionError {
 pub enum EditApplicationDeploymentRestrictionError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -50,7 +50,7 @@ pub enum EditApplicationDeploymentRestrictionError {
 #[serde(untagged)]
 pub enum GetApplicationDeploymentRestrictionsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

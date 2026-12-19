@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum CreateOrganizationLabelsGroupError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -28,7 +28,7 @@ pub enum CreateOrganizationLabelsGroupError {
 #[serde(untagged)]
 pub enum DeleteOrganizationLabelsGroupError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -38,7 +38,7 @@ pub enum DeleteOrganizationLabelsGroupError {
 #[serde(untagged)]
 pub enum EditOrganizationLabelsGroupError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -48,7 +48,7 @@ pub enum EditOrganizationLabelsGroupError {
 #[serde(untagged)]
 pub enum GetOrganizationLabelsGroupAssociatedItemsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -58,7 +58,7 @@ pub enum GetOrganizationLabelsGroupAssociatedItemsError {
 #[serde(untagged)]
 pub enum GetOrganizationLabelssGroupError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -68,7 +68,7 @@ pub enum GetOrganizationLabelssGroupError {
 #[serde(untagged)]
 pub enum ListOrganizationLabelsGroupError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

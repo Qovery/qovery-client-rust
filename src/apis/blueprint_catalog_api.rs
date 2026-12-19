@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum GetBlueprintCatalogServiceManifestError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status502(),
     UnknownValue(serde_json::Value),
@@ -31,7 +31,7 @@ pub enum GetBlueprintCatalogServiceManifestError {
 pub enum GetBlueprintCatalogServiceReadmeError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status502(),
     UnknownValue(serde_json::Value),

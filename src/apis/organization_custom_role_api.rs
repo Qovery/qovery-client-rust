@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum CreateOrganizationCustomRoleError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -28,7 +28,7 @@ pub enum CreateOrganizationCustomRoleError {
 #[serde(untagged)]
 pub enum DeleteOrganizationCustomRoleError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -39,7 +39,7 @@ pub enum DeleteOrganizationCustomRoleError {
 pub enum EditOrganizationCustomRoleError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -49,7 +49,7 @@ pub enum EditOrganizationCustomRoleError {
 #[serde(untagged)]
 pub enum GetOrganizationCustomRoleError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -59,7 +59,7 @@ pub enum GetOrganizationCustomRoleError {
 #[serde(untagged)]
 pub enum ListOrganizationCustomRolesError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

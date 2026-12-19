@@ -32,7 +32,7 @@ pub enum CreateSkillPresetError {
 #[serde(untagged)]
 pub enum DeleteSkillPresetError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -57,7 +57,7 @@ pub enum EditSkillPresetError {
 pub enum GetResolvedSkillError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -67,7 +67,7 @@ pub enum GetResolvedSkillError {
 #[serde(untagged)]
 pub enum GetResolvedSkillPresetError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -77,7 +77,7 @@ pub enum GetResolvedSkillPresetError {
 #[serde(untagged)]
 pub enum GetSkillPresetError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -88,7 +88,7 @@ pub enum GetSkillPresetError {
 pub enum GetSkillUsageError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -99,7 +99,7 @@ pub enum GetSkillUsageError {
 pub enum ListSkillPresetRevisionsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -110,7 +110,7 @@ pub enum ListSkillPresetRevisionsError {
 pub enum ListSkillPresetsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

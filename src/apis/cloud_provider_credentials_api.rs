@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum CreateAwsCredentialsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -30,7 +30,7 @@ pub enum CreateAwsCredentialsError {
 pub enum CreateAzureCredentialsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -41,7 +41,7 @@ pub enum CreateAzureCredentialsError {
 pub enum CreateGcpCredentialsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -52,7 +52,7 @@ pub enum CreateGcpCredentialsError {
 pub enum CreateOnPremiseCredentialsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -63,7 +63,7 @@ pub enum CreateOnPremiseCredentialsError {
 pub enum CreateScalewayCredentialsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -73,7 +73,7 @@ pub enum CreateScalewayCredentialsError {
 #[serde(untagged)]
 pub enum DeleteAwsCredentialsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -83,7 +83,7 @@ pub enum DeleteAwsCredentialsError {
 #[serde(untagged)]
 pub enum DeleteAzureCredentialsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -93,7 +93,7 @@ pub enum DeleteAzureCredentialsError {
 #[serde(untagged)]
 pub enum DeleteGcpCredentialsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -103,7 +103,7 @@ pub enum DeleteGcpCredentialsError {
 #[serde(untagged)]
 pub enum DeleteOnPremiseCredentialsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -113,7 +113,7 @@ pub enum DeleteOnPremiseCredentialsError {
 #[serde(untagged)]
 pub enum DeleteScalewayCredentialsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -124,7 +124,7 @@ pub enum DeleteScalewayCredentialsError {
 pub enum EditAwsCredentialsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -135,7 +135,7 @@ pub enum EditAwsCredentialsError {
 pub enum EditAzureCredentialsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -146,7 +146,7 @@ pub enum EditAzureCredentialsError {
 pub enum EditGcpCredentialsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -157,7 +157,7 @@ pub enum EditGcpCredentialsError {
 pub enum EditOnPremiseCredentialsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -168,7 +168,7 @@ pub enum EditOnPremiseCredentialsError {
 pub enum EditScalewayCredentialsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -179,7 +179,7 @@ pub enum EditScalewayCredentialsError {
 pub enum GetAwsCredentialsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -190,7 +190,7 @@ pub enum GetAwsCredentialsError {
 pub enum GetAzureCredentialsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -201,7 +201,7 @@ pub enum GetAzureCredentialsError {
 pub enum GetGcpCredentialsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -212,7 +212,7 @@ pub enum GetGcpCredentialsError {
 pub enum GetOnPremiseCredentialsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -223,7 +223,7 @@ pub enum GetOnPremiseCredentialsError {
 pub enum GetScalewayCredentialsError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -233,7 +233,7 @@ pub enum GetScalewayCredentialsError {
 #[serde(untagged)]
 pub enum ListAwsCredentialsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -243,7 +243,7 @@ pub enum ListAwsCredentialsError {
 #[serde(untagged)]
 pub enum ListAzureCredentialsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -253,7 +253,7 @@ pub enum ListAzureCredentialsError {
 #[serde(untagged)]
 pub enum ListGcpCredentialsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -263,7 +263,7 @@ pub enum ListGcpCredentialsError {
 #[serde(untagged)]
 pub enum ListOnPremiseCredentialsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -273,7 +273,7 @@ pub enum ListOnPremiseCredentialsError {
 #[serde(untagged)]
 pub enum ListScalewayCredentialsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

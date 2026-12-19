@@ -17,9 +17,9 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateOrganizationPolicyApiTokenError {
-    Status400(),
+    Status400(models::ApiTokenCreateProblemResponse),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -30,7 +30,7 @@ pub enum CreateOrganizationPolicyApiTokenError {
 #[serde(untagged)]
 pub enum DeleteOrganizationPolicyApiTokenError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -40,12 +40,12 @@ pub enum DeleteOrganizationPolicyApiTokenError {
 #[serde(untagged)]
 pub enum ListOrganizationPolicyApiTokensError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
 
-/// Create a policy api token, intended for autonomous agents calling the Qovery API.  A policy api token carries two limits, and a request must pass both:  1. Its Open Policy Agent (rego) policy, evaluated on every request. A request the policy does not allow is refused with 401. 2. Its organization role, set with `role_id`. A request the policy allows then runs with that role's permissions, and a request the role does not permit is refused with 403.  Effective access is therefore the intersection of the policy and the role. When `role_id` is omitted, the token gets the organization admin role, so a policy that allows everything then grants full admin access. A token can never act as the Owner role.  Who can create one depends on the role requested: an organization owner or admin can create a token for any role except Owner; a DevOps member only for the DevOps, Viewer or Billing role or a custom role. Other callers are refused with 403.  A token cannot be edited: its policy, role and expiry are fixed at creation. To change them, create a new token and delete the old one. Deleting a custom role also deletes the policy api tokens that use it.  The generated token value is returned only in this response and cannot be retrieved afterwards.
+/// Create a policy api token, intended for autonomous agents calling the Qovery API.  A policy api token carries two limits, and a request must pass both:  1. Its Open Policy Agent (rego) policy, evaluated on every request. A request the policy does not allow is refused with 401. 2. Its organization role, set with `role_id`. A request the policy allows then runs with that role's permissions, and a request the role does not permit is refused with 403.  Effective access is therefore the intersection of the policy and the role. When `role_id` is omitted, the token gets the organization admin role, so a policy that allows everything then grants full admin access. A token can never act as the Owner role.  With `allowed_cidrs`, the token also works only from those client IP ranges: a request from any other address is refused with 403 `IP_NOT_ALLOWED` before the policy is evaluated.  Who can create one depends on the role requested: an organization owner or admin can create a token for any role except Owner; a DevOps member only for the DevOps, Viewer or Billing role or a custom role. Other callers are refused with 403.  A token cannot be edited: its policy, role, expiry and IP ranges are fixed at creation. To change them, create a new token and delete the old one. Deleting a custom role also deletes the policy api tokens that use it.  The generated token value is returned only in this response and cannot be retrieved afterwards.
 pub async fn create_organization_policy_api_token(
     configuration: &configuration::Configuration,
     organization_id: &str,

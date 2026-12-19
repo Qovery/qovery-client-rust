@@ -11,8 +11,8 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// OrganizationEventType : Type of the organization event
-/// Type of the organization event
+/// OrganizationEventType : Type of the organization event. - `IP_ALLOWLIST_REFUSED`: requests refused because their API or policy token was used from an address outside its `allowed_cidrs`. - `IP_ALLOWLIST_WOULD_REFUSE`: requests from outside the token's `allowed_cidrs` that Qovery let through, while it runs the check in report-only mode.  Both are recorded at most once an hour for the same token, client address and type, with the number of requests.
+/// Type of the organization event. - `IP_ALLOWLIST_REFUSED`: requests refused because their API or policy token was used from an address outside its `allowed_cidrs`. - `IP_ALLOWLIST_WOULD_REFUSE`: requests from outside the token's `allowed_cidrs` that Qovery let through, while it runs the check in report-only mode.  Both are recorded at most once an hour for the same token, client address and type, with the number of requests.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum OrganizationEventType {
     #[serde(rename = "CREATE")]
@@ -141,6 +141,10 @@ pub enum OrganizationEventType {
     SkillPresetRejected,
     #[serde(rename = "SKILL_VIEW")]
     SkillView,
+    #[serde(rename = "IP_ALLOWLIST_REFUSED")]
+    IpAllowlistRefused,
+    #[serde(rename = "IP_ALLOWLIST_WOULD_REFUSE")]
+    IpAllowlistWouldRefuse,
 }
 
 impl std::fmt::Display for OrganizationEventType {
@@ -209,6 +213,8 @@ impl std::fmt::Display for OrganizationEventType {
             Self::SkillLoad => write!(f, "SKILL_LOAD"),
             Self::SkillPresetRejected => write!(f, "SKILL_PRESET_REJECTED"),
             Self::SkillView => write!(f, "SKILL_VIEW"),
+            Self::IpAllowlistRefused => write!(f, "IP_ALLOWLIST_REFUSED"),
+            Self::IpAllowlistWouldRefuse => write!(f, "IP_ALLOWLIST_WOULD_REFUSE"),
         }
     }
 }

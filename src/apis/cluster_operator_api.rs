@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum AttachClusterOperatorError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -30,7 +30,7 @@ pub enum AttachClusterOperatorError {
 pub enum GetClusterOperatorBootstrapError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status412(),
     UnknownValue(serde_json::Value),
@@ -42,7 +42,7 @@ pub enum GetClusterOperatorBootstrapError {
 pub enum GetClusterOperatorStatusError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -53,7 +53,7 @@ pub enum GetClusterOperatorStatusError {
 pub enum UpdateClusterOperatorError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status412(),
     UnknownValue(serde_json::Value),

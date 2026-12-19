@@ -18,7 +18,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[serde(untagged)]
 pub enum CreateGitTokenError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -29,7 +29,7 @@ pub enum CreateGitTokenError {
 pub enum CreateOrganizationError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -40,7 +40,7 @@ pub enum CreateOrganizationError {
 #[serde(untagged)]
 pub enum DeleteGitTokenError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -50,7 +50,7 @@ pub enum DeleteGitTokenError {
 #[serde(untagged)]
 pub enum DeleteOrganizationError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -61,7 +61,7 @@ pub enum DeleteOrganizationError {
 pub enum EditGitTokenError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -72,7 +72,7 @@ pub enum EditGitTokenError {
 pub enum EditOrganizationError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     Status409(),
     UnknownValue(serde_json::Value),
@@ -84,7 +84,7 @@ pub enum EditOrganizationError {
 pub enum EditOrganizationAiFeaturesError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -104,7 +104,7 @@ pub enum GetContainerRegistryAssociatedServicesError {
 #[serde(untagged)]
 pub enum GetGitTokenAssociatedServicesError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -124,7 +124,7 @@ pub enum GetHelmRepositoryAssociatedServicesError {
 #[serde(untagged)]
 pub enum GetOrganizationError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -134,7 +134,7 @@ pub enum GetOrganizationError {
 #[serde(untagged)]
 pub enum GetOrganizationGitTokenError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -144,7 +144,7 @@ pub enum GetOrganizationGitTokenError {
 #[serde(untagged)]
 pub enum GetOrganizationOnboardingError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -161,7 +161,7 @@ pub enum ListEnvironmentsByOrganizationIdError {
 #[serde(untagged)]
 pub enum ListOrganizationError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -171,7 +171,7 @@ pub enum ListOrganizationError {
 #[serde(untagged)]
 pub enum ListOrganizationAvailableRolesError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -189,7 +189,7 @@ pub enum ListOrganizationCredentialsError {
 #[serde(untagged)]
 pub enum ListOrganizationGitTokensError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -207,7 +207,7 @@ pub enum ListServicesByOrganizationIdError {
 pub enum ListTfVarsFilesFromGitRepoError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -218,7 +218,7 @@ pub enum ListTfVarsFilesFromGitRepoError {
 pub enum ParseTerraformVariablesFromGitRepoError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -229,7 +229,7 @@ pub enum ParseTerraformVariablesFromGitRepoError {
 pub enum UpdateOrganizationOnboardingError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }

@@ -19,7 +19,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 pub enum CreateOrganizationAnnotationsGroupError {
     Status400(),
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -28,7 +28,7 @@ pub enum CreateOrganizationAnnotationsGroupError {
 #[serde(untagged)]
 pub enum DeleteOrganizationAnnotationsGroupError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -38,7 +38,7 @@ pub enum DeleteOrganizationAnnotationsGroupError {
 #[serde(untagged)]
 pub enum EditOrganizationAnnotationsGroupError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -48,7 +48,7 @@ pub enum EditOrganizationAnnotationsGroupError {
 #[serde(untagged)]
 pub enum GetOrganizationAnnotationsGroupError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -58,7 +58,7 @@ pub enum GetOrganizationAnnotationsGroupError {
 #[serde(untagged)]
 pub enum GetOrganizationAnnotationsGroupAssociatedItemsError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -68,7 +68,7 @@ pub enum GetOrganizationAnnotationsGroupAssociatedItemsError {
 #[serde(untagged)]
 pub enum ListOrganizationAnnotationsGroupError {
     Status401(),
-    Status403(),
+    Status403(models::ForbiddenErrorResponse),
     Status404(),
     UnknownValue(serde_json::Value),
 }
