@@ -32,6 +32,12 @@ pub struct BlueprintCreateRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub spec_overrides: Option<Option<models::BlueprintSpecOverrides>>,
+    /// The kind of blueprint the caller expects at `tag`. It is an acknowledgement and never trusted: the API reads the kind from the manifest it fetches for `tag`, and a different value returns 400 before anything is written. Absent means `ServiceBlueprint`, so a stack tag sent without `kind` returns 400: a client that doesn't know stacks can't create one. For a `StackBlueprint`, `variables` holds the stack's inputs only: an input the stack wires from an earlier stage returns 400, and so does a non-null `spec_overrides`. Stacks are enabled per organization: elsewhere a stack tag returns 403.
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<Kind>,
+    /// The Build of each stage of the stack whose manifest says `source: Build`, exactly one entry per such stage. An unknown stage, a stage that isn't a Build stage, a duplicate or a missing entry returns 400, and so does a non-empty list on a `ServiceBlueprint`.
+    #[serde(rename = "stage_sources", skip_serializing_if = "Option::is_none")]
+    pub stage_sources: Option<Vec<models::BlueprintStageSourceRequest>>,
 }
 
 impl BlueprintCreateRequest {
@@ -42,6 +48,22 @@ impl BlueprintCreateRequest {
             icon,
             variables: None,
             spec_overrides: None,
+            kind: None,
+            stage_sources: None,
         }
+    }
+}
+/// The kind of blueprint the caller expects at `tag`. It is an acknowledgement and never trusted: the API reads the kind from the manifest it fetches for `tag`, and a different value returns 400 before anything is written. Absent means `ServiceBlueprint`, so a stack tag sent without `kind` returns 400: a client that doesn't know stacks can't create one. For a `StackBlueprint`, `variables` holds the stack's inputs only: an input the stack wires from an earlier stage returns 400, and so does a non-null `spec_overrides`. Stacks are enabled per organization: elsewhere a stack tag returns 403.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Kind {
+    #[serde(rename = "ServiceBlueprint")]
+    ServiceBlueprint,
+    #[serde(rename = "StackBlueprint")]
+    StackBlueprint,
+}
+
+impl Default for Kind {
+    fn default() -> Kind {
+        Self::ServiceBlueprint
     }
 }

@@ -186,6 +186,8 @@ docs/BlueprintManifestVersionBlock.md
 docs/BlueprintReadmeResponse.md
 docs/BlueprintResponse.md
 docs/BlueprintSpecOverrides.md
+docs/BlueprintStackMemberResponse.md
+docs/BlueprintStageSourceRequest.md
 docs/BlueprintUpdateEngineDiff.md
 docs/BlueprintUpdateEngineFieldChange.md
 docs/BlueprintUpdateNewMajorVersion.md
@@ -1448,6 +1450,8 @@ src/models/blueprint_manifest_version_block.rs
 src/models/blueprint_readme_response.rs
 src/models/blueprint_response.rs
 src/models/blueprint_spec_overrides.rs
+src/models/blueprint_stack_member_response.rs
+src/models/blueprint_stage_source_request.rs
 src/models/blueprint_update_engine_diff.rs
 src/models/blueprint_update_engine_field_change.rs
 src/models/blueprint_update_new_major_version.rs

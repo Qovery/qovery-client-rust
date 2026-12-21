@@ -134,6 +134,7 @@ Class | Method | HTTP request | Description
 *BlueprintMainCallsApi* | [**check_blueprint_update**](docs/BlueprintMainCallsApi.md#check_blueprint_update) | **GET** /blueprint/{blueprintId}/update | Check if a blueprint service has an available update
 *BlueprintMainCallsApi* | [**create_blueprint**](docs/BlueprintMainCallsApi.md#create_blueprint) | **POST** /environment/{environmentId}/blueprint | Create a blueprint service in an environment
 *BlueprintMainCallsApi* | [**create_blueprint_deployment**](docs/BlueprintMainCallsApi.md#create_blueprint_deployment) | **POST** /environment/{environmentId}/blueprintDeployment | Create a blueprint service and report the dispatch it started
+*BlueprintMainCallsApi* | [**delete_blueprint**](docs/BlueprintMainCallsApi.md#delete_blueprint) | **DELETE** /blueprint/{blueprintId} | Delete a blueprint and the services it created
 *BlueprintMainCallsApi* | [**deploy_blueprint**](docs/BlueprintMainCallsApi.md#deploy_blueprint) | **POST** /blueprint/{blueprintId}/deploy | Deploy (apply) the current blueprint spec
 *BlueprintMainCallsApi* | [**get_blueprint**](docs/BlueprintMainCallsApi.md#get_blueprint) | **GET** /blueprint/{blueprintId} | Get a blueprint service and the status of its latest dispatch
 *BlueprintMainCallsApi* | [**get_blueprint_catalog**](docs/BlueprintMainCallsApi.md#get_blueprint_catalog) | **GET** /organization/{organizationId}/blueprint/catalog | Get the blueprint service catalog
@@ -806,6 +807,8 @@ Class | Method | HTTP request | Description
  - [BlueprintReadmeResponse](docs/BlueprintReadmeResponse.md)
  - [BlueprintResponse](docs/BlueprintResponse.md)
  - [BlueprintSpecOverrides](docs/BlueprintSpecOverrides.md)
+ - [BlueprintStackMemberResponse](docs/BlueprintStackMemberResponse.md)
+ - [BlueprintStageSourceRequest](docs/BlueprintStageSourceRequest.md)
  - [BlueprintUpdateEngineDiff](docs/BlueprintUpdateEngineDiff.md)
  - [BlueprintUpdateEngineFieldChange](docs/BlueprintUpdateEngineFieldChange.md)
  - [BlueprintUpdateNewMajorVersion](docs/BlueprintUpdateNewMajorVersion.md)

@@ -15,10 +15,10 @@ use serde::{Deserialize, Serialize};
 pub struct BlueprintDeploymentStatusResponse {
     #[serde(rename = "id")]
     pub id: uuid::Uuid,
-    /// Engine execution identifier for this dispatch
+    /// Engine execution identifier for this dispatch. For a stack: the execution running now, a member's dispatch while `phase` is `CREATING_MEMBERS`, then the stages' deployment. Once the stack deployment ends, the last one that ran. On a redeploy with no member left to create, it holds the deployment request id until the first engine execution starts.
     #[serde(rename = "execution_id")]
     pub execution_id: String,
-    /// Status of the dispatch. Only the states a blueprint dispatch can reach, which is a subset of the deployment statuses used elsewhere in the API.
+    /// Status of the dispatch. Only the states a blueprint dispatch can reach, which is a subset of the deployment statuses used elsewhere in the API. For a stack, only three of these values are sent: `DEPLOYING` while any phase runs (`CREATING_MEMBERS`, `DEPLOYING_STAGES` or `DELETING`); `RUNNING` once every stage is deployed (with `deploy=false`, once every member exists); `FAILED` when a phase fails, with `phase` and `failed_member` saying where. A stack never shows another value. A finished deletion leaves no stack: GET /blueprint/{blueprintId} returns 404.
     #[serde(rename = "status")]
     pub status: Status,
     #[serde(rename = "started_at")]
@@ -26,9 +26,25 @@ pub struct BlueprintDeploymentStatusResponse {
     /// When the dispatch reached a terminal state. Null while it is still running.
     #[serde(rename = "terminated_at", deserialize_with = "Option::deserialize")]
     pub terminated_at: Option<String>,
-    /// The engine's failure message. Null unless the dispatch failed.
+    /// The engine's failure message. Null unless the dispatch failed. For a stack, the engine's message, or Qovery's own when the failure isn't the engine's.
     #[serde(rename = "error_message", deserialize_with = "Option::deserialize")]
     pub error_message: Option<String>,
+    /// For a stack, the step the stack deployment is in, or the step it ended in. `CREATING_MEMBERS` dispatches the members. `DEPLOYING_STAGES` runs one deployment over the stages the stack owns, in order. `DELETING` deletes them in reverse order. Null for a `ServiceBlueprint`, absent on API servers older than stacks.
+    #[serde(
+        rename = "phase",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub phase: Option<Option<Phase>>,
+    /// The `stage` of the member that failed, as in `members[].stage`. Null unless a stack deployment failed.
+    #[serde(
+        rename = "failed_member",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub failed_member: Option<Option<String>>,
 }
 
 impl BlueprintDeploymentStatusResponse {
@@ -47,10 +63,12 @@ impl BlueprintDeploymentStatusResponse {
             started_at,
             terminated_at,
             error_message,
+            phase: None,
+            failed_member: None,
         }
     }
 }
-/// Status of the dispatch. Only the states a blueprint dispatch can reach, which is a subset of the deployment statuses used elsewhere in the API.
+/// Status of the dispatch. Only the states a blueprint dispatch can reach, which is a subset of the deployment statuses used elsewhere in the API. For a stack, only three of these values are sent: `DEPLOYING` while any phase runs (`CREATING_MEMBERS`, `DEPLOYING_STAGES` or `DELETING`); `RUNNING` once every stage is deployed (with `deploy=false`, once every member exists); `FAILED` when a phase fails, with `phase` and `failed_member` saying where. A stack never shows another value. A finished deletion leaves no stack: GET /blueprint/{blueprintId} returns 404.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Status {
     #[serde(rename = "WAITING_RUNNING")]
@@ -72,5 +90,21 @@ pub enum Status {
 impl Default for Status {
     fn default() -> Status {
         Self::WaitingRunning
+    }
+}
+/// For a stack, the step the stack deployment is in, or the step it ended in. `CREATING_MEMBERS` dispatches the members. `DEPLOYING_STAGES` runs one deployment over the stages the stack owns, in order. `DELETING` deletes them in reverse order. Null for a `ServiceBlueprint`, absent on API servers older than stacks.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Phase {
+    #[serde(rename = "CREATING_MEMBERS")]
+    CreatingMembers,
+    #[serde(rename = "DEPLOYING_STAGES")]
+    DeployingStages,
+    #[serde(rename = "DELETING")]
+    Deleting,
+}
+
+impl Default for Phase {
+    fn default() -> Phase {
+        Self::CreatingMembers
     }
 }

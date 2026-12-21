@@ -22,6 +22,9 @@ pub struct BlueprintResponse {
     pub tag: String,
     #[serde(rename = "environment_id")]
     pub environment_id: uuid::Uuid,
+    /// The kind the blueprint's manifest declares. Absent on API servers older than stacks: read it as `ServiceBlueprint`.
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<Kind>,
 }
 
 impl BlueprintResponse {
@@ -36,6 +39,21 @@ impl BlueprintResponse {
             catalog_url,
             tag,
             environment_id,
+            kind: None,
         }
+    }
+}
+/// The kind the blueprint's manifest declares. Absent on API servers older than stacks: read it as `ServiceBlueprint`.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Kind {
+    #[serde(rename = "ServiceBlueprint")]
+    ServiceBlueprint,
+    #[serde(rename = "StackBlueprint")]
+    StackBlueprint,
+}
+
+impl Default for Kind {
+    fn default() -> Kind {
+        Self::ServiceBlueprint
     }
 }

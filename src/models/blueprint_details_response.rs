@@ -24,15 +24,21 @@ pub struct BlueprintDetailsResponse {
     pub tag: String,
     #[serde(rename = "environment_id")]
     pub environment_id: uuid::Uuid,
-    /// Type of the underlying service backing this blueprint
+    /// Type of the underlying service backing this blueprint. `STACK` for a stack: its services are in `members`.
     #[serde(rename = "service_type")]
     pub service_type: ServiceType,
-    /// The service the dispatch produced. Null while the dispatch is still running, and null if it failed.
+    /// The service the dispatch produced. Null while the dispatch is still running, and null if it failed. Always null for a stack.
     #[serde(rename = "service_id", deserialize_with = "Option::deserialize")]
     pub service_id: Option<uuid::Uuid>,
     /// Latest dispatch for this blueprint. Null if it was never dispatched.
     #[serde(rename = "latest_deployment", deserialize_with = "Option::deserialize")]
     pub latest_deployment: Option<models::BlueprintDeploymentStatusResponse>,
+    /// The kind the blueprint's manifest declares. Absent on API servers older than stacks: read it as `ServiceBlueprint`.
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<Kind>,
+    /// A stack's members in stage order, the order they deploy in. Empty for a `ServiceBlueprint`, absent on API servers older than stacks.
+    #[serde(rename = "members", skip_serializing_if = "Option::is_none")]
+    pub members: Option<Vec<models::BlueprintStackMemberResponse>>,
 }
 
 impl BlueprintDetailsResponse {
@@ -55,20 +61,38 @@ impl BlueprintDetailsResponse {
             service_type,
             service_id,
             latest_deployment,
+            kind: None,
+            members: None,
         }
     }
 }
-/// Type of the underlying service backing this blueprint
+/// Type of the underlying service backing this blueprint. `STACK` for a stack: its services are in `members`.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum ServiceType {
     #[serde(rename = "HELM")]
     Helm,
     #[serde(rename = "TERRAFORM")]
     Terraform,
+    #[serde(rename = "STACK")]
+    Stack,
 }
 
 impl Default for ServiceType {
     fn default() -> ServiceType {
         Self::Helm
+    }
+}
+/// The kind the blueprint's manifest declares. Absent on API servers older than stacks: read it as `ServiceBlueprint`.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Kind {
+    #[serde(rename = "ServiceBlueprint")]
+    ServiceBlueprint,
+    #[serde(rename = "StackBlueprint")]
+    StackBlueprint,
+}
+
+impl Default for Kind {
+    fn default() -> Kind {
+        Self::ServiceBlueprint
     }
 }

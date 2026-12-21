@@ -53,6 +53,18 @@ pub enum CreateBlueprintDeploymentError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`delete_blueprint`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteBlueprintError {
+    Status400(),
+    Status401(),
+    Status403(models::ForbiddenErrorResponse),
+    Status404(),
+    Status409(),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`deploy_blueprint`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -61,6 +73,7 @@ pub enum DeployBlueprintError {
     Status401(),
     Status403(models::ForbiddenErrorResponse),
     Status404(),
+    Status409(),
     Status500(),
     UnknownValue(serde_json::Value),
 }
@@ -200,7 +213,7 @@ pub async fn check_blueprint_update(
     }
 }
 
-/// Instantiates a blueprint from the service catalog into the given environment. Pass `deploy=true` to trigger an immediate deployment after creation.
+/// Instantiates a blueprint from the service catalog into the given environment. Pass `deploy=true` to trigger an immediate deployment after creation. The tag can name a stack: see `kind` in `BlueprintCreateRequest`. For a stack, the dispatch creates its members, and `deploy=true` then deploys its stages in one deployment. With `deploy=false` the stack deployment ends once the members exist.
 pub async fn create_blueprint(
     configuration: &configuration::Configuration,
     environment_id: &str,
@@ -269,7 +282,7 @@ pub async fn create_blueprint(
     }
 }
 
-/// Instantiates a blueprint from the service catalog into the given environment and returns the ids of the engine dispatch it started. Pass `deploy=true` to trigger an immediate deployment after creation. Takes the same request as POST /environment/{environmentId}/blueprint. That endpoint answers 201, which claims a service that does not exist yet: the dispatch creating the underlying Helm/Terraform service runs on a background executor after the transaction commits. This one always answers 202 and hands back `deployment_id` and `execution_id`, which GET /blueprint/{blueprintId} resolves.
+/// Instantiates a blueprint from the service catalog into the given environment and returns the ids of the engine dispatch it started. Pass `deploy=true` to trigger an immediate deployment after creation. Takes the same request as POST /environment/{environmentId}/blueprint. That endpoint answers 201, which claims a service that does not exist yet: the dispatch creating the underlying Helm/Terraform service runs on a background executor after the transaction commits. This one always answers 202 and hands back `deployment_id` and `execution_id`, which GET /blueprint/{blueprintId} resolves. The tag can name a stack: see `kind` in `BlueprintCreateRequest`. For a stack, the dispatch creates its members, and `deploy=true` then deploys its stages in one deployment. With `deploy=false` the stack deployment ends once the members exist.
 pub async fn create_blueprint_deployment(
     configuration: &configuration::Configuration,
     environment_id: &str,
@@ -338,7 +351,57 @@ pub async fn create_blueprint_deployment(
     }
 }
 
-/// Deploys the blueprint's currently saved settings to its service. Call this after saving changes with PATCH /blueprint/{blueprintId} (and, optionally, previewing them) to roll them out. No request body: it deploys whatever is currently saved on the blueprint.
+/// Deletes a blueprint and the services it created. - A `ServiceBlueprint`: deletes its Helm or Terraform service, as the service's own delete does. The blueprint goes once the engine has deleted the service, or at once when it has no service (a failed dispatch). - A stack: one deletion over its members, in reverse stage order. Each stage is deleted only once every later stage is gone. A failed step stops the deletion and keeps every member not yet deleted: `latest_deployment` then shows `phase` `DELETING`, `status` `FAILED` and `failed_member`, and calling this again retries. - A stack whose members are being created or whose stages are being deployed returns 409: call this again once that deployment ends. - A `ServiceBlueprint` whose service is still being created returns 409: call this again once that dispatch ends. A creation older than 45 minutes no longer blocks the delete. - Allowed even when stacks are not enabled for the organization. On the blueprint of a stack member it returns 400, naming the stack. - Needs the same permission as deleting the services the blueprint created.  A call while the deletion runs returns 202 again, so the call can be retried safely.
+pub async fn delete_blueprint(
+    configuration: &configuration::Configuration,
+    blueprint_id: &str,
+) -> Result<(), Error<DeleteBlueprintError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_blueprint_id = blueprint_id;
+
+    let uri_str = format!(
+        "{}/blueprint/{blueprintId}",
+        configuration.base_path,
+        blueprintId = crate::apis::urlencode(p_path_blueprint_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(reqwest::Method::DELETE, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        Ok(())
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<DeleteBlueprintError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
+/// Deploys the blueprint's currently saved settings to its service. Call this after saving changes with PATCH /blueprint/{blueprintId} (and, optionally, previewing them) to roll them out. No request body: it deploys whatever is currently saved on the blueprint. On a stack it redeploys every stage, in order. On a member of a stack, it returns 400, naming the stack.
 pub async fn deploy_blueprint(
     configuration: &configuration::Configuration,
     blueprint_id: &str,
@@ -695,7 +758,7 @@ pub async fn get_blueprint_variables(
     }
 }
 
-/// Dry-runs a blueprint update without persisting any changes. Returns a preview ID and the resolved service type. Both `variables` and `spec_overrides` follow RFC 7396 patch semantics.
+/// Dry-runs a blueprint update without persisting any changes. Returns a preview ID and the resolved service type. Both `variables` and `spec_overrides` follow RFC 7396 patch semantics. On a stack, or on a member of a stack, it returns 400.
 pub async fn preview_blueprint_update(
     configuration: &configuration::Configuration,
     blueprint_id: &str,
@@ -759,7 +822,7 @@ pub async fn preview_blueprint_update(
     }
 }
 
-/// Persists new values for a deployed blueprint service. Intended to be called after reviewing the diff returned by GET /blueprint/{blueprintId}/update. `variables` and `spec_overrides` follow JSON Merge Patch (RFC 7396) semantics: non-null value on a key upserts it, null value removes it, absent keys are left untouched, and passing null for the whole field leaves all existing values unchanged. **Note:** `name`, `tag`, and `icon` are required on every call.
+/// Persists new values for a deployed blueprint service. Intended to be called after reviewing the diff returned by GET /blueprint/{blueprintId}/update. `variables` and `spec_overrides` follow JSON Merge Patch (RFC 7396) semantics: non-null value on a key upserts it, null value removes it, absent keys are left untouched, and passing null for the whole field leaves all existing values unchanged. **Note:** `name`, `tag`, and `icon` are required on every call. On a stack, or on a member of a stack, it returns 400.
 pub async fn update_blueprint(
     configuration: &configuration::Configuration,
     blueprint_id: &str,
