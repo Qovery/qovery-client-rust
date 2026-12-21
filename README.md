@@ -346,6 +346,7 @@ Class | Method | HTTP request | Description
 *EnvironmentMainCallsApi* | [**delete_environment**](docs/EnvironmentMainCallsApi.md#delete_environment) | **DELETE** /environment/{environmentId} | Delete an environment
 *EnvironmentMainCallsApi* | [**edit_environment**](docs/EnvironmentMainCallsApi.md#edit_environment) | **PUT** /environment/{environmentId} | Edit an environment
 *EnvironmentMainCallsApi* | [**get_environment**](docs/EnvironmentMainCallsApi.md#get_environment) | **GET** /environment/{environmentId} | Get environment by ID
+*EnvironmentMainCallsApi* | [**get_environment_network_isolation_status**](docs/EnvironmentMainCallsApi.md#get_environment_network_isolation_status) | **GET** /environment/{environmentId}/networkIsolationStatus | Get environment network isolation status
 *EnvironmentMainCallsApi* | [**get_environment_status**](docs/EnvironmentMainCallsApi.md#get_environment_status) | **GET** /environment/{environmentId}/status | Get environment status
 *EnvironmentMainCallsApi* | [**get_environment_statuses**](docs/EnvironmentMainCallsApi.md#get_environment_statuses) | **GET** /environment/{environmentId}/statuses | Get environment statuses with services status
 *EnvironmentMainCallsApi* | [**get_environment_statuses_with_stages**](docs/EnvironmentMainCallsApi.md#get_environment_statuses_with_stages) | **GET** /environment/{environmentId}/statusesWithStages | Get environment statuses with stages
@@ -1122,6 +1123,11 @@ Class | Method | HTTP request | Description
  - [EnvironmentLogsErrorUnderlyingError](docs/EnvironmentLogsErrorUnderlyingError.md)
  - [EnvironmentLogsMessage](docs/EnvironmentLogsMessage.md)
  - [EnvironmentModeEnum](docs/EnvironmentModeEnum.md)
+ - [EnvironmentNetworkIsolationOpenPort](docs/EnvironmentNetworkIsolationOpenPort.md)
+ - [EnvironmentNetworkIsolationPortProtocolEnum](docs/EnvironmentNetworkIsolationPortProtocolEnum.md)
+ - [EnvironmentNetworkIsolationReasonEnum](docs/EnvironmentNetworkIsolationReasonEnum.md)
+ - [EnvironmentNetworkIsolationStateEnum](docs/EnvironmentNetworkIsolationStateEnum.md)
+ - [EnvironmentNetworkIsolationStatusResponse](docs/EnvironmentNetworkIsolationStatusResponse.md)
  - [EnvironmentOverviewResponse](docs/EnvironmentOverviewResponse.md)
  - [EnvironmentOverviewResponseList](docs/EnvironmentOverviewResponseList.md)
  - [EnvironmentResponseList](docs/EnvironmentResponseList.md)

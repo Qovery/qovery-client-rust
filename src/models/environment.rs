@@ -50,6 +50,15 @@ pub struct Environment {
         skip_serializing_if = "Option::is_none"
     )]
     pub routing_capabilities: Option<models::RoutingCapabilitiesResponse>,
+    /// Whether the environment asks for network isolation: an ingress NetworkPolicy that blocks new connections from other environments. Clones and preview environments copy it from their source. It says what is asked, not what the cluster has now: see `getEnvironmentNetworkIsolationStatus`.
+    #[serde(rename = "isolated", skip_serializing_if = "Option::is_none")]
+    pub isolated: Option<bool>,
+    /// The ports opened to every source, per service, as set with `editEnvironment`. Empty when none. Clones keep the entries of the services they copy, with the clone's service ids.
+    #[serde(
+        rename = "isolation_open_ports",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub isolation_open_ports: Option<Vec<models::EnvironmentNetworkIsolationOpenPort>>,
 }
 
 impl Environment {
@@ -77,6 +86,8 @@ impl Environment {
             cluster_name: None,
             expires_at: None,
             routing_capabilities: None,
+            isolated: None,
+            isolation_open_ports: None,
         }
     }
 }

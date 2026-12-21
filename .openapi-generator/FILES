@@ -532,6 +532,11 @@ docs/EnvironmentLogsErrorUnderlyingError.md
 docs/EnvironmentLogsMessage.md
 docs/EnvironmentMainCallsApi.md
 docs/EnvironmentModeEnum.md
+docs/EnvironmentNetworkIsolationOpenPort.md
+docs/EnvironmentNetworkIsolationPortProtocolEnum.md
+docs/EnvironmentNetworkIsolationReasonEnum.md
+docs/EnvironmentNetworkIsolationStateEnum.md
+docs/EnvironmentNetworkIsolationStatusResponse.md
 docs/EnvironmentOverviewResponse.md
 docs/EnvironmentOverviewResponseList.md
 docs/EnvironmentResponseList.md
@@ -1760,6 +1765,11 @@ src/models/environment_logs_error.rs
 src/models/environment_logs_error_underlying_error.rs
 src/models/environment_logs_message.rs
 src/models/environment_mode_enum.rs
+src/models/environment_network_isolation_open_port.rs
+src/models/environment_network_isolation_port_protocol_enum.rs
+src/models/environment_network_isolation_reason_enum.rs
+src/models/environment_network_isolation_state_enum.rs
+src/models/environment_network_isolation_status_response.rs
 src/models/environment_overview_response.rs
 src/models/environment_overview_response_list.rs
 src/models/environment_response_list.rs

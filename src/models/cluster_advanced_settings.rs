@@ -421,6 +421,30 @@ pub struct ClusterAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub k8s_api_pod_access_enabled: Option<bool>,
+    /// Whether environments created on this cluster start with `isolated: true`. Read only when an environment is created: changing it never changes existing environments. Clones and preview environments copy their source instead, and environments discovered by ArgoCD start with `false`. Saving `true` answers 400 on cluster kinds that don't support isolation (supported: managed AWS EKS, Azure AKS, GCP GKE and Scaleway Kapsule). Turning it on (from `false` to `true`) also answers 400 while the cluster's engine doesn't apply isolation yet; saving `true` again is accepted. Not used on catalog-managed clusters.
+    #[serde(
+        rename = "network.isolation.new_environments_isolated",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_isolation_new_environments_isolated: Option<bool>,
+    /// The cluster-wide off switch for environment network isolation. When true, Qovery removes every isolation NetworkPolicy it created on the cluster at the next cluster deploy, and at each environment's next deploy or restart, whatever the environment's `isolated` says. Also available on catalog-managed clusters.
+    #[serde(
+        rename = "network.isolation.disable_all_policies",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_isolation_disable_all_policies: Option<bool>,
+    /// Namespaces whose pods may open connections to isolated environments, for example the namespace of a monitoring agent. Not used on catalog-managed clusters. Saving the list answers 400 when it has: * more than 50 entries, or the same name twice; * a name that isn't a DNS-1123 label: at most 63 lowercase letters, digits and `-`, starting and ending with a letter or a digit; * a system namespace, since Qovery's own components are already allowed: `qovery`, `kube-system`, `kube-public`, `kube-node-lease`, `prometheus`, `logging`, `cert-manager`, `nginx-ingress`, and the other namespaces Qovery installs its components in; * a name in the form of a Qovery environment namespace: starting with `z`, 8 hexadecimal characters and `-`, with or without an `env-` prefix.
+    #[serde(
+        rename = "network.isolation.allowed_namespaces",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_isolation_allowed_namespaces: Option<Vec<String>>,
+    /// IP ranges allowed to open connections to isolated environments, IPv4 or IPv6 in CIDR notation. Not used on catalog-managed clusters. Saving the list answers 400 when it has: * more than 50 entries, or the same range twice; * a range that isn't in CIDR notation, or isn't in canonical form: no host bits set (`10.0.0.0/8`, not `10.1.2.3/8`), no leading zeros, and IPv6 in its shortest lowercase form; * a `/0` range, which holds every address; * an IPv6 range that overlaps the IPv4-mapped range `::ffff:0:0/96`: list IPv4 ranges in IPv4 notation; * on EKS, a range that overlaps the cluster's VPC range, in either direction: the cluster's nodes and pods take their addresses there.  On other providers, and on a cluster in your own VPC, Qovery doesn't know every range the cluster uses: don't list a range that holds the cluster's nodes, pods or services. On AWS, the engine checks the VPC overlap again, and an isolated deploy fails on an entry it refuses.
+    #[serde(
+        rename = "network.isolation.allowed_cidrs",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_isolation_allowed_cidrs: Option<Vec<String>>,
 }
 
 impl ClusterAdvancedSettings {
@@ -493,6 +517,10 @@ impl ClusterAdvancedSettings {
             qovery_static_ip_mode: None,
             k8s_api_allowed_public_access_cidrs: None,
             k8s_api_pod_access_enabled: None,
+            network_isolation_new_environments_isolated: None,
+            network_isolation_disable_all_policies: None,
+            network_isolation_allowed_namespaces: None,
+            network_isolation_allowed_cidrs: None,
         }
     }
 }

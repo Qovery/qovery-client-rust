@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**delete_environment**](EnvironmentMainCallsApi.md#delete_environment) | **DELETE** /environment/{environmentId} | Delete an environment
 [**edit_environment**](EnvironmentMainCallsApi.md#edit_environment) | **PUT** /environment/{environmentId} | Edit an environment
 [**get_environment**](EnvironmentMainCallsApi.md#get_environment) | **GET** /environment/{environmentId} | Get environment by ID
+[**get_environment_network_isolation_status**](EnvironmentMainCallsApi.md#get_environment_network_isolation_status) | **GET** /environment/{environmentId}/networkIsolationStatus | Get environment network isolation status
 [**get_environment_status**](EnvironmentMainCallsApi.md#get_environment_status) | **GET** /environment/{environmentId}/status | Get environment status
 [**get_environment_statuses**](EnvironmentMainCallsApi.md#get_environment_statuses) | **GET** /environment/{environmentId}/statuses | Get environment statuses with services status
 [**get_environment_statuses_with_stages**](EnvironmentMainCallsApi.md#get_environment_statuses_with_stages) | **GET** /environment/{environmentId}/statusesWithStages | Get environment statuses with stages
@@ -93,6 +94,36 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::Environment**](Environment.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_environment_network_isolation_status
+
+> models::EnvironmentNetworkIsolationStatusResponse get_environment_network_isolation_status(environment_id)
+Get environment network isolation status
+
+Whether Qovery applies the environment's network isolation now and, when it doesn't, why. One environment per call; needs read access to its project. It under-reports: it says `APPLIED` only when the last successful deploy or restart applied the current rules. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**environment_id** | **uuid::Uuid** | Environment ID | [required] |
+
+### Return type
+
+[**models::EnvironmentNetworkIsolationStatusResponse**](EnvironmentNetworkIsolationStatusResponse.md)
 
 ### Authorization
 
