@@ -92,9 +92,12 @@ pub struct KedaJobResponse {
     /// Icon URI representing the job.
     #[serde(rename = "icon_uri")]
     pub icon_uri: String,
-    #[serde(rename = "service_type")]
+    #[serde(
+        rename = "service_type",
+        default = "models::service_type_enum::service_type_job"
+    )]
     pub service_type: models::ServiceTypeEnum,
-    #[serde(rename = "job_type")]
+    #[serde(rename = "job_type", default = "models::job_type_enum::job_type_keda")]
     pub job_type: models::JobTypeEnum,
     #[serde(rename = "schedule")]
     pub schedule: models::KedaJobResponseAllOfSchedule,

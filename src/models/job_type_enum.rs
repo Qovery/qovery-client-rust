@@ -46,3 +46,7 @@ pub fn job_type_lifecycle() -> JobTypeEnum {
 pub fn job_type_cron() -> JobTypeEnum {
     JobTypeEnum::Cron
 }
+
+pub fn job_type_keda() -> JobTypeEnum {
+    JobTypeEnum::Keda
+}
