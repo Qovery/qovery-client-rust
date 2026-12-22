@@ -354,6 +354,9 @@ Class | Method | HTTP request | Description
 *EnvironmentMainCallsApi* | [**list_deployment_request_by_environment_id**](docs/EnvironmentMainCallsApi.md#list_deployment_request_by_environment_id) | **GET** /environment/{environmentId}/deploymentQueue | List Deployment Queue Request By EnvironmentId
 *EnvironmentMainCallsApi* | [**list_deployment_request_by_service_id**](docs/EnvironmentMainCallsApi.md#list_deployment_request_by_service_id) | **GET** /service/{serviceId}/deploymentQueue | List Deployment Queue Request By ServiceId
 *EnvironmentMainCallsApi* | [**list_services_by_environment_id**](docs/EnvironmentMainCallsApi.md#list_services_by_environment_id) | **GET** /environment/{environmentId}/services | List Services By EnvironmentId
+*EnvironmentNetworkApi* | [**edit_environment_allowed_traffic_sources**](docs/EnvironmentNetworkApi.md#edit_environment_allowed_traffic_sources) | **PUT** /environment/{environmentId}/allowedTrafficSources | Edit the environment's allowed traffic sources
+*EnvironmentNetworkApi* | [**get_environment_allowed_traffic_sources**](docs/EnvironmentNetworkApi.md#get_environment_allowed_traffic_sources) | **GET** /environment/{environmentId}/allowedTrafficSources | Get the environment's allowed traffic sources
+*EnvironmentNetworkApi* | [**list_environment_allowed_traffic_source_candidates**](docs/EnvironmentNetworkApi.md#list_environment_allowed_traffic_source_candidates) | **GET** /environment/{environmentId}/allowedTrafficSourceCandidates | List the environment's allowed traffic source candidates
 *EnvironmentSecretApi* | [**create_environment_secret**](docs/EnvironmentSecretApi.md#create_environment_secret) | **POST** /environment/{environmentId}/secret | Add a secret to the environment
 *EnvironmentSecretApi* | [**create_environment_secret_alias**](docs/EnvironmentSecretApi.md#create_environment_secret_alias) | **POST** /environment/{environmentId}/secret/{secretId}/alias | Create a secret alias at the environment level
 *EnvironmentSecretApi* | [**create_environment_secret_override**](docs/EnvironmentSecretApi.md#create_environment_secret_override) | **POST** /environment/{environmentId}/secret/{secretId}/override | Create a secret override at the environment level
@@ -710,6 +713,16 @@ Class | Method | HTTP request | Description
  - [AlertTarget](docs/AlertTarget.md)
  - [AlertTargetType](docs/AlertTargetType.md)
  - [AlertingConfig](docs/AlertingConfig.md)
+ - [AllowedTrafficSourceEnvironmentCandidateResponse](docs/AllowedTrafficSourceEnvironmentCandidateResponse.md)
+ - [AllowedTrafficSourceErrorCode](docs/AllowedTrafficSourceErrorCode.md)
+ - [AllowedTrafficSourceErrorResponse](docs/AllowedTrafficSourceErrorResponse.md)
+ - [AllowedTrafficSourceKind](docs/AllowedTrafficSourceKind.md)
+ - [AllowedTrafficSourceProjectCandidateResponse](docs/AllowedTrafficSourceProjectCandidateResponse.md)
+ - [AllowedTrafficSourceReasonEnum](docs/AllowedTrafficSourceReasonEnum.md)
+ - [AllowedTrafficSourceRemovedResponse](docs/AllowedTrafficSourceRemovedResponse.md)
+ - [AllowedTrafficSourceRequest](docs/AllowedTrafficSourceRequest.md)
+ - [AllowedTrafficSourceResponse](docs/AllowedTrafficSourceResponse.md)
+ - [AllowedTrafficSourcesProblemResponse](docs/AllowedTrafficSourcesProblemResponse.md)
  - [Annotation](docs/Annotation.md)
  - [AnnotationsGroupAssociatedItemType](docs/AnnotationsGroupAssociatedItemType.md)
  - [ApiTokenAllowedCidrErrorResponse](docs/ApiTokenAllowedCidrErrorResponse.md)
@@ -1107,6 +1120,9 @@ Class | Method | HTTP request | Description
  - [EnvDeploymentStatus](docs/EnvDeploymentStatus.md)
  - [Environment](docs/Environment.md)
  - [EnvironmentAllOfCloudProvider](docs/EnvironmentAllOfCloudProvider.md)
+ - [EnvironmentAllowedTrafficSourceCandidatesResponse](docs/EnvironmentAllowedTrafficSourceCandidatesResponse.md)
+ - [EnvironmentAllowedTrafficSourcesRequest](docs/EnvironmentAllowedTrafficSourcesRequest.md)
+ - [EnvironmentAllowedTrafficSourcesResponse](docs/EnvironmentAllowedTrafficSourcesResponse.md)
  - [EnvironmentCnameTargetResponse](docs/EnvironmentCnameTargetResponse.md)
  - [EnvironmentCustomDomainRequest](docs/EnvironmentCustomDomainRequest.md)
  - [EnvironmentCustomDomainResponse](docs/EnvironmentCustomDomainResponse.md)

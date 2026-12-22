@@ -162,6 +162,7 @@ pub mod environment_deployment_rule_api;
 pub mod environment_export_api;
 pub mod environment_logs_api;
 pub mod environment_main_calls_api;
+pub mod environment_network_api;
 pub mod environment_secret_api;
 pub mod environment_variable_api;
 pub mod environments_api;

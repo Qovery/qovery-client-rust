@@ -21,6 +21,8 @@ pub enum OrganizationEventSubTargetType {
     AlertReceiver,
     #[serde(rename = "ALERT_RULE")]
     AlertRule,
+    #[serde(rename = "ALLOWED_TRAFFIC_SOURCES")]
+    AllowedTrafficSources,
     #[serde(rename = "ANNOTATIONS_GROUP")]
     AnnotationsGroup,
     #[serde(rename = "API_TOKEN")]
@@ -105,6 +107,7 @@ impl std::fmt::Display for OrganizationEventSubTargetType {
             Self::AdvancedSettings => write!(f, "ADVANCED_SETTINGS"),
             Self::AlertReceiver => write!(f, "ALERT_RECEIVER"),
             Self::AlertRule => write!(f, "ALERT_RULE"),
+            Self::AllowedTrafficSources => write!(f, "ALLOWED_TRAFFIC_SOURCES"),
             Self::AnnotationsGroup => write!(f, "ANNOTATIONS_GROUP"),
             Self::ApiToken => write!(f, "API_TOKEN"),
             Self::ArgocdClusterMapping => write!(f, "ARGOCD_CLUSTER_MAPPING"),

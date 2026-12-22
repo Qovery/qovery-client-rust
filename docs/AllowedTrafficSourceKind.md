@@ -1,0 +1,13 @@
+# AllowedTrafficSourceKind
+
+## Enum Variants
+
+| Name | Value |
+|---- | -----|
+| Environment | ENVIRONMENT |
+| Project | PROJECT |
+
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

@@ -7,6 +7,7 @@
 | AdvancedSettings | ADVANCED_SETTINGS |
 | AlertReceiver | ALERT_RECEIVER |
 | AlertRule | ALERT_RULE |
+| AllowedTrafficSources | ALLOWED_TRAFFIC_SOURCES |
 | AnnotationsGroup | ANNOTATIONS_GROUP |
 | ApiToken | API_TOKEN |
 | ArgocdClusterMapping | ARGOCD_CLUSTER_MAPPING |
