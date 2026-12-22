@@ -283,6 +283,12 @@ pub struct ClusterAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub aws_eks_karpenter_private_pool_cpu_manager_policy_static: Option<bool>,
+    /// AWS EKS with Karpenter only. How Karpenter treats soft scheduling preferences (preferred node and pod affinities and anti-affinities, `ScheduleAnyway` topology spread constraints) when it provisions and consolidates nodes. `Respect` (default) treats them as requirements, relaxed only when a pod can't be scheduled otherwise; `Ignore` lets Karpenter pack pods onto fewer nodes, the way kube-scheduler would place them. Cluster-wide: it also applies to Qovery's own components (Envoy, nginx, CoreDNS), whose replicas can end up on one node or in one zone. Applied on the next cluster deploy, which restarts the Karpenter controller. Not available on catalog-managed clusters: the key is not returned and is not kept if sent.
+    #[serde(
+        rename = "aws.eks.karpenter.preference_policy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aws_eks_karpenter_preference_policy: Option<AwsEksKarpenterPreferencePolicy>,
     #[serde(
         rename = "pleco.resources_ttl",
         skip_serializing_if = "Option::is_none"
@@ -520,6 +526,7 @@ impl ClusterAdvancedSettings {
             aws_eks_vpc_cni_network_policy_log_level: None,
             aws_eks_ec2_ami: None,
             aws_eks_karpenter_private_pool_cpu_manager_policy_static: None,
+            aws_eks_karpenter_preference_policy: None,
             pleco_resources_ttl: None,
             registry_mirroring_mode: None,
             nginx_vcpu_request_in_milli_cpu: None,
@@ -683,5 +690,19 @@ pub enum AwsEksVpcCniNetworkPolicyLogLevel {
 impl Default for AwsEksVpcCniNetworkPolicyLogLevel {
     fn default() -> AwsEksVpcCniNetworkPolicyLogLevel {
         Self::Info
+    }
+}
+/// AWS EKS with Karpenter only. How Karpenter treats soft scheduling preferences (preferred node and pod affinities and anti-affinities, `ScheduleAnyway` topology spread constraints) when it provisions and consolidates nodes. `Respect` (default) treats them as requirements, relaxed only when a pod can't be scheduled otherwise; `Ignore` lets Karpenter pack pods onto fewer nodes, the way kube-scheduler would place them. Cluster-wide: it also applies to Qovery's own components (Envoy, nginx, CoreDNS), whose replicas can end up on one node or in one zone. Applied on the next cluster deploy, which restarts the Karpenter controller. Not available on catalog-managed clusters: the key is not returned and is not kept if sent.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum AwsEksKarpenterPreferencePolicy {
+    #[serde(rename = "Respect")]
+    Respect,
+    #[serde(rename = "Ignore")]
+    Ignore,
+}
+
+impl Default for AwsEksKarpenterPreferencePolicy {
+    fn default() -> AwsEksKarpenterPreferencePolicy {
+        Self::Respect
     }
 }
