@@ -379,6 +379,30 @@ pub struct ClusterAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub envoy_enable_post_quantum_key_exchange: Option<bool>,
+    /// CPU request, in millicores, of each Envoy proxy behind the cluster's public gateway. It sizes neither the Envoy Gateway controller (`envoy.vcpu.*`) nor any other Gateway. When null or absent, Envoy Gateway's default request of 100m applies, also when other `envoy.proxy.*` keys are set. Applies on the next cluster deploy, not on an environment deploy. Setting it, or changing it while an `envoy.proxy.*` key stays set, rolls the proxies, starting the new ones before the old ones stop. Clearing the last `envoy.proxy.*` key rolls them back to Envoy Gateway's defaults with Kubernetes' default rolling update, which can stop up to 25% of the proxies before new ones are ready. Only on managed AWS, GCP, Scaleway and Azure clusters with `k8s.deploy_api_gateway` set to true. Not available on catalog-managed clusters: the key is not returned and is not kept if sent.
+    #[serde(
+        rename = "envoy.proxy.vcpu.request_in_milli_cpu",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_proxy_vcpu_request_in_milli_cpu: Option<Option<i32>>,
+    /// Memory request, in MiB, of each Envoy proxy behind the cluster's public gateway. It sizes neither the Envoy Gateway controller (`envoy.memory.*`) nor any other Gateway. When null or absent, Envoy Gateway's default request of 512Mi applies, also when other `envoy.proxy.*` keys are set. Applies on the next cluster deploy, not on an environment deploy. Setting it, or changing it while an `envoy.proxy.*` key stays set, rolls the proxies, starting the new ones before the old ones stop. Clearing the last `envoy.proxy.*` key rolls them back to Envoy Gateway's defaults with Kubernetes' default rolling update, which can stop up to 25% of the proxies before new ones are ready. Only on managed AWS, GCP, Scaleway and Azure clusters with `k8s.deploy_api_gateway` set to true. Not available on catalog-managed clusters: the key is not returned and is not kept if sent.
+    #[serde(
+        rename = "envoy.proxy.memory.request_in_mib",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_proxy_memory_request_in_mib: Option<Option<i32>>,
+    /// Memory limit, in MiB, of each Envoy proxy behind the cluster's public gateway. It sizes neither the Envoy Gateway controller (`envoy.memory.*`) nor any other Gateway. When null or absent, the proxies have no memory limit. When set, a proxy that uses more memory than the limit is restarted. Must be at least `envoy.proxy.memory.request_in_mib` when both are set. Applies on the next cluster deploy, not on an environment deploy. Setting it, or changing it while an `envoy.proxy.*` key stays set, rolls the proxies, starting the new ones before the old ones stop. Clearing the last `envoy.proxy.*` key rolls them back to Envoy Gateway's defaults with Kubernetes' default rolling update, which can stop up to 25% of the proxies before new ones are ready. Only on managed AWS, GCP, Scaleway and Azure clusters with `k8s.deploy_api_gateway` set to true. Not available on catalog-managed clusters: the key is not returned and is not kept if sent.
+    #[serde(
+        rename = "envoy.proxy.memory.limit_in_mib",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_proxy_memory_limit_in_mib: Option<Option<i32>>,
     /// hpa cpu threshold in percentage
     #[serde(
         rename = "nginx.hpa.cpu_utilization_percentage_threshold",
@@ -510,6 +534,9 @@ impl ClusterAdvancedSettings {
             envoy_gateway_api_retry_per_try_timeout_seconds: None,
             envoy_gateway_api_http_max_request_headers_count: None,
             envoy_enable_post_quantum_key_exchange: None,
+            envoy_proxy_vcpu_request_in_milli_cpu: None,
+            envoy_proxy_memory_request_in_mib: None,
+            envoy_proxy_memory_limit_in_mib: None,
             nginx_hpa_cpu_utilization_percentage_threshold: None,
             nginx_hpa_min_number_instances: None,
             nginx_hpa_max_number_instances: None,
