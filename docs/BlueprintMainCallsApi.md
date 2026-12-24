@@ -14,6 +14,7 @@ Method | HTTP request | Description
 [**get_blueprint_database**](BlueprintMainCallsApi.md#get_blueprint_database) | **GET** /blueprint/{blueprintId}/database | Get the database a blueprint manages
 [**get_blueprint_database_master_credentials**](BlueprintMainCallsApi.md#get_blueprint_database_master_credentials) | **GET** /blueprint/{blueprintId}/database/masterCredentials | Get master credentials of a blueprint database
 [**get_blueprint_variables**](BlueprintMainCallsApi.md#get_blueprint_variables) | **GET** /blueprint/{blueprintId}/variables | Get persisted blueprint variables
+[**list_blueprint_stacks**](BlueprintMainCallsApi.md#list_blueprint_stacks) | **GET** /environment/{environmentId}/blueprintStack | List the blueprint stacks of an environment
 [**preview_blueprint_update**](BlueprintMainCallsApi.md#preview_blueprint_update) | **POST** /blueprint/{blueprintId}/update/preview | Preview a blueprint update
 [**update_blueprint**](BlueprintMainCallsApi.md#update_blueprint) | **PATCH** /blueprint/{blueprintId} | Update a blueprint service
 
@@ -310,6 +311,36 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**Vec<models::BlueprintConfigurationVariable>**](BlueprintConfigurationVariable.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## list_blueprint_stacks
+
+> models::BlueprintStackListResponse list_blueprint_stacks(environment_id)
+List the blueprint stacks of an environment
+
+Lists the stacks of this environment only, in creation order: each with its members, its latest deployment and, for a stack that publishes a site, the site's address and the Git source it is built from. `results` is empty when the environment has no stack. Stacks are listed even in an organization where they aren't enabled. The list holds no variable, input, wiring or error text, and no output but the site's `url`. Read why a deployment failed with GET /blueprint/{blueprintId}.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**environment_id** | **uuid::Uuid** | Environment ID | [required] |
+
+### Return type
+
+[**models::BlueprintStackListResponse**](BlueprintStackListResponse.md)
 
 ### Authorization
 

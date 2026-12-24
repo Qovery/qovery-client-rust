@@ -141,6 +141,7 @@ Class | Method | HTTP request | Description
 *BlueprintMainCallsApi* | [**get_blueprint_database**](docs/BlueprintMainCallsApi.md#get_blueprint_database) | **GET** /blueprint/{blueprintId}/database | Get the database a blueprint manages
 *BlueprintMainCallsApi* | [**get_blueprint_database_master_credentials**](docs/BlueprintMainCallsApi.md#get_blueprint_database_master_credentials) | **GET** /blueprint/{blueprintId}/database/masterCredentials | Get master credentials of a blueprint database
 *BlueprintMainCallsApi* | [**get_blueprint_variables**](docs/BlueprintMainCallsApi.md#get_blueprint_variables) | **GET** /blueprint/{blueprintId}/variables | Get persisted blueprint variables
+*BlueprintMainCallsApi* | [**list_blueprint_stacks**](docs/BlueprintMainCallsApi.md#list_blueprint_stacks) | **GET** /environment/{environmentId}/blueprintStack | List the blueprint stacks of an environment
 *BlueprintMainCallsApi* | [**preview_blueprint_update**](docs/BlueprintMainCallsApi.md#preview_blueprint_update) | **POST** /blueprint/{blueprintId}/update/preview | Preview a blueprint update
 *BlueprintMainCallsApi* | [**update_blueprint**](docs/BlueprintMainCallsApi.md#update_blueprint) | **PATCH** /blueprint/{blueprintId} | Update a blueprint service
 *CloudProviderApi* | [**list_aws_features**](docs/CloudProviderApi.md#list_aws_features) | **GET** /aws/clusterFeature | List AWS features available
@@ -820,6 +821,12 @@ Class | Method | HTTP request | Description
  - [BlueprintReadmeResponse](docs/BlueprintReadmeResponse.md)
  - [BlueprintResponse](docs/BlueprintResponse.md)
  - [BlueprintSpecOverrides](docs/BlueprintSpecOverrides.md)
+ - [BlueprintStackListDeployment](docs/BlueprintStackListDeployment.md)
+ - [BlueprintStackListItem](docs/BlueprintStackListItem.md)
+ - [BlueprintStackListMember](docs/BlueprintStackListMember.md)
+ - [BlueprintStackListResponse](docs/BlueprintStackListResponse.md)
+ - [BlueprintStackListSite](docs/BlueprintStackListSite.md)
+ - [BlueprintStackListSiteSource](docs/BlueprintStackListSiteSource.md)
  - [BlueprintStackMemberResponse](docs/BlueprintStackMemberResponse.md)
  - [BlueprintStageSourceRequest](docs/BlueprintStageSourceRequest.md)
  - [BlueprintUpdateEngineDiff](docs/BlueprintUpdateEngineDiff.md)

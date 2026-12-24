@@ -196,6 +196,12 @@ docs/BlueprintManifestVersionBlock.md
 docs/BlueprintReadmeResponse.md
 docs/BlueprintResponse.md
 docs/BlueprintSpecOverrides.md
+docs/BlueprintStackListDeployment.md
+docs/BlueprintStackListItem.md
+docs/BlueprintStackListMember.md
+docs/BlueprintStackListResponse.md
+docs/BlueprintStackListSite.md
+docs/BlueprintStackListSiteSource.md
 docs/BlueprintStackMemberResponse.md
 docs/BlueprintStageSourceRequest.md
 docs/BlueprintUpdateEngineDiff.md
@@ -1475,6 +1481,12 @@ src/models/blueprint_manifest_version_block.rs
 src/models/blueprint_readme_response.rs
 src/models/blueprint_response.rs
 src/models/blueprint_spec_overrides.rs
+src/models/blueprint_stack_list_deployment.rs
+src/models/blueprint_stack_list_item.rs
+src/models/blueprint_stack_list_member.rs
+src/models/blueprint_stack_list_response.rs
+src/models/blueprint_stack_list_site.rs
+src/models/blueprint_stack_list_site_source.rs
 src/models/blueprint_stack_member_response.rs
 src/models/blueprint_stage_source_request.rs
 src/models/blueprint_update_engine_diff.rs
