@@ -274,6 +274,12 @@ pub struct ClusterAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub aws_eks_vpc_cni_network_policy_log_level: Option<AwsEksVpcCniNetworkPolicyLogLevel>,
+    /// AWS EKS with Karpenter only, Kubernetes 1.34 or later. Turns on security groups for pods on the VPC CNI, so a `SecurityGroupPolicy` deployed in an environment gives its pods their own security group. Send the value as a string (`\"true\"`, not `true`). Applied on the next cluster update, which restarts the `aws-node` pods on every node. Before relying on it to isolate a database, block pod access to the instance metadata service in every environment of the cluster: see the documentation. Turning it off is breaking: recreated pods lose their own security group.
+    #[serde(
+        rename = "aws.eks.vpc_cni.enable_pod_security_groups",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aws_eks_vpc_cni_enable_pod_security_groups: Option<AwsEksVpcCniEnablePodSecurityGroups>,
     /// Select the AMI to use for EKS worker nodes (Karpenter only):   * `AmazonLinux2`: Amazon Linux 2   * `AmazonLinux2023`: Amazon Linux 2023 (default)   * `Bottlerocket`: Bottlerocket OS   * `ami-xxx` or `my-custom-ami-*`: A custom AMI ID or name pattern (assumes AL2023-based)   * `al2:ami-xxx`: A custom AMI based on Amazon Linux 2   * `al2023:ami-xxx`: A custom AMI based on Amazon Linux 2023   * `bottlerocket:ami-xxx`: A custom AMI based on Bottlerocket
     #[serde(rename = "aws.eks.ec2.ami", skip_serializing_if = "Option::is_none")]
     pub aws_eks_ec2_ami: Option<String>,
@@ -524,6 +530,7 @@ impl ClusterAdvancedSettings {
             aws_eks_ec2_metadata_imds: None,
             aws_eks_vpc_cni_enable_policy_event_logs: None,
             aws_eks_vpc_cni_network_policy_log_level: None,
+            aws_eks_vpc_cni_enable_pod_security_groups: None,
             aws_eks_ec2_ami: None,
             aws_eks_karpenter_private_pool_cpu_manager_policy_static: None,
             aws_eks_karpenter_preference_policy: None,
@@ -690,6 +697,20 @@ pub enum AwsEksVpcCniNetworkPolicyLogLevel {
 impl Default for AwsEksVpcCniNetworkPolicyLogLevel {
     fn default() -> AwsEksVpcCniNetworkPolicyLogLevel {
         Self::Info
+    }
+}
+/// AWS EKS with Karpenter only, Kubernetes 1.34 or later. Turns on security groups for pods on the VPC CNI, so a `SecurityGroupPolicy` deployed in an environment gives its pods their own security group. Send the value as a string (`\"true\"`, not `true`). Applied on the next cluster update, which restarts the `aws-node` pods on every node. Before relying on it to isolate a database, block pod access to the instance metadata service in every environment of the cluster: see the documentation. Turning it off is breaking: recreated pods lose their own security group.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum AwsEksVpcCniEnablePodSecurityGroups {
+    #[serde(rename = "false")]
+    False,
+    #[serde(rename = "true")]
+    True,
+}
+
+impl Default for AwsEksVpcCniEnablePodSecurityGroups {
+    fn default() -> AwsEksVpcCniEnablePodSecurityGroups {
+        Self::False
     }
 }
 /// AWS EKS with Karpenter only. How Karpenter treats soft scheduling preferences (preferred node and pod affinities and anti-affinities, `ScheduleAnyway` topology spread constraints) when it provisions and consolidates nodes. `Respect` (default) treats them as requirements, relaxed only when a pod can't be scheduled otherwise; `Ignore` lets Karpenter pack pods onto fewer nodes, the way kube-scheduler would place them. Cluster-wide: it also applies to Qovery's own components (Envoy, nginx, CoreDNS), whose replicas can end up on one node or in one zone. Applied on the next cluster deploy, which restarts the Karpenter controller. Not available on catalog-managed clusters: the key is not returned and is not kept if sent.
