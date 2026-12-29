@@ -7,6 +7,13 @@ docs/AccountInfo.md
 docs/AccountInfoApi.md
 docs/AccountInfoEditRequest.md
 docs/AdminApi.md
+docs/AdvancedSettingCertificateSummary.md
+docs/AdvancedSettingContext.md
+docs/AdvancedSettingLastChange.md
+docs/AdvancedSettingUnmetRequirement.md
+docs/AdvancedSettingUnsupportedChoice.md
+docs/AdvancedSettingsContextResponse.md
+docs/AdvancedSettingsHistory.md
 docs/AgentActionOutcome.md
 docs/AgentActionsByType.md
 docs/AgentActivityApi.md
@@ -1317,6 +1324,13 @@ src/apis/variable_main_calls_api.rs
 src/lib.rs
 src/models/account_info.rs
 src/models/account_info_edit_request.rs
+src/models/advanced_setting_certificate_summary.rs
+src/models/advanced_setting_context.rs
+src/models/advanced_setting_last_change.rs
+src/models/advanced_setting_unmet_requirement.rs
+src/models/advanced_setting_unsupported_choice.rs
+src/models/advanced_settings_context_response.rs
+src/models/advanced_settings_history.rs
 src/models/agent_action_outcome.rs
 src/models/agent_actions_by_type.rs
 src/models/agent_activity_by_member.rs

@@ -17,6 +17,7 @@ Method | HTTP request | Description
 [**edit_cluster_node_pool**](ClustersApi.md#edit_cluster_node_pool) | **PUT** /organization/{organizationId}/cluster/{clusterId}/nodePool/{nodePoolName} | Edit a custom node pool
 [**edit_routing_table**](ClustersApi.md#edit_routing_table) | **PUT** /organization/{organizationId}/cluster/{clusterId}/routingTable | Edit routing table
 [**get_cluster_advanced_settings**](ClustersApi.md#get_cluster_advanced_settings) | **GET** /organization/{organizationId}/cluster/{clusterId}/advancedSettings | Get advanced settings
+[**get_cluster_advanced_settings_context**](ClustersApi.md#get_cluster_advanced_settings_context) | **GET** /v1/organization/{organizationId}/cluster/{clusterId}/advancedSettings/context | Get advanced settings context
 [**get_cluster_analysis**](ClustersApi.md#get_cluster_analysis) | **GET** /clusters/{clusterId}/analysis/{analysisId} | Get cluster analysis
 [**get_cluster_dns_provider**](ClustersApi.md#get_cluster_dns_provider) | **GET** /cluster/{clusterId}/dnsProvider | Get cluster DNS provider
 [**get_cluster_kubeconfig**](ClustersApi.md#get_cluster_kubeconfig) | **GET** /organization/{organizationId}/cluster/{clusterId}/kubeconfig | Get cluster kubeconfig
@@ -444,6 +445,37 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::ClusterAdvancedSettings**](ClusterAdvancedSettings.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_cluster_advanced_settings_context
+
+> models::AdvancedSettingsContextResponse get_cluster_advanced_settings_context(organization_id, cluster_id)
+Get advanced settings context
+
+What the cluster's advanced settings page needs beside the values `getClusterAdvancedSettings` returns: each key's default on this cluster, which keys are locked and why, what the cluster refuses on a key, when each key last changed, and a summary of the custom certificate. Only the keys with something to say are listed. Requires ADMIN role on the cluster. `organizationId` must be the cluster's organization: another one answers 403. Answers 500 when the settings definitions can't be read. The answer depends on the caller's roles and is never cached.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**organization_id** | **uuid::Uuid** | Organization ID | [required] |
+**cluster_id** | **uuid::Uuid** | Cluster ID | [required] |
+
+### Return type
+
+[**models::AdvancedSettingsContextResponse**](AdvancedSettingsContextResponse.md)
 
 ### Authorization
 

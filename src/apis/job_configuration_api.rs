@@ -34,6 +34,16 @@ pub enum GetJobAdvancedSettingsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_job_advanced_settings_context`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetJobAdvancedSettingsContextError {
+    Status401(),
+    Status403(models::ForbiddenErrorResponse),
+    Status404(),
+    UnknownValue(serde_json::Value),
+}
+
 /// Edit advanced settings by returning table of advanced settings.
 pub async fn edit_job_advanced_settings(
     configuration: &configuration::Configuration,
@@ -147,6 +157,69 @@ pub async fn get_job_advanced_settings(
     } else {
         let content = resp.text().await?;
         let entity: Option<GetJobAdvancedSettingsError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
+/// What the job's advanced settings page needs beside the values `getJobAdvancedSettings` returns: which keys the caller may change and when each key last changed. A job takes no traffic through the gateway, so it inherits no setting from its cluster. Only the keys with something to say are listed. Requires VIEWER role on the job's project and on its cluster. `organizationId` must be the job's organization: another one answers 403. The answer depends on the caller's roles and is never cached.
+pub async fn get_job_advanced_settings_context(
+    configuration: &configuration::Configuration,
+    organization_id: &str,
+    job_id: &str,
+) -> Result<models::AdvancedSettingsContextResponse, Error<GetJobAdvancedSettingsContextError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_organization_id = organization_id;
+    let p_path_job_id = job_id;
+
+    let uri_str = format!(
+        "{}/v1/organization/{organizationId}/job/{jobId}/advancedSettings/context",
+        configuration.base_path,
+        organizationId = crate::apis::urlencode(p_path_organization_id),
+        jobId = crate::apis::urlencode(p_path_job_id)
+    );
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AdvancedSettingsContextResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AdvancedSettingsContextResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetJobAdvancedSettingsContextError> =
+            serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent {
             status,
             content,
