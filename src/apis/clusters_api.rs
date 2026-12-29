@@ -400,6 +400,19 @@ pub enum LockClusterError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`patch_cluster_advanced_settings`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PatchClusterAdvancedSettingsError {
+    Status400(models::AdvancedSettingsProblemResponse),
+    Status401(),
+    Status403(models::ForbiddenErrorResponse),
+    Status404(),
+    Status409(models::AdvancedSettingsConflictProblemResponse),
+    Status503(models::AdvancedSettingsProblemResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`specify_cluster_cloud_provider_info`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -2960,6 +2973,73 @@ pub async fn lock_cluster(
     } else {
         let content = resp.text().await?;
         let entity: Option<LockClusterError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
+/// Saves only the keys of `changes` and `reset`: every other setting keeps its stored value. A key of `reset` goes back to its default for a new cluster of the same cloud provider, `kubernetes` type and `production` value. A body with no key in either saves nothing and returns the settings.  Put in `expected` the value you read for each key you change: when another save changed one since, nothing is saved and the API answers 409.  The settings are checked as they would be saved, with the rules of the PUT. Cluster administrator permission is required, as for the PUT.  The codes in the `errors` of a 400: * `INVALID_BODY`: the body isn't a JSON object of at most 1 MiB, without duplicate keys or   more than 10 levels of nesting, holding only `changes` (an object), `reset` (a list of   keys) and `expected` (an object); or a key is twice in `reset`. * `UNKNOWN_KEY`: `key`, as sent, is not a cluster setting. * `ALIAS_KEY`: the key sent is an old name of the setting `key`. * `CHANGED_AND_RESET`: the key is both in `changes` and in `reset`. * `EXPECTED_WITHOUT_CHANGE`: the key is in `expected` only. * `INVALID_TYPE`: the value doesn't have the key's type, or is `null` for a key that can't   be null. * `RESET_NOT_ALLOWED`: `k8s.deploy_api_gateway`, `k8s.remove_nginx` and   `k8s.use_api_gateway` can't be reset, only set in `changes`. * `NOT_EDITABLE`: the platform catalog manages the cluster (`is_catalog_managed`), and the   key is not one of the few left to edit there. * `INVALID_VALUE`: a check of the settings refused the value, or the `tls_key` of   `envoy.custom_certificate` is a `sha256:` fingerprint instead of the private key. On a   cluster the catalog manages, a check's error about a setting outside the few left to edit   has `key` set to `\"\"` and a message that doesn't name it, and `related_keys` lists only   settings left to edit.  A 500 means the stored settings can't be read: nothing was saved.
+pub async fn patch_cluster_advanced_settings(
+    configuration: &configuration::Configuration,
+    organization_id: &str,
+    cluster_id: &str,
+    advanced_settings_patch_request: models::AdvancedSettingsPatchRequest,
+) -> Result<models::ClusterAdvancedSettings, Error<PatchClusterAdvancedSettingsError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_organization_id = organization_id;
+    let p_path_cluster_id = cluster_id;
+    let p_body_advanced_settings_patch_request = advanced_settings_patch_request;
+
+    let uri_str = format!(
+        "{}/organization/{organizationId}/cluster/{clusterId}/advancedSettings",
+        configuration.base_path,
+        organizationId = crate::apis::urlencode(p_path_organization_id),
+        clusterId = crate::apis::urlencode(p_path_cluster_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(reqwest::Method::PATCH, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_body_advanced_settings_patch_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClusterAdvancedSettings`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClusterAdvancedSettings`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<PatchClusterAdvancedSettingsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent {
             status,
             content,

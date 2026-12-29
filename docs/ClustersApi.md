@@ -42,6 +42,7 @@ Method | HTTP request | Description
 [**list_eks_anywhere_commits**](ClustersApi.md#list_eks_anywhere_commits) | **GET** /organization/{organizationId}/cluster/{clusterId}/eks-anywhere/commits | List EKS Anywhere commits
 [**list_organization_cluster**](ClustersApi.md#list_organization_cluster) | **GET** /organization/{organizationId}/cluster | List organization clusters
 [**lock_cluster**](ClustersApi.md#lock_cluster) | **POST** /cluster/{clusterId}/lock | Lock Cluster
+[**patch_cluster_advanced_settings**](ClustersApi.md#patch_cluster_advanced_settings) | **PATCH** /organization/{organizationId}/cluster/{clusterId}/advancedSettings | Change some advanced settings
 [**specify_cluster_cloud_provider_info**](ClustersApi.md#specify_cluster_cloud_provider_info) | **POST** /organization/{organizationId}/cluster/{clusterId}/cloudProviderInfo | Specify cluster cloud provider info and credentials
 [**start_cluster_analysis**](ClustersApi.md#start_cluster_analysis) | **POST** /clusters/{clusterId}/analysis | Start cluster analysis
 [**stop_cluster**](ClustersApi.md#stop_cluster) | **POST** /organization/{organizationId}/cluster/{clusterId}/stop | Stop cluster
@@ -1238,6 +1239,38 @@ Name | Type | Description  | Required | Notes
 
 - **Content-Type**: application/json
 - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## patch_cluster_advanced_settings
+
+> models::ClusterAdvancedSettings patch_cluster_advanced_settings(organization_id, cluster_id, advanced_settings_patch_request)
+Change some advanced settings
+
+Saves only the keys of `changes` and `reset`: every other setting keeps its stored value. A key of `reset` goes back to its default for a new cluster of the same cloud provider, `kubernetes` type and `production` value. A body with no key in either saves nothing and returns the settings.  Put in `expected` the value you read for each key you change: when another save changed one since, nothing is saved and the API answers 409.  The settings are checked as they would be saved, with the rules of the PUT. Cluster administrator permission is required, as for the PUT.  The codes in the `errors` of a 400: * `INVALID_BODY`: the body isn't a JSON object of at most 1 MiB, without duplicate keys or   more than 10 levels of nesting, holding only `changes` (an object), `reset` (a list of   keys) and `expected` (an object); or a key is twice in `reset`. * `UNKNOWN_KEY`: `key`, as sent, is not a cluster setting. * `ALIAS_KEY`: the key sent is an old name of the setting `key`. * `CHANGED_AND_RESET`: the key is both in `changes` and in `reset`. * `EXPECTED_WITHOUT_CHANGE`: the key is in `expected` only. * `INVALID_TYPE`: the value doesn't have the key's type, or is `null` for a key that can't   be null. * `RESET_NOT_ALLOWED`: `k8s.deploy_api_gateway`, `k8s.remove_nginx` and   `k8s.use_api_gateway` can't be reset, only set in `changes`. * `NOT_EDITABLE`: the platform catalog manages the cluster (`is_catalog_managed`), and the   key is not one of the few left to edit there. * `INVALID_VALUE`: a check of the settings refused the value, or the `tls_key` of   `envoy.custom_certificate` is a `sha256:` fingerprint instead of the private key. On a   cluster the catalog manages, a check's error about a setting outside the few left to edit   has `key` set to `\"\"` and a message that doesn't name it, and `related_keys` lists only   settings left to edit.  A 500 means the stored settings can't be read: nothing was saved. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**organization_id** | **uuid::Uuid** | Organization ID | [required] |
+**cluster_id** | **uuid::Uuid** | Cluster ID | [required] |
+**advanced_settings_patch_request** | [**AdvancedSettingsPatchRequest**](AdvancedSettingsPatchRequest.md) |  | [required] |
+
+### Return type
+
+[**models::ClusterAdvancedSettings**](ClusterAdvancedSettings.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

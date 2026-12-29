@@ -44,6 +44,19 @@ pub enum GetTerraformAdvancedSettingsContextError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`patch_terraform_advanced_settings`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PatchTerraformAdvancedSettingsError {
+    Status400(models::AdvancedSettingsProblemResponse),
+    Status401(),
+    Status403(models::ForbiddenErrorResponse),
+    Status404(),
+    Status409(models::AdvancedSettingsConflictProblemResponse),
+    Status503(models::AdvancedSettingsProblemResponse),
+    UnknownValue(serde_json::Value),
+}
+
 pub async fn edit_terraform_advanced_settings(
     configuration: &configuration::Configuration,
     terraform_id: &str,
@@ -219,6 +232,71 @@ pub async fn get_terraform_advanced_settings_context(
     } else {
         let content = resp.text().await?;
         let entity: Option<GetTerraformAdvancedSettingsContextError> =
+            serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
+/// Saves only the keys of `changes` and `reset`: every other setting keeps its stored value. A key of `reset` goes back to the value a new Terraform service on the same cluster gets. A body with no key in either saves nothing and returns the settings.  Put in `expected` the value you read for each key you change: when another save changed one since, nothing is saved and the API answers 409.  The settings are checked as they would be saved, with the rules of the PUT. The caller needs the manager permission on the project and the viewer permission on the cluster, as for the PUT.  The codes in the `errors` of a 400: * `INVALID_BODY`: the body isn't a JSON object of at most 1 MiB, without duplicate keys or   more than 10 levels of nesting, holding only `changes` (an object), `reset` (a list of   keys) and `expected` (an object); or a key is twice in `reset`. * `UNKNOWN_KEY`: `key`, as sent, is not a Terraform service setting. * `ALIAS_KEY`: the key sent is an old name of the setting `key`. * `CHANGED_AND_RESET`: the key is both in `changes` and in `reset`. * `EXPECTED_WITHOUT_CHANGE`: the key is in `expected` only. * `INVALID_TYPE`: the value doesn't have the key's type, or is `null` for a key that can't   be null. * `INVALID_VALUE`: a check of the settings, those of the `build.*` keys included, refused   the value.  A 500 means the stored settings can't be read: nothing was saved.
+pub async fn patch_terraform_advanced_settings(
+    configuration: &configuration::Configuration,
+    terraform_id: &str,
+    advanced_settings_patch_request: models::AdvancedSettingsPatchRequest,
+) -> Result<models::TerraformAdvancedSettings, Error<PatchTerraformAdvancedSettingsError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_terraform_id = terraform_id;
+    let p_body_advanced_settings_patch_request = advanced_settings_patch_request;
+
+    let uri_str = format!(
+        "{}/terraform/{terraformId}/advancedSettings",
+        configuration.base_path,
+        terraformId = crate::apis::urlencode(p_path_terraform_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(reqwest::Method::PATCH, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_body_advanced_settings_patch_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TerraformAdvancedSettings`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TerraformAdvancedSettings`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<PatchTerraformAdvancedSettingsError> =
             serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent {
             status,
