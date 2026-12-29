@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **build_cpu_max_in_milli** | Option<**i32**> | define the max cpu resources (in milli) | [optional]
 **build_ram_max_in_gib** | Option<**i32**> | define the max ram resources (in gib) | [optional]
 **build_ephemeral_storage_in_gib** | Option<**i32**> | Ephemeral storage for the build (in GiB) | [optional]
+**build_disable_buildkit_cache** | Option<**bool**> | Disables the BuildKit registry cache during the build: each build starts from scratch instead of reusing the layers of earlier builds. Defaults to false. Set `disable_buildkit_cache` of the service's build settings instead.  | [optional]
 **build_skip_git_submodules** | Option<**bool**> | skip git submodules update when cloning the repository | [optional]
 **deployment_termination_grace_period_seconds** | Option<**i32**> | define how long in seconds an application is supposed to be stopped gracefully | [optional]
 **deployment_affinity_node_required** | Option<**std::collections::HashMap<String, String>**> | Set pod placement on specific Kubernetes nodes labels. Its `karpenter.sh/nodepool` entry is the service's `node_pool`: prefer that field.  | [optional]

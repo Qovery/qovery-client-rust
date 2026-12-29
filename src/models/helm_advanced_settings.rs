@@ -146,6 +146,222 @@ pub struct HelmAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub network_ingress_enable_sticky_session: Option<bool>,
+    /// An NGINX ingress setting: the headers added to every response sent to visitors, header name to value, such as `X-Frame-Options` or `Content-Security-Policy`. Defaults to `{}`.  Don't put credentials in it: it is stored and returned as written to everyone who can read this service.
+    #[serde(
+        rename = "network.ingress.add_headers",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_ingress_add_headers: Option<std::collections::HashMap<String, String>>,
+    /// An NGINX ingress setting: the headers set on every request forwarded to the service, header name to value. Defaults to `{}`.  Don't put credentials in it: it is stored and returned as written to everyone who can read this service.
+    #[serde(
+        rename = "network.ingress.proxy_set_headers",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_ingress_proxy_set_headers: Option<std::collections::HashMap<String, String>>,
+    /// An NGINX ingress setting: the rate limit, in requests per minute. `null` (the default): no limit.
+    #[serde(
+        rename = "network.ingress.nginx_limit_rpm",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_ingress_nginx_limit_rpm: Option<Option<i32>>,
+    /// An NGINX ingress setting: the rate limit, in requests per second. `null` (the default): no limit.
+    #[serde(
+        rename = "network.ingress.nginx_limit_rps",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_ingress_nginx_limit_rps: Option<Option<i32>>,
+    /// An NGINX ingress setting: the burst size of the rate limits, as a multiple of `network.ingress.nginx_limit_rps` or `network.ingress.nginx_limit_rpm`: how many requests over the limit a client may send in a short burst. `null` (the default): NGINX's default.
+    #[serde(
+        rename = "network.ingress.nginx_limit_burst_multiplier",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_ingress_nginx_limit_burst_multiplier: Option<Option<i32>>,
+    /// An NGINX ingress setting: the most connections open at once from one IP address. `null` (the default): no limit.
+    #[serde(
+        rename = "network.ingress.nginx_limit_connections",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_ingress_nginx_limit_connections: Option<Option<i32>>,
+    /// An NGINX ingress setting: NGINX configuration added to the `server` block of the service's ingress, which NGINX runs as written. `null` (the default): none.  Changing it needs the admin permission on the project and on the cluster, otherwise the API answers 403.  Don't put credentials in it: it is stored and returned as written to everyone who can read this service.
+    #[serde(
+        rename = "network.ingress.nginx_controller_server_snippet",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_ingress_nginx_controller_server_snippet: Option<Option<String>>,
+    /// An NGINX ingress setting: NGINX configuration added to the `location` block of the service's ingress, which NGINX runs as written. `null` (the default): none.  Changing it needs the admin permission on the project and on the cluster, otherwise the API answers 403.  Don't put credentials in it: it is stored and returned as written to everyone who can read this service.
+    #[serde(
+        rename = "network.ingress.nginx_controller_configuration_snippet",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_ingress_nginx_controller_configuration_snippet: Option<Option<String>>,
+    /// An NGINX ingress setting: the HTTP status codes, from 100 to 599 and separated by commas, for which NGINX serves its own error page instead of the service's response. `null` (the default): none.
+    #[serde(
+        rename = "network.ingress.nginx_custom_http_errors",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_ingress_nginx_custom_http_errors: Option<Option<String>>,
+    /// Sends every request of a visitor to the same instance (session affinity) through the Gateway API route. `network.gateway_api.sticky_session_type` sets how a visitor is recognised. Defaults to false.
+    #[serde(
+        rename = "network.gateway_api.enable_sticky_session",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_enable_sticky_session: Option<bool>,
+    /// How the Gateway API route recognises a visitor when `network.gateway_api.enable_sticky_session` is true: `Cookie` (the gateway sets a cookie in the browser), `SourceIP` (visitors behind the same address share an instance), or a request header, written `{\"Header\":{\"name\":\"X-Header\"}}`. A bare header name, as older settings hold it, is read as a header too. Defaults to `Cookie`.
+    #[serde(
+        rename = "network.gateway_api.sticky_session_type",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_sticky_session_type: Option<String>,
+    /// Redirects every HTTP request to its HTTPS URL with a 301 through the Gateway API route. Defaults to true.
+    #[serde(
+        rename = "network.gateway_api.force_ssl_redirect",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_force_ssl_redirect: Option<bool>,
+    /// Adds CORS headers to the responses of the Gateway API route, from `network.gateway_api.cors_allow_origin`, `network.gateway_api.cors_allow_methods` and `network.gateway_api.cors_allow_headers`, so that websites on other domains can call the service from a browser. Defaults to false.
+    #[serde(
+        rename = "network.gateway_api.enable_cors",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_enable_cors: Option<bool>,
+    /// The origins allowed to call the service from a browser when `network.gateway_api.enable_cors` is true, separated by commas: the `Access-Control-Allow-Origin` header. Defaults to `*`, every origin. Don't put credentials in it.
+    #[serde(
+        rename = "network.gateway_api.cors_allow_origin",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_cors_allow_origin: Option<String>,
+    /// The HTTP methods allowed in cross-origin requests when `network.gateway_api.enable_cors` is true, separated by commas: the `Access-Control-Allow-Methods` header. Defaults to `GET, PUT, POST, DELETE, PATCH, OPTIONS`. Don't put credentials in it.
+    #[serde(
+        rename = "network.gateway_api.cors_allow_methods",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_cors_allow_methods: Option<String>,
+    /// The request headers allowed in cross-origin requests when `network.gateway_api.enable_cors` is true, separated by commas: the `Access-Control-Allow-Headers` header. Defaults to `DNT,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range,Authorization`. Don't put credentials in it.
+    #[serde(
+        rename = "network.gateway_api.cors_allow_headers",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_cors_allow_headers: Option<String>,
+    /// The IPv4 or IPv6 addresses or CIDR ranges allowed to reach the service through the Gateway API route, separated by commas: every other source is refused. Defaults to `0.0.0.0/0, ::/0`, everyone. Empty: everyone.
+    #[serde(
+        rename = "network.gateway_api.whitelist_source_range",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_whitelist_source_range: Option<String>,
+    /// The IPv4 or IPv6 addresses or CIDR ranges refused by the Gateway API route, separated by commas: every other source is allowed. Empty (the default): nobody is refused.
+    #[serde(
+        rename = "network.gateway_api.denylist_source_range",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_denylist_source_range: Option<String>,
+    /// The name of an environment variable of the service that holds the users of HTTP basic authentication on the Gateway API route, as plain `htpasswd` content (not base64), one `username:{SHA}...` entry per line. Visitors must then give a user name and a password. Empty (the default): no password.  It names the variable and never holds credentials: put the `htpasswd` content in a secret variable of the service.
+    #[serde(
+        rename = "network.gateway_api.basic_auth_env_var",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_basic_auth_env_var: Option<String>,
+    /// The most requests per minute the service accepts through the Gateway API route: the others get a 429. `null` (the default) or 0: no limit.
+    #[serde(
+        rename = "network.gateway_api.route_limit_rpm",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_route_limit_rpm: Option<Option<i32>>,
+    /// The most requests per second the service accepts through the Gateway API route: the others get a 429. `null` (the default) or 0: no limit.
+    #[serde(
+        rename = "network.gateway_api.route_limit_rps",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_route_limit_rps: Option<Option<i32>>,
+    /// The IPv4 or IPv6 addresses or CIDR ranges that `network.gateway_api.route_limit_rpm` and `network.gateway_api.route_limit_rps` apply to, separated by commas: traffic from other sources isn't limited. Empty (the default): the limits apply to every visitor.
+    #[serde(
+        rename = "network.gateway_api.route_limit_source_cidrs",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_route_limit_source_cidrs: Option<String>,
+    /// The request headers, separated by commas, whose values `network.gateway_api.route_limit_rpm` and `network.gateway_api.route_limit_rps` count requests by (for example the header that carries an API key), instead of the source IP address. Empty (the default): counted by source IP address. Don't put credentials in it.
+    #[serde(
+        rename = "network.gateway_api.route_limit_headers",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_route_limit_headers: Option<String>,
+    /// The headers added to every response the Gateway API route sends to visitors, header name to value. Names use `[-a-zA-Z0-9]` only, values printable ASCII characters. Defaults to `{}`.  Don't put credentials in it: it is stored and returned as written to everyone who can read this service.
+    #[serde(
+        rename = "network.gateway_api.add_headers",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_add_headers: Option<std::collections::HashMap<String, String>>,
+    /// The headers set on every request the Gateway API route forwards to the service, header name to value: each replaces a header of the same name. Names use `[-a-zA-Z0-9]` only, values printable ASCII characters. Defaults to `{}`.  Don't put credentials in it: it is stored and returned as written to everyone who can read this service.
+    #[serde(
+        rename = "network.gateway_api.proxy_set_headers",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_proxy_set_headers: Option<std::collections::HashMap<String, String>>,
+    /// The HTTP status codes, from 100 to 599 and separated by commas, for which the Gateway API route serves its own error page instead of the service's response. `null` (the default): none.
+    #[serde(
+        rename = "network.gateway_api.custom_http_errors",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_custom_http_errors: Option<Option<String>>,
+    /// The most connections open at once from the Gateway API route to all the instances of the service: new ones get a 503. `null` (the default) or 0: no limit.
+    #[serde(
+        rename = "network.gateway_api.circuit_breaker.max_connections",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_circuit_breaker_max_connections: Option<Option<i32>>,
+    /// The most requests the Gateway API route holds while they wait for a connection to the service: new ones get a 503. `null` (the default) or 0: no limit.
+    #[serde(
+        rename = "network.gateway_api.circuit_breaker.max_pending_requests",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_circuit_breaker_max_pending_requests: Option<Option<i32>>,
+    /// The most requests, active and waiting, the Gateway API route has open at once to the service: new ones get a 503. `null` (the default) or 0: no limit.
+    #[serde(
+        rename = "network.gateway_api.circuit_breaker.max_parallel_requests",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_circuit_breaker_max_parallel_requests: Option<Option<i32>>,
+    /// How long, in seconds, a connection from the Gateway API route to the service stays idle before the first TCP keepalive probe. `null` (the default) or 0: the gateway's default.
+    #[serde(
+        rename = "network.gateway_api.tcp_keepalive_idle_time_seconds",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_tcp_keepalive_idle_time_seconds: Option<Option<i32>>,
+    /// The time, in seconds, between two TCP keepalive probes on an idle connection from the Gateway API route to the service. `null` (the default) or 0: the gateway's default.
+    #[serde(
+        rename = "network.gateway_api.tcp_keepalive_interval_seconds",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_tcp_keepalive_interval_seconds: Option<Option<i32>>,
     /// Sets a timeout (in seconds) for requests proxied through the Gateway API route.
     #[serde(
         rename = "network.gateway_api.http_request_timeout_seconds",
@@ -162,6 +378,14 @@ pub struct HelmAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub network_gateway_api_http_connection_idle_timeout_seconds: Option<Option<i32>>,
+    /// How long, in seconds, an HTTP stream proxied through the Gateway API route may last, even while data goes through it: the gateway closes it after that (Envoy's `max_stream_duration`). `null` (the default) or 0: the cluster's `envoy.gateway_api.http_max_stream_duration_seconds`, or the gateway's default when the cluster has none.
+    #[serde(
+        rename = "network.gateway_api.http_max_stream_duration_seconds",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_gateway_api_http_max_stream_duration_seconds: Option<Option<i32>>,
     /// Sets the number of retry attempts for requests proxied through the Gateway API route.
     #[serde(
         rename = "network.gateway_api.retry.num_retries",
@@ -222,8 +446,40 @@ impl HelmAdvancedSettings {
             network_ingress_extra_headers: None,
             network_ingress_basic_auth_env_var: None,
             network_ingress_enable_sticky_session: None,
+            network_ingress_add_headers: None,
+            network_ingress_proxy_set_headers: None,
+            network_ingress_nginx_limit_rpm: None,
+            network_ingress_nginx_limit_rps: None,
+            network_ingress_nginx_limit_burst_multiplier: None,
+            network_ingress_nginx_limit_connections: None,
+            network_ingress_nginx_controller_server_snippet: None,
+            network_ingress_nginx_controller_configuration_snippet: None,
+            network_ingress_nginx_custom_http_errors: None,
+            network_gateway_api_enable_sticky_session: None,
+            network_gateway_api_sticky_session_type: None,
+            network_gateway_api_force_ssl_redirect: None,
+            network_gateway_api_enable_cors: None,
+            network_gateway_api_cors_allow_origin: None,
+            network_gateway_api_cors_allow_methods: None,
+            network_gateway_api_cors_allow_headers: None,
+            network_gateway_api_whitelist_source_range: None,
+            network_gateway_api_denylist_source_range: None,
+            network_gateway_api_basic_auth_env_var: None,
+            network_gateway_api_route_limit_rpm: None,
+            network_gateway_api_route_limit_rps: None,
+            network_gateway_api_route_limit_source_cidrs: None,
+            network_gateway_api_route_limit_headers: None,
+            network_gateway_api_add_headers: None,
+            network_gateway_api_proxy_set_headers: None,
+            network_gateway_api_custom_http_errors: None,
+            network_gateway_api_circuit_breaker_max_connections: None,
+            network_gateway_api_circuit_breaker_max_pending_requests: None,
+            network_gateway_api_circuit_breaker_max_parallel_requests: None,
+            network_gateway_api_tcp_keepalive_idle_time_seconds: None,
+            network_gateway_api_tcp_keepalive_interval_seconds: None,
             network_gateway_api_http_request_timeout_seconds: None,
             network_gateway_api_http_connection_idle_timeout_seconds: None,
+            network_gateway_api_http_max_stream_duration_seconds: None,
             network_gateway_api_retry_num_retries: None,
             network_gateway_api_retry_retry_on: None,
             network_gateway_api_retry_http_status_codes: None,

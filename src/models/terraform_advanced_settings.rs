@@ -37,6 +37,12 @@ pub struct TerraformAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub build_ephemeral_storage_in_gib: Option<i32>,
+    /// Disables the BuildKit registry cache during the build: each build starts from scratch instead of reusing the layers of earlier builds. Defaults to false. Set `disable_buildkit_cache` of the service's build settings instead.
+    #[serde(
+        rename = "build.disable_buildkit_cache",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub build_disable_buildkit_cache: Option<bool>,
     /// skip git submodules update when cloning the repository
     #[serde(
         rename = "build.skip_git_submodules",
@@ -76,6 +82,7 @@ impl TerraformAdvancedSettings {
             build_cpu_max_in_milli: None,
             build_ram_max_in_gib: None,
             build_ephemeral_storage_in_gib: None,
+            build_disable_buildkit_cache: None,
             build_skip_git_submodules: None,
             deployment_termination_grace_period_seconds: None,
             deployment_affinity_node_required: None,

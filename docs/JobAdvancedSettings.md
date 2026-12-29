@@ -19,6 +19,9 @@ Name | Type | Description | Notes
 **security_service_account_name** | Option<**String**> | Allows you to set an existing Kubernetes service account name  | [optional]
 **security_automount_service_account_token** | Option<**bool**> | Automount Kubernetes service account token to have access to Kubernetes API from pods  | [optional]
 **security_read_only_root_filesystem** | Option<**bool**> | Mounts the container's root filesystem as read-only  | [optional]
+**resources_override_limit_cpu_in_milli** | Option<**i32**> | The most CPU one instance of the service may use, in millicores (1000 is one vCPU). It must be at least the CPU the service reserves, or -1 to remove the limit: the instance may then use all the CPU of its node. `null` (the default): the CPU the service reserves. Setting it needs the cluster setting `allow_service_cpu_overcommit` to be true.  | [optional]
+**resources_override_limit_ram_in_mib** | Option<**i32**> | The most memory one instance of the service may use, in MiB: above it, the instance is killed. It must be at least the memory the service reserves. `null` (the default): the memory the service reserves. Setting it needs the cluster setting `allow_service_ram_overcommit` to be true.  | [optional]
+**network_dns_ndots** | Option<**i32**> | The DNS `ndots` option of the service's pods: a name with fewer dots than this is first looked up with the cluster's search domains appended. A value of 1 saves DNS queries for a service that mostly calls outside domains. `null` (the default): the Kubernetes default, 5.  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

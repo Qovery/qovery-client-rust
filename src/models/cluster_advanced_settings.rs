@@ -169,6 +169,48 @@ pub struct ClusterAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub aws_eks_enable_alb_controller: Option<bool>,
+    /// AWS only. Number of replicas of the AWS Load Balancer Controller. At least 1; 2 or more on a production cluster, for high availability. Default: 2.
+    #[serde(
+        rename = "aws.eks.alb_controller.replicas",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aws_eks_alb_controller_replicas: Option<i32>,
+    /// AWS only. Minimum CPU, in millicores, the vertical pod autoscaler gives the AWS Load Balancer Controller. At most `aws.eks.alb_controller.vpa.vcpu.max_in_milli_cpu`. Default: 250.
+    #[serde(
+        rename = "aws.eks.alb_controller.vpa.vcpu.min_in_milli_cpu",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aws_eks_alb_controller_vpa_vcpu_min_in_milli_cpu: Option<i32>,
+    /// AWS only. Maximum CPU, in millicores, the vertical pod autoscaler gives the AWS Load Balancer Controller. At least `aws.eks.alb_controller.vpa.vcpu.min_in_milli_cpu`. Default: 250.
+    #[serde(
+        rename = "aws.eks.alb_controller.vpa.vcpu.max_in_milli_cpu",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aws_eks_alb_controller_vpa_vcpu_max_in_milli_cpu: Option<i32>,
+    /// AWS only. Minimum memory, in MiB, the vertical pod autoscaler gives the AWS Load Balancer Controller. At most `aws.eks.alb_controller.vpa.memory.max_in_mib`. Default: 128.
+    #[serde(
+        rename = "aws.eks.alb_controller.vpa.memory.min_in_mib",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aws_eks_alb_controller_vpa_memory_min_in_mib: Option<i32>,
+    /// AWS only. Maximum memory, in MiB, the vertical pod autoscaler gives the AWS Load Balancer Controller. At least `aws.eks.alb_controller.vpa.memory.min_in_mib`. Default: 128.
+    #[serde(
+        rename = "aws.eks.alb_controller.vpa.memory.max_in_mib",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aws_eks_alb_controller_vpa_memory_max_in_mib: Option<i32>,
+    /// AWS only. IP ranges, IPv4 or IPv6 in CIDR notation, allowed to reach the cluster's network load balancer. They apply to every service behind it. A range added to the list must be in canonical form, with no host bits set. Default: an empty list.
+    #[serde(
+        rename = "aws.eks.alb_controller.load_balancer_source_ranges",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aws_eks_alb_controller_load_balancer_source_ranges: Option<Vec<String>>,
+    /// AWS only. Whether the cluster's load balancer can be reached from the internet:   * `internet-facing`: reachable from the internet   * `internal`: reachable only from the cluster's VPC, for example for internal tools behind a VPN Changing it replaces the load balancer, with up to a few minutes of downtime. Default: `internet-facing`.
+    #[serde(
+        rename = "aws.eks.alb_controller.load_balancer_scheme",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aws_eks_alb_controller_load_balancer_scheme: Option<String>,
     /// Enable the AWS EFS CSI driver EKS add-on to provision EFS-backed persistent volumes on the cluster.
     #[serde(
         rename = "aws.eks.enable_efs_addon",
@@ -196,6 +238,9 @@ pub struct ClusterAdvancedSettings {
     /// Select the size of the main load_balancer (only effective for Scaleway)
     #[serde(rename = "load_balancer.size", skip_serializing_if = "Option::is_none")]
     pub load_balancer_size: Option<String>,
+    /// Sizing profile of the cluster, which sets its default resource allocation. One of:   * `Small`: 3 to 5 nodes, 12 to 20 vCPUs, about 50 to 100 pods (development, staging, small internal tools)   * `Medium`: 6 to 10 nodes, 48 to 80 vCPUs, about 200 to 400 pods (most production apps)   * `Large`: 11 to 20 nodes, 176 to 320 vCPUs, about 500 to 1,000 pods (high traffic, many microservices)   * `ExtraLarge`: more than 20 nodes, 400 vCPUs and 1,000 pods (intensive data processing, AI workloads) Default: `Medium`.
+    #[serde(rename = "cluster.profile", skip_serializing_if = "Option::is_none")]
+    pub cluster_profile: Option<String>,
     /// Number of availability zones the cluster nodes run in. A value below 3 is only accepted on AWS EKS clusters with Karpenter, Azure AKS clusters and Scaleway Kapsule clusters. Production clusters run in 2 or 3 zones: a single zone is refused on a production cluster, and a cluster created with a single zone can't be switched to production. AWS: nodes and NAT gateways run in the first zones of the region. The VPC keeps all its subnets in every zone, so managed databases are not affected; the private subnets of the other zones route through the first zone's NAT gateway. Azure: subnets, NAT gateways and node pools are created in the first zones of the region. Scaleway: node pools are created in the cluster zone first, where the public gateway runs. It can only be set before the first deployment of the cluster. When absent, it defaults to 3, which keeps the current zone layout.
     #[serde(
         rename = "cluster.zones_count",
@@ -250,12 +295,27 @@ pub struct ClusterAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub database_redis_allowed_cidrs: Option<Vec<String>>,
+    /// AWS EKS only. Members of the AWS IAM group `aws.iam.admin_group` become administrators of the cluster. `aws.iam.admin_group` must be set when it is true. Default: true.
+    #[serde(
+        rename = "aws.iam.enable_admin_group_sync",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aws_iam_enable_admin_group_sync: Option<bool>,
     /// AWS IAM group name with cluster access
     #[serde(
         rename = "aws.iam.admin_group",
         skip_serializing_if = "Option::is_none"
     )]
     pub aws_iam_admin_group: Option<String>,
+    /// AWS EKS only. Lets IAM users connect to the cluster with AWS SSO, through the role `aws.iam.sso_role_arn`, which must be set when it is true. Default: false.
+    #[serde(rename = "aws.iam.enable_sso", skip_serializing_if = "Option::is_none")]
+    pub aws_iam_enable_sso: Option<bool>,
+    /// AWS only. ARN of the SSO role your team connects to the cluster with, when `aws.iam.enable_sso` is true. Don't put credentials in it. Default: empty.
+    #[serde(
+        rename = "aws.iam.sso_role_arn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aws_iam_sso_role_arn: Option<String>,
     /// Specify the [IMDS](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html) version you want to use:   * `required`: IMDS V2 only   * `optional`: IMDS V1 + V2
     #[serde(
         rename = "aws.eks.ec2.metadata_imds",
@@ -301,6 +361,30 @@ pub struct ClusterAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub aws_eks_karpenter_preference_policy: Option<AwsEksKarpenterPreferencePolicy>,
+    /// AWS only. ARN of your AWS KMS key, `arn:aws:kms:<region>:<account-id>:key/<key-id>`, that encrypts the cluster's Kubernetes secrets. Don't put credentials in it. Once set, it can't be removed: going back needs a new cluster. Default: empty, no encryption with your own key.
+    #[serde(
+        rename = "aws.eks.encrypt_secrets_kms_key_arn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aws_eks_encrypt_secrets_kms_key_arn: Option<String>,
+    /// AWS EKS only. Turns on the EKS Pod Identity add-on, so pods can get AWS permissions through EKS Pod Identity. Default: false.
+    #[serde(
+        rename = "aws.eks.enable_pod_identity_addon",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aws_eks_enable_pod_identity_addon: Option<bool>,
+    /// AWS EKS with Karpenter only. Caches the public ECR images of the Qovery-managed infrastructure components in the private ECR registry of the cluster's AWS account and region, so nodes pull less through the NAT gateway. On a VPC managed by Qovery, the cluster must use NAT gateways. Default: false.
+    #[serde(
+        rename = "aws.ecr.enable_pull_through_cache",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aws_ecr_enable_pull_through_cache: Option<bool>,
+    /// AWS EKS only. Customer-managed IAM policies attached to the Qovery-managed EKS worker and Karpenter node roles, each listed once as an ARN: `arn:<aws-partition>:iam::<account-id>:policy/<name>`. Qovery manages the attachments across cluster updates; you create and manage the policies in your AWS account. Nodes using either role get their permissions, and so do pods that use the node's role: scope each policy to what those nodes need. Don't put credentials in it. Default: an empty list.
+    #[serde(
+        rename = "aws.eks.node_iam_policy_arns",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aws_eks_node_iam_policy_arns: Option<Vec<String>>,
     #[serde(
         rename = "pleco.resources_ttl",
         skip_serializing_if = "Option::is_none"
@@ -335,6 +419,85 @@ pub struct ClusterAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub nginx_memory_limit_in_mib: Option<i32>,
+    /// Sends the cluster's traffic through Envoy Gateway (Gateway API) instead of the NGINX ingress controller. Requires `k8s.deploy_api_gateway` set to true. Turning it on can cause 30 seconds to 3 minutes of downtime on custom domains while DNS propagates. New services are then exposed through Envoy Gateway; NGINX stays deployed, but routes nothing. Default: false; Qovery sets it to true when it creates a cluster.
+    #[serde(
+        rename = "k8s.use_api_gateway",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub k8s_use_api_gateway: Option<bool>,
+    /// Deploys Envoy Gateway (Gateway API) on the cluster next to the NGINX ingress controller: both run, and services also get a URL served by Envoy Gateway. Default: false; Qovery sets it to true when it creates a cluster.
+    #[serde(
+        rename = "k8s.deploy_api_gateway",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub k8s_deploy_api_gateway: Option<bool>,
+    /// Uninstalls the NGINX ingress controller, once all the traffic goes through Envoy Gateway. Default: false; Qovery sets it to true when it creates a cluster.
+    #[serde(rename = "k8s.remove_nginx", skip_serializing_if = "Option::is_none")]
+    pub k8s_remove_nginx: Option<bool>,
+    /// Static public IPs that you own, for the load balancer of the cluster's Envoy Gateway. Qovery maps them to the cloud provider's Kubernetes Service annotations. Each value is non-empty and listed once:   * AWS EKS: up to 3 Elastic IP allocation IDs (`eipalloc-...`)   * GCP GKE: up to 2 address resource names, for single or dual stack   * Azure AKS: up to 2 IP addresses without a prefix length, one IPv4 and one IPv6   * Scaleway Kapsule: up to 2 IP IDs (UUIDs) Refused on other cluster kinds. Changing it can recreate the Service and the cloud load balancer before the new IPs are used: plan a maintenance window, for tens of seconds to a few minutes of downtime. Don't put credentials in it. Default: an empty list.
+    #[serde(
+        rename = "k8s.gateway.load_balancer_ip_allocation_ids",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub k8s_gateway_load_balancer_ip_allocation_ids: Option<Vec<String>>,
+    /// Average CPU use of the Envoy proxies that serve the cluster's traffic above which the horizontal pod autoscaler adds proxies. A fraction from 0.0 to 1.0: 0.8 means 80 %. Default: null, not set.
+    #[serde(
+        rename = "envoy.hpa.cpu_average_utilization_percentage_threshold",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_hpa_cpu_average_utilization_percentage_threshold: Option<Option<f64>>,
+    /// Average memory use of the Envoy proxies that serve the cluster's traffic above which the horizontal pod autoscaler adds proxies. A fraction from 0.0 to 1.0: 0.8 means 80 %. Default: null, not set.
+    #[serde(
+        rename = "envoy.hpa.memory_average_utilization_percentage_threshold",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_hpa_memory_average_utilization_percentage_threshold: Option<Option<f64>>,
+    /// Minimum number of Envoy proxies that serve the cluster's traffic, even when traffic is low. At least 1, and at most `envoy.hpa.max_number_instances`. For example 2, so that one can fail, or 3, one per zone on 3 zones. Default: 2; Qovery sets it to 1 when it creates a non-production cluster.
+    #[serde(
+        rename = "envoy.hpa.min_number_instances",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_hpa_min_number_instances: Option<i32>,
+    /// Maximum number of Envoy proxies that serve the cluster's traffic, even at peak. At least 1, and at least `envoy.hpa.min_number_instances`. Default: 25.
+    #[serde(
+        rename = "envoy.hpa.max_number_instances",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_hpa_max_number_instances: Option<i32>,
+    /// Number of replicas of the Envoy Gateway controller, which carries the gateway's configuration, not your traffic. At least 1. Default: 2; Qovery sets it to 1 when it creates a non-production cluster.
+    #[serde(
+        rename = "envoy.gateway_controller.replicas",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_gateway_controller_replicas: Option<i32>,
+    /// CPU request, in millicores, of each Envoy Gateway controller pod, which carries the gateway's configuration, not your traffic. Not negative, at most `envoy.vcpu.limit_in_milli_cpu`, and at least 500 on GKE. Default: 250; Qovery sets it to 500 when it creates a GKE cluster.
+    #[serde(
+        rename = "envoy.vcpu.request_in_milli_cpu",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_vcpu_request_in_milli_cpu: Option<i32>,
+    /// CPU limit, in millicores, of each Envoy Gateway controller pod, which carries the gateway's configuration, not your traffic. At least `envoy.vcpu.request_in_milli_cpu`. Default: 250; Qovery sets it to 500 when it creates a GKE cluster.
+    #[serde(
+        rename = "envoy.vcpu.limit_in_milli_cpu",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_vcpu_limit_in_milli_cpu: Option<i32>,
+    /// Memory request, in MiB, of each Envoy Gateway controller pod, which carries the gateway's configuration, not your traffic. Not negative, and at most `envoy.memory.limit_in_mib`. Default: 768.
+    #[serde(
+        rename = "envoy.memory.request_in_mib",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_memory_request_in_mib: Option<i32>,
+    /// Memory limit, in MiB, of each Envoy Gateway controller pod, which carries the gateway's configuration, not your traffic. At least `envoy.memory.request_in_mib`. Default: 768.
+    #[serde(
+        rename = "envoy.memory.limit_in_mib",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_memory_limit_in_mib: Option<i32>,
     /// Sets the default request timeout (in seconds) applied to Gateway API routes when the service does not override it.
     #[serde(
         rename = "envoy.gateway_api.http_request_timeout_seconds",
@@ -351,6 +514,22 @@ pub struct ClusterAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub envoy_gateway_api_http_connection_idle_timeout_seconds: Option<Option<i32>>,
+    /// Stream idle timeout, in seconds, of the cluster's Envoy Gateway (Envoy `stream_idle_timeout`): a stream, such as a WebSocket or live updates, is closed when no data goes through it for this long. Not negative. After a change, redeploy the cluster's services to apply it. Default: null: Qovery sets none, and Envoy Gateway's default applies.
+    #[serde(
+        rename = "envoy.gateway_api.http_stream_idle_timeout_seconds",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_gateway_api_http_stream_idle_timeout_seconds: Option<Option<i32>>,
+    /// Default maximum stream duration, in seconds, applied to Gateway API routes when the service does not override it with `network.gateway_api.http_max_stream_duration_seconds` (Envoy `max_stream_duration`): a stream is closed after this long, even when it is in use. Not negative. After a change, redeploy the cluster's services to apply it. Default: null: Qovery sets none, and Envoy Gateway's default applies.
+    #[serde(
+        rename = "envoy.gateway_api.http_max_stream_duration_seconds",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_gateway_api_http_max_stream_duration_seconds: Option<Option<i32>>,
     /// Sets the default number of retry attempts applied to Gateway API routes when the service does not override it.
     #[serde(
         rename = "envoy.gateway_api.retry.num_retries",
@@ -391,12 +570,97 @@ pub struct ClusterAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub envoy_gateway_api_http_max_request_headers_count: Option<Option<i32>>,
+    /// When true, the cluster's Envoy Gateway keeps repeated slashes in request paths, such as `//`, instead of merging them into one. Default: false.
+    #[serde(
+        rename = "envoy.gateway_api.path.disable_merge_slashes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_gateway_api_path_disable_merge_slashes: Option<bool>,
+    /// What the cluster's Envoy Gateway does with escaped slashes and backslashes in request paths (`%2F`, `%2f`, `%5C`, `%5c`), for example `/files/a%2Fb`. One of:   * `KeepUnchanged`: the service receives `/files/a%2Fb`, for apps that rely on encoded slashes   * `UnescapeAndForward`: the service receives `/files/a/b`, with no redirect   * `UnescapeAndRedirect`: the visitor is redirected to `/files/a/b`   * `RejectRequest`: the gateway refuses the request with an error Default: `UnescapeAndRedirect`.
+    #[serde(
+        rename = "envoy.gateway_api.path.escaped_slashes_action",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_gateway_api_path_escaped_slashes_action: Option<String>,
+    /// Number of proxies in front of the cluster's Envoy Gateway, such as a CDN or a firewall, trusted in the `X-Forwarded-For` header, so services see the visitor's IP: for example 1 behind a CDN, 2 behind a CDN and a firewall. Not negative. Can't be set together with `envoy.client_ip_detection.x_forwarded_for.trusted_cidrs`: set only one of them. Default: null, no proxy in front.
+    #[serde(
+        rename = "envoy.client_ip_detection.x_forwarded_for.number_trusted_hops",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_client_ip_detection_x_forwarded_for_number_trusted_hops: Option<Option<i32>>,
+    /// IP ranges, IPv4 or IPv6 in CIDR notation, of the proxies in front of the cluster's Envoy Gateway, used to find the visitor's IP in the `X-Forwarded-For` header. Can't be set together with `envoy.client_ip_detection.x_forwarded_for.number_trusted_hops`: set only one of them. Default: an empty list.
+    #[serde(
+        rename = "envoy.client_ip_detection.x_forwarded_for.trusted_cidrs",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_client_ip_detection_x_forwarded_for_trusted_cidrs: Option<Vec<String>>,
+    /// CA certificates that client certificates must be signed by to connect to the cluster's shared Envoy Gateway listener (mTLS), for example for a CDN's authenticated origin pulls. Qovery keeps each one in a Kubernetes Secret of the `qovery` namespace. Each name is used once. An entry holds CA certificates only: never put a private key in it. Default: an empty list.
+    #[serde(
+        rename = "envoy.client_validation.ca_certificates",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_client_validation_ca_certificates:
+        Option<Vec<models::EnvoyClientValidationCaCertificate>>,
+    /// Format of the cluster's Envoy Gateway access logs: a JSON object, sent as a string, of Envoy command operators. Keep these two fields, or Qovery can't tie the logs to services and environments:   * `\"qovery_com_associated_service_id\": \"%DYNAMIC_METADATA(envoy.lb:qovery_com_associated_service_id)%\"`   * `\"qovery_com_environment_id\": \"%DYNAMIC_METADATA(envoy.lb:qovery_com_environment_id)%\"` Don't put credentials in it. Default: null, not set.
+    #[serde(
+        rename = "envoy.log_format",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_log_format: Option<Option<String>>,
+    /// HTTP status codes, from 100 to 599, for which the cluster's Envoy Gateway serves its own built-in error page instead of the service's answer. Default: null, not set.
+    #[serde(
+        rename = "envoy.custom_http_errors",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_custom_http_errors: Option<Option<Vec<i32>>>,
+    /// Compresses HTTP responses in the cluster's Envoy Gateway, to cut bandwidth. Default: true.
+    #[serde(
+        rename = "envoy.enable_compression",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_enable_compression: Option<bool>,
     /// Offer the hybrid post-quantum TLS key exchange X25519MLKEM768 to clients on the cluster's Envoy Gateway listeners, before X25519 and P-256. When false or absent, only X25519 and P-256 are offered. Applies on cluster deploy; environments whose services have several custom domains, a wildcard domain, or more than one public HTTP/gRPC port, with a Qovery-generated certificate, need a redeploy. Changing it makes long-lived connections (WebSocket, gRPC, SSE) on the affected listeners reconnect once. Not available on catalog-managed clusters: the key is not returned and is not kept if sent.
     #[serde(
         rename = "envoy.enable_post_quantum_key_exchange",
         skip_serializing_if = "Option::is_none"
     )]
     pub envoy_enable_post_quantum_key_exchange: Option<bool>,
+    /// Turns on the default backend of the cluster's Envoy Gateway, which serves a page to requests that match no route: a generic error page, or your own with `envoy.default_backend.image` and `envoy.default_backend.tag`. Default: false.
+    #[serde(
+        rename = "envoy.default_backend.enable",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_default_backend_enable: Option<bool>,
+    /// Container image of the Envoy Gateway default backend (`envoy.default_backend.enable`), to serve your own page to requests that match no route. Don't put credentials in it. Default: null, not set.
+    #[serde(
+        rename = "envoy.default_backend.image",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_default_backend_image: Option<Option<String>>,
+    /// Tag of the image `envoy.default_backend.image`. Don't put credentials in it. Default: null, not set.
+    #[serde(
+        rename = "envoy.default_backend.tag",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_default_backend_tag: Option<Option<String>>,
+    /// Your own TLS certificate, PEM encoded, that the cluster's Envoy Gateway serves HTTPS traffic with, instead of a Let's Encrypt one. Its `tls_key` is a secret. Changing it after the cluster's first deploy needs a manual intervention and causes downtime: contact Qovery support first. Default: null, a Let's Encrypt certificate.
+    #[serde(
+        rename = "envoy.custom_certificate",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub envoy_custom_certificate: Option<Option<models::EnvoyCustomCertificate>>,
     /// CPU request, in millicores, of each Envoy proxy behind the cluster's public gateway. It sizes neither the Envoy Gateway controller (`envoy.vcpu.*`) nor any other Gateway. When null or absent, Envoy Gateway's default request of 100m applies, also when other `envoy.proxy.*` keys are set. Applies on the next cluster deploy, not on an environment deploy. Setting it, or changing it while an `envoy.proxy.*` key stays set, rolls the proxies, starting the new ones before the old ones stop. Clearing the last `envoy.proxy.*` key rolls them back to Envoy Gateway's defaults with Kubernetes' default rolling update, which can stop up to 25% of the proxies before new ones are ready. Only on managed AWS, GCP, Scaleway and Azure clusters with `k8s.deploy_api_gateway` set to true. Not available on catalog-managed clusters: the key is not returned and is not kept if sent.
     #[serde(
         rename = "envoy.proxy.vcpu.request_in_milli_cpu",
@@ -439,6 +703,138 @@ pub struct ClusterAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub nginx_hpa_max_number_instances: Option<i32>,
+    /// NGINX ingress controller: turns on the `ngx_http_realip_module` module, to get the real client IP address. Default: false.
+    #[serde(
+        rename = "nginx.controller.enable_client_ip",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nginx_controller_enable_client_ip: Option<bool>,
+    /// NGINX ingress controller: passes the incoming `X-Forwarded-For` header upstream (NGINX `use-forwarded-headers`). Default: false.
+    #[serde(
+        rename = "nginx.controller.use_forwarded_headers",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nginx_controller_use_forwarded_headers: Option<bool>,
+    /// NGINX ingress controller: appends the remote address to the `X-Forwarded-For` header instead of replacing it (NGINX `compute-full-forwarded-for`). Default: false.
+    #[serde(
+        rename = "nginx.controller.compute_full_forwarded_for",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nginx_controller_compute_full_forwarded_for: Option<bool>,
+    /// NGINX ingress controller: access log format (NGINX `log-format-upstream`). Don't put credentials in it. Default: null, not set.
+    #[serde(
+        rename = "nginx.controller.log_format_upstream",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nginx_controller_log_format_upstream: Option<Option<String>>,
+    /// NGINX ingress controller: escaping of the access log format (NGINX `log-format-escaping`), one of `Default`, `None` or `JSON`. Default: `Default`.
+    #[serde(
+        rename = "nginx.controller.log_format_escaping",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nginx_controller_log_format_escaping: Option<String>,
+    /// NGINX ingress controller: configuration added at `http` level (NGINX `http-snippet`), for every service of the cluster, for example rate limiting. Don't put credentials in it. Default: null, not set.
+    #[serde(
+        rename = "nginx.controller.http_snippet",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nginx_controller_http_snippet: Option<Option<String>>,
+    /// NGINX ingress controller: configuration added at `server` level (NGINX `server-snippet`). Don't put credentials in it. Default: null, not set.
+    #[serde(
+        rename = "nginx.controller.server_snippet",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nginx_controller_server_snippet: Option<Option<String>>,
+    /// NGINX ingress controller: HTTP status code, from 100 to 599, answered to requests over a rate limit (NGINX `limit-req-status-code`), commonly 429 (Too Many Requests). Default: null, not set.
+    #[serde(
+        rename = "nginx.controller.limit_request_status_code",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nginx_controller_limit_request_status_code: Option<Option<i32>>,
+    /// NGINX ingress controller: HTTP status codes for which NGINX serves its own error pages (NGINX `custom-http-errors`), comma-separated in one text, for example `\"404,503\"`. Default: null, not set.
+    #[serde(
+        rename = "nginx.controller.custom_http_errors",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nginx_controller_custom_http_errors: Option<Option<String>>,
+    /// NGINX ingress controller: compresses HTTP responses with Brotli. When false, responses are not compressed, which uses more bandwidth and less CPU. Default: true.
+    #[serde(
+        rename = "nginx.controller.enable_compression",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nginx_controller_enable_compression: Option<bool>,
+    /// NGINX ingress controller: turns on its default backend. Without your own image (`nginx.default_backend.image_repository` and `nginx.default_backend.image_tag`), the cluster needs nodes with the amd64 architecture. Default: null, not set.
+    #[serde(
+        rename = "nginx.default_backend.enabled",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nginx_default_backend_enabled: Option<Option<bool>>,
+    /// NGINX ingress controller: image repository of its default backend. Don't put credentials in it. Default: null, not set.
+    #[serde(
+        rename = "nginx.default_backend.image_repository",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nginx_default_backend_image_repository: Option<Option<String>>,
+    /// NGINX ingress controller: image tag of its default backend. Don't put credentials in it. Default: null, not set.
+    #[serde(
+        rename = "nginx.default_backend.image_tag",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nginx_default_backend_image_tag: Option<Option<String>>,
+    /// Scaleway only. When true, the cluster's next deploy gives it a Scaleway private network, also when it was created without one. Default: false.
+    #[serde(
+        rename = "scaleway.enable_private_network_migration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scaleway_enable_private_network_migration: Option<bool>,
+    /// Lets the cluster's services set a memory limit above their memory request, with the service setting `resources.override.limit.ram_in_mib`, so their pods can use spare memory on their node. A pod over its memory limit is killed (OOM), and a node can become unstable when several pods go over their requests at once. Default: false.
+    #[serde(
+        rename = "allow_service_ram_overcommit",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allow_service_ram_overcommit: Option<bool>,
+    /// Lets the cluster's services set a CPU limit above their CPU request, or no CPU limit with -1, with the service setting `resources.override.limit.cpu_in_milli`, so their pods can use spare CPU on their node. Under pressure, this can throttle the CPU and make latency unpredictable. Default: false.
+    #[serde(
+        rename = "allow_service_cpu_overcommit",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allow_service_cpu_overcommit: Option<bool>,
+    /// GCP only. Turns on flow logs on each subnetwork of the cluster's VPC, which record the traffic going in and out of it. Default: false.
+    #[serde(
+        rename = "gcp.vpc.enable_flow_logs",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gcp_vpc_enable_flow_logs: Option<bool>,
+    /// GCP only. Share of the traffic the VPC flow logs record (`gcp.vpc.enable_flow_logs`). A fraction from 0.0 to 1.0: 0.8 means 80 %, 0 records nothing, 1 records everything. Default: 0.0.
+    #[serde(
+        rename = "gcp.vpc.flow_logs_sampling",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gcp_vpc_flow_logs_sampling: Option<f64>,
+    /// GCP GKE only. The Google group, `gke-security-groups@<your-domain>`, whose members can be given access to the cluster with Kubernetes roles. Don't put credentials in it. When null or empty: if Qovery had set a group on the deployed cluster, it turns the group off; otherwise it leaves the cluster's group as it is. Default: null.
+    #[serde(
+        rename = "gcp.gke.authenticator_security_group",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gcp_gke_authenticator_security_group: Option<Option<String>>,
     /// storage class name to use to provision pvc
     #[serde(
         rename = "storageclass.fast_ssd",
@@ -463,6 +859,26 @@ pub struct ClusterAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub k8s_api_pod_access_enabled: Option<bool>,
+    /// AWS, GCP and Azure only. Logs the access to the cluster's buckets into a `<bucket>-log` bucket. Default: false.
+    #[serde(
+        rename = "object_storage.enable_logging",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_storage_enable_logging: Option<bool>,
+    /// AWS, Scaleway and Azure only. Configuration appended to the cluster's CoreDNS Corefile, to change how names are resolved inside the cluster, for example to forward some domains to your own DNS servers. Don't put credentials in it. Default: null, not set.
+    #[serde(
+        rename = "dns.coredns.extra_config",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dns_coredns_extra_config: Option<Option<String>>,
+    /// AWS only. Number of replicas of the metrics server, which autoscaling depends on. At least 1; 2 or more on a production cluster, for high availability. Default: 1.
+    #[serde(
+        rename = "aws.metrics_server.replicas",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aws_metrics_server_replicas: Option<i32>,
     /// Whether environments created on this cluster start with `isolated: true`. Read only when an environment is created: changing it never changes existing environments. Clones and preview environments copy their source instead, and environments discovered by ArgoCD start with `false`. Saving `true` answers 400 on cluster kinds that don't support isolation (supported: managed AWS EKS, Azure AKS, GCP GKE and Scaleway Kapsule). Turning it on (from `false` to `true`) also answers 400 while the cluster's engine doesn't apply isolation yet; saving `true` again is accepted. Not used on catalog-managed clusters.
     #[serde(
         rename = "network.isolation.new_environments_isolated",
@@ -518,11 +934,19 @@ impl ClusterAdvancedSettings {
             registry_image_retention_time: None,
             cloud_provider_container_registry_tags: None,
             aws_eks_enable_alb_controller: None,
+            aws_eks_alb_controller_replicas: None,
+            aws_eks_alb_controller_vpa_vcpu_min_in_milli_cpu: None,
+            aws_eks_alb_controller_vpa_vcpu_max_in_milli_cpu: None,
+            aws_eks_alb_controller_vpa_memory_min_in_mib: None,
+            aws_eks_alb_controller_vpa_memory_max_in_mib: None,
+            aws_eks_alb_controller_load_balancer_source_ranges: None,
+            aws_eks_alb_controller_load_balancer_scheme: None,
             aws_eks_enable_efs_addon: None,
             aws_eks_efs_throughput_mode: None,
             aws_eks_efs_performance_mode: None,
             aws_eks_efs_transition_to_ia: None,
             load_balancer_size: None,
+            cluster_profile: None,
             cluster_zones_count: None,
             database_postgresql_deny_any_access: None,
             database_postgresql_allowed_cidrs: None,
@@ -532,7 +956,10 @@ impl ClusterAdvancedSettings {
             database_mongodb_allowed_cidrs: None,
             database_redis_deny_any_access: None,
             database_redis_allowed_cidrs: None,
+            aws_iam_enable_admin_group_sync: None,
             aws_iam_admin_group: None,
+            aws_iam_enable_sso: None,
+            aws_iam_sso_role_arn: None,
             aws_eks_ec2_metadata_imds: None,
             aws_eks_ec2_metadata_hop_limit: None,
             aws_eks_vpc_cni_enable_policy_event_logs: None,
@@ -541,30 +968,83 @@ impl ClusterAdvancedSettings {
             aws_eks_ec2_ami: None,
             aws_eks_karpenter_private_pool_cpu_manager_policy_static: None,
             aws_eks_karpenter_preference_policy: None,
+            aws_eks_encrypt_secrets_kms_key_arn: None,
+            aws_eks_enable_pod_identity_addon: None,
+            aws_ecr_enable_pull_through_cache: None,
+            aws_eks_node_iam_policy_arns: None,
             pleco_resources_ttl: None,
             registry_mirroring_mode: None,
             nginx_vcpu_request_in_milli_cpu: None,
             nginx_vcpu_limit_in_milli_cpu: None,
             nginx_memory_request_in_mib: None,
             nginx_memory_limit_in_mib: None,
+            k8s_use_api_gateway: None,
+            k8s_deploy_api_gateway: None,
+            k8s_remove_nginx: None,
+            k8s_gateway_load_balancer_ip_allocation_ids: None,
+            envoy_hpa_cpu_average_utilization_percentage_threshold: None,
+            envoy_hpa_memory_average_utilization_percentage_threshold: None,
+            envoy_hpa_min_number_instances: None,
+            envoy_hpa_max_number_instances: None,
+            envoy_gateway_controller_replicas: None,
+            envoy_vcpu_request_in_milli_cpu: None,
+            envoy_vcpu_limit_in_milli_cpu: None,
+            envoy_memory_request_in_mib: None,
+            envoy_memory_limit_in_mib: None,
             envoy_gateway_api_http_request_timeout_seconds: None,
             envoy_gateway_api_http_connection_idle_timeout_seconds: None,
+            envoy_gateway_api_http_stream_idle_timeout_seconds: None,
+            envoy_gateway_api_http_max_stream_duration_seconds: None,
             envoy_gateway_api_retry_num_retries: None,
             envoy_gateway_api_retry_retry_on: None,
             envoy_gateway_api_retry_http_status_codes: None,
             envoy_gateway_api_retry_per_try_timeout_seconds: None,
             envoy_gateway_api_http_max_request_headers_count: None,
+            envoy_gateway_api_path_disable_merge_slashes: None,
+            envoy_gateway_api_path_escaped_slashes_action: None,
+            envoy_client_ip_detection_x_forwarded_for_number_trusted_hops: None,
+            envoy_client_ip_detection_x_forwarded_for_trusted_cidrs: None,
+            envoy_client_validation_ca_certificates: None,
+            envoy_log_format: None,
+            envoy_custom_http_errors: None,
+            envoy_enable_compression: None,
             envoy_enable_post_quantum_key_exchange: None,
+            envoy_default_backend_enable: None,
+            envoy_default_backend_image: None,
+            envoy_default_backend_tag: None,
+            envoy_custom_certificate: None,
             envoy_proxy_vcpu_request_in_milli_cpu: None,
             envoy_proxy_memory_request_in_mib: None,
             envoy_proxy_memory_limit_in_mib: None,
             nginx_hpa_cpu_utilization_percentage_threshold: None,
             nginx_hpa_min_number_instances: None,
             nginx_hpa_max_number_instances: None,
+            nginx_controller_enable_client_ip: None,
+            nginx_controller_use_forwarded_headers: None,
+            nginx_controller_compute_full_forwarded_for: None,
+            nginx_controller_log_format_upstream: None,
+            nginx_controller_log_format_escaping: None,
+            nginx_controller_http_snippet: None,
+            nginx_controller_server_snippet: None,
+            nginx_controller_limit_request_status_code: None,
+            nginx_controller_custom_http_errors: None,
+            nginx_controller_enable_compression: None,
+            nginx_default_backend_enabled: None,
+            nginx_default_backend_image_repository: None,
+            nginx_default_backend_image_tag: None,
+            scaleway_enable_private_network_migration: None,
+            allow_service_ram_overcommit: None,
+            allow_service_cpu_overcommit: None,
+            gcp_vpc_enable_flow_logs: None,
+            gcp_vpc_flow_logs_sampling: None,
+            gcp_gke_authenticator_security_group: None,
             storageclass_fast_ssd: None,
             qovery_static_ip_mode: None,
             k8s_api_allowed_public_access_cidrs: None,
             k8s_api_pod_access_enabled: None,
+            object_storage_enable_logging: None,
+            dns_coredns_extra_config: None,
+            aws_metrics_server_replicas: None,
             network_isolation_new_environments_isolated: None,
             network_isolation_disable_all_policies: None,
             network_isolation_allowed_namespaces: None,

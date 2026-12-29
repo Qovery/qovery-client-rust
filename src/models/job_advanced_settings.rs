@@ -101,6 +101,30 @@ pub struct JobAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub security_read_only_root_filesystem: Option<bool>,
+    /// The most CPU one instance of the service may use, in millicores (1000 is one vCPU). It must be at least the CPU the service reserves, or -1 to remove the limit: the instance may then use all the CPU of its node. `null` (the default): the CPU the service reserves. Setting it needs the cluster setting `allow_service_cpu_overcommit` to be true.
+    #[serde(
+        rename = "resources.override.limit.cpu_in_milli",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub resources_override_limit_cpu_in_milli: Option<Option<i32>>,
+    /// The most memory one instance of the service may use, in MiB: above it, the instance is killed. It must be at least the memory the service reserves. `null` (the default): the memory the service reserves. Setting it needs the cluster setting `allow_service_ram_overcommit` to be true.
+    #[serde(
+        rename = "resources.override.limit.ram_in_mib",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub resources_override_limit_ram_in_mib: Option<Option<i32>>,
+    /// The DNS `ndots` option of the service's pods: a name with fewer dots than this is first looked up with the cluster's search domains appended. A value of 1 saves DNS queries for a service that mostly calls outside domains. `null` (the default): the Kubernetes default, 5.
+    #[serde(
+        rename = "network.dns.ndots",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_dns_ndots: Option<Option<i32>>,
 }
 
 impl JobAdvancedSettings {
@@ -121,6 +145,9 @@ impl JobAdvancedSettings {
             security_service_account_name: None,
             security_automount_service_account_token: None,
             security_read_only_root_filesystem: None,
+            resources_override_limit_cpu_in_milli: None,
+            resources_override_limit_ram_in_mib: None,
+            network_dns_ndots: None,
         }
     }
 }
