@@ -17,6 +17,7 @@
 | BlueprintMigration | BLUEPRINT_MIGRATION |
 | CloudProviderCredentials | CLOUD_PROVIDER_CREDENTIALS |
 | ClusterCredentials | CLUSTER_CREDENTIALS |
+| ClusterNodePool | CLUSTER_NODE_POOL |
 | ClusterRoutingTable | CLUSTER_ROUTING_TABLE |
 | Config | CONFIG |
 | CreditCard | CREDIT_CARD |

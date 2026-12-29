@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **backend** | [**models::TerraformBackend**](TerraformBackend.md) |  | 
 **provider_version** | [**models::TerraformProviderVersion**](TerraformProviderVersion.md) |  | 
 **job_resources** | [**models::TerraformJobResourcesResponse**](TerraformJobResourcesResponse.md) |  | 
+**node_pool** | Option<**String**> | Karpenter node pool the service runs on, in lowercase. `null` means automatic: Qovery picks the pool. It is the `karpenter.sh/nodepool` entry of the advanced setting `deployment.affinity.node.required`. A value set through that setting can be a name that `GET /organization/{organizationId}/cluster/{clusterId}/nodePools` doesn't list.  | [optional]
 **environment** | [**models::ReferenceObject**](ReferenceObject.md) |  | 
 **use_cluster_credentials** | **bool** |  | 
 **action_extra_arguments** | [**std::collections::HashMap<String, Vec<String>>**](Vec.md) | The key represent the action command name i.e: \"plan\" The value represent the extra arguments to pass to this command  i.e: {\"apply\", [\"-lock=false\"]} is going to prepend `-lock=false` to terraform apply commands | 

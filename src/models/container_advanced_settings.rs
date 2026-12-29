@@ -25,7 +25,7 @@ pub struct ContainerAdvancedSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub deployment_termination_grace_period_seconds: Option<i32>,
-    /// Set pod placement on specific Kubernetes nodes labels
+    /// Set pod placement on specific Kubernetes nodes labels. Its `karpenter.sh/nodepool` entry is the service's `node_pool`: prefer that field.
     #[serde(
         rename = "deployment.affinity.node.required",
         skip_serializing_if = "Option::is_none"

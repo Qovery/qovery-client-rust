@@ -105,6 +105,14 @@ pub struct ApplicationEditRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub cpu_architecture: Option<Option<models::CpuArchitectureEnum>>,
+    /// Karpenter node pool the service runs on. `null` means automatic: Qovery picks the pool. - Leaving it out keeps the current value, and `null` sets it back to automatic. - The value must be a pool listed by `GET /organization/{organizationId}/cluster/{clusterId}/nodePools` for the service's cluster, written exactly as listed; another value returns 400. It is checked when the update changes `node_pool` or `gpu`. Only EKS clusters with Karpenter have pools. - The `gpu` pool is only for a service that requests a GPU (`gpu` above 0), and such a service can only use the `gpu` pool or `null`. - It is the `karpenter.sh/nodepool` entry of the advanced setting `deployment.affinity.node.required`: setting one changes the other.
+    #[serde(
+        rename = "node_pool",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub node_pool: Option<Option<String>>,
     #[serde(rename = "autoscaling", skip_serializing_if = "Option::is_none")]
     pub autoscaling: Option<models::KedaAutoscalingRequest>,
     #[serde(rename = "build_settings", skip_serializing_if = "Option::is_none")]
@@ -141,6 +149,7 @@ impl ApplicationEditRequest {
             icon_uri: None,
             docker_target_build_stage: None,
             cpu_architecture: None,
+            node_pool: None,
             autoscaling: None,
             build_settings: None,
             startup_timeout: None,

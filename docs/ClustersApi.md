@@ -5,13 +5,16 @@ All URIs are relative to *https://api.qovery.com*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create_cluster**](ClustersApi.md#create_cluster) | **POST** /organization/{organizationId}/cluster | Create a cluster
+[**create_cluster_node_pool**](ClustersApi.md#create_cluster_node_pool) | **POST** /organization/{organizationId}/cluster/{clusterId}/nodePool | Create a custom node pool
 [**create_self_managed_cluster**](ClustersApi.md#create_self_managed_cluster) | **POST** /v1/organization/{organizationId}/selfManagedCluster | Create a self-managed cluster run by the Qovery Operator
 [**delete_cluster**](ClustersApi.md#delete_cluster) | **DELETE** /organization/{organizationId}/cluster/{clusterId} | Delete a cluster
+[**delete_cluster_node_pool**](ClustersApi.md#delete_cluster_node_pool) | **DELETE** /organization/{organizationId}/cluster/{clusterId}/nodePool/{nodePoolName} | Delete a custom node pool
 [**deploy_cluster**](ClustersApi.md#deploy_cluster) | **POST** /organization/{organizationId}/cluster/{clusterId}/deploy | Deploy a cluster
 [**edit_cluster**](ClustersApi.md#edit_cluster) | **PUT** /organization/{organizationId}/cluster/{clusterId} | Edit a cluster
 [**edit_cluster_advanced_settings**](ClustersApi.md#edit_cluster_advanced_settings) | **PUT** /organization/{organizationId}/cluster/{clusterId}/advancedSettings | Edit advanced settings
 [**edit_cluster_dns_provider**](ClustersApi.md#edit_cluster_dns_provider) | **PUT** /cluster/{clusterId}/dnsProvider | Edit cluster DNS provider
 [**edit_cluster_kubeconfig**](ClustersApi.md#edit_cluster_kubeconfig) | **PUT** /organization/{organizationId}/cluster/{clusterId}/kubeconfig | Edit cluster kubeconfig
+[**edit_cluster_node_pool**](ClustersApi.md#edit_cluster_node_pool) | **PUT** /organization/{organizationId}/cluster/{clusterId}/nodePool/{nodePoolName} | Edit a custom node pool
 [**edit_routing_table**](ClustersApi.md#edit_routing_table) | **PUT** /organization/{organizationId}/cluster/{clusterId}/routingTable | Edit routing table
 [**get_cluster_advanced_settings**](ClustersApi.md#get_cluster_advanced_settings) | **GET** /organization/{organizationId}/cluster/{clusterId}/advancedSettings | Get advanced settings
 [**get_cluster_analysis**](ClustersApi.md#get_cluster_analysis) | **GET** /clusters/{clusterId}/analysis/{analysisId} | Get cluster analysis
@@ -20,6 +23,7 @@ Method | HTTP request | Description
 [**get_cluster_kubernetes_events**](ClustersApi.md#get_cluster_kubernetes_events) | **GET** /cluster/{clusterId}/events | List Cluster Kubernetes Events
 [**get_cluster_logs**](ClustersApi.md#get_cluster_logs) | **GET** /cluster/{clusterId}/logs | Fetch cluster logs
 [**get_cluster_metrics**](ClustersApi.md#get_cluster_metrics) | **GET** /cluster/{clusterId}/metrics | Fetch cluster metrics
+[**get_cluster_node_pool**](ClustersApi.md#get_cluster_node_pool) | **GET** /organization/{organizationId}/cluster/{clusterId}/nodePool/{nodePoolName} | Get a custom node pool
 [**get_cluster_status**](ClustersApi.md#get_cluster_status) | **GET** /organization/{organizationId}/cluster/{clusterId}/status | Get cluster status
 [**get_default_cluster_advanced_settings**](ClustersApi.md#get_default_cluster_advanced_settings) | **GET** /defaultClusterAdvancedSettings | List default cluster advanced settings
 [**get_eks_anywhere_cluster_jwt**](ClustersApi.md#get_eks_anywhere_cluster_jwt) | **GET** /organization/{organizationId}/cluster/{clusterId}/eks-anywhere/jwt | Get latest EKS Anywhere cluster JWT
@@ -31,7 +35,9 @@ Method | HTTP request | Description
 [**get_routing_table**](ClustersApi.md#get_routing_table) | **GET** /organization/{organizationId}/cluster/{clusterId}/routingTable | Get routing table
 [**list_cluster_analyses**](ClustersApi.md#list_cluster_analyses) | **GET** /clusters/{clusterId}/analysis | List cluster analyses
 [**list_cluster_analysis_logs**](ClustersApi.md#list_cluster_analysis_logs) | **GET** /clusters/{clusterId}/analysis/{analysisId}/logs | List cluster analysis logs
+[**list_cluster_available_node_pools**](ClustersApi.md#list_cluster_available_node_pools) | **GET** /organization/{organizationId}/cluster/{clusterId}/nodePools | List the node pools of a cluster
 [**list_cluster_logs**](ClustersApi.md#list_cluster_logs) | **GET** /organization/{organizationId}/cluster/{clusterId}/logs | List Cluster Logs
+[**list_cluster_node_pools**](ClustersApi.md#list_cluster_node_pools) | **GET** /organization/{organizationId}/cluster/{clusterId}/nodePool | List custom node pools
 [**list_eks_anywhere_commits**](ClustersApi.md#list_eks_anywhere_commits) | **GET** /organization/{organizationId}/cluster/{clusterId}/eks-anywhere/commits | List EKS Anywhere commits
 [**list_organization_cluster**](ClustersApi.md#list_organization_cluster) | **GET** /organization/{organizationId}/cluster | List organization clusters
 [**lock_cluster**](ClustersApi.md#lock_cluster) | **POST** /cluster/{clusterId}/lock | Lock Cluster
@@ -70,6 +76,38 @@ Name | Type | Description  | Required | Notes
 
 - **Content-Type**: application/json
 - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## create_cluster_node_pool
+
+> models::ClusterNodePoolResponse create_cluster_node_pool(organization_id, cluster_id, cluster_node_pool_request)
+Create a custom node pool
+
+Creates a custom node pool on the cluster. Early access: creating and editing custom node pools is enabled per organization. Available only on AWS EKS clusters with Karpenter, at most 10 custom node pools per cluster. A custom pool is applied at the next cluster deployment: the cluster shows as out of date until then, and no deployment starts on its own. The cluster GET and PUT don't carry custom node pools.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**organization_id** | **uuid::Uuid** | Organization ID | [required] |
+**cluster_id** | **uuid::Uuid** | Cluster ID | [required] |
+**cluster_node_pool_request** | [**ClusterNodePoolRequest**](ClusterNodePoolRequest.md) |  | [required] |
+
+### Return type
+
+[**models::ClusterNodePoolResponse**](ClusterNodePoolResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -119,6 +157,38 @@ Name | Type | Description  | Required | Notes
 **cluster_id** | **uuid::Uuid** | Cluster ID | [required] |
 **delete_mode** | Option<[**ClusterDeleteMode**](ClusterDeleteMode.md)> |  |  |
 **skip_reconcile** | Option<**bool**> | When true, skip the pre-destroy Terraform/Helm apply and tear down best-effort, tolerating already-absent resources. Not allowed with deleteMode=DELETE_QOVERY_CONFIG. |  |[default to false]
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## delete_cluster_node_pool
+
+> delete_cluster_node_pool(organization_id, cluster_id, node_pool_name)
+Delete a custom node pool
+
+Deletes the custom node pool. Its nodes go away at the next cluster deployment. Deleting works whether or not the organization is in the early access, but is refused while saved services still select the pool.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**organization_id** | **uuid::Uuid** | Organization ID | [required] |
+**cluster_id** | **uuid::Uuid** | Cluster ID | [required] |
+**node_pool_name** | **String** | Name of a custom node pool of the cluster | [required] |
 
 ### Return type
 
@@ -286,6 +356,39 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/x-yaml
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## edit_cluster_node_pool
+
+> models::ClusterNodePoolResponse edit_cluster_node_pool(organization_id, cluster_id, node_pool_name, cluster_node_pool_edit_request)
+Edit a custom node pool
+
+Replaces every setting of the custom node pool with the request; the name can't change. Early access: creating and editing custom node pools is enabled per organization. A custom pool is applied at the next cluster deployment: the cluster shows as out of date until then, and no deployment starts on its own. The cluster GET and PUT don't carry custom node pools.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**organization_id** | **uuid::Uuid** | Organization ID | [required] |
+**cluster_id** | **uuid::Uuid** | Cluster ID | [required] |
+**node_pool_name** | **String** | Name of a custom node pool of the cluster | [required] |
+**cluster_node_pool_edit_request** | [**ClusterNodePoolEditRequest**](ClusterNodePoolEditRequest.md) |  | [required] |
+
+### Return type
+
+[**models::ClusterNodePoolResponse**](ClusterNodePoolResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -554,6 +657,38 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::ClusterMetricsResponse**](ClusterMetricsResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_cluster_node_pool
+
+> models::ClusterNodePoolResponse get_cluster_node_pool(organization_id, cluster_id, node_pool_name)
+Get a custom node pool
+
+Returns one custom node pool of the cluster, as stored. Available only on AWS EKS clusters with Karpenter. Early access: creating and editing custom node pools is enabled per organization; reading always works.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**organization_id** | **uuid::Uuid** | Organization ID | [required] |
+**cluster_id** | **uuid::Uuid** | Cluster ID | [required] |
+**node_pool_name** | **String** | Name of a custom node pool of the cluster | [required] |
+
+### Return type
+
+[**models::ClusterNodePoolResponse**](ClusterNodePoolResponse.md)
 
 ### Authorization
 
@@ -892,6 +1027,37 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## list_cluster_available_node_pools
+
+> models::ClusterNodePoolsResponse list_cluster_available_node_pools(organization_id, cluster_id)
+List the node pools of a cluster
+
+List the node pools a service on this cluster can use, as the value of its `node_pool`: `stable` and `default`, plus `gpu` while the Karpenter feature's `qovery_node_pools.gpu_override` is set and `cronjob` while `qovery_node_pools.cronjob_override` is set. Qovery's internal pools are not listed. Only EKS clusters with Karpenter have pools: on any other cluster, `results` is empty. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**organization_id** | **uuid::Uuid** | Organization ID | [required] |
+**cluster_id** | **uuid::Uuid** | Cluster ID | [required] |
+
+### Return type
+
+[**models::ClusterNodePoolsResponse**](ClusterNodePoolsResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## list_cluster_logs
 
 > models::ClusterLogsResponseList list_cluster_logs(organization_id, cluster_id)
@@ -910,6 +1076,37 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::ClusterLogsResponseList**](ClusterLogsResponseList.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## list_cluster_node_pools
+
+> models::ClusterNodePoolResponseList list_cluster_node_pools(organization_id, cluster_id)
+List custom node pools
+
+Lists the custom node pools of the cluster, in addition to its built-in Karpenter node pools (stable, default, gpu, cronjob), which this route doesn't return. Available only on AWS EKS clusters with Karpenter. The cluster GET and PUT don't carry custom node pools: use these routes. Early access: creating and editing custom node pools is enabled per organization; listing always works.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**organization_id** | **uuid::Uuid** | Organization ID | [required] |
+**cluster_id** | **uuid::Uuid** | Cluster ID | [required] |
+
+### Return type
+
+[**models::ClusterNodePoolResponseList**](ClusterNodePoolResponseList.md)
 
 ### Authorization
 

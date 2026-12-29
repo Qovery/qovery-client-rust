@@ -57,6 +57,9 @@ pub struct TerraformResponse {
     pub provider_version: models::TerraformProviderVersion,
     #[serde(rename = "job_resources")]
     pub job_resources: models::TerraformJobResourcesResponse,
+    /// Karpenter node pool the service runs on, in lowercase. `null` means automatic: Qovery picks the pool. It is the `karpenter.sh/nodepool` entry of the advanced setting `deployment.affinity.node.required`. A value set through that setting can be a name that `GET /organization/{organizationId}/cluster/{clusterId}/nodePools` doesn't list. 
+    #[serde(rename = "node_pool", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub node_pool: Option<Option<String>>,
     #[serde(rename = "environment")]
     pub environment: models::ReferenceObject,
     #[serde(rename = "use_cluster_credentials")]
@@ -95,6 +98,7 @@ impl TerraformResponse {
             backend,
             provider_version,
             job_resources,
+            node_pool: None,
             environment,
             use_cluster_credentials,
             action_extra_arguments,

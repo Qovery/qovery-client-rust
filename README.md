@@ -193,13 +193,16 @@ Class | Method | HTTP request | Description
 *ClusterOperatorApi* | [**get_cluster_operator_status**](docs/ClusterOperatorApi.md#get_cluster_operator_status) | **GET** /organization/{organizationId}/cluster/{clusterId}/operator/status | Get the Qovery Operator status for a cluster
 *ClusterOperatorApi* | [**update_cluster_operator**](docs/ClusterOperatorApi.md#update_cluster_operator) | **POST** /organization/{organizationId}/cluster/{clusterId}/operator/update | Update the Qovery Operator on a cluster
 *ClustersApi* | [**create_cluster**](docs/ClustersApi.md#create_cluster) | **POST** /organization/{organizationId}/cluster | Create a cluster
+*ClustersApi* | [**create_cluster_node_pool**](docs/ClustersApi.md#create_cluster_node_pool) | **POST** /organization/{organizationId}/cluster/{clusterId}/nodePool | Create a custom node pool
 *ClustersApi* | [**create_self_managed_cluster**](docs/ClustersApi.md#create_self_managed_cluster) | **POST** /v1/organization/{organizationId}/selfManagedCluster | Create a self-managed cluster run by the Qovery Operator
 *ClustersApi* | [**delete_cluster**](docs/ClustersApi.md#delete_cluster) | **DELETE** /organization/{organizationId}/cluster/{clusterId} | Delete a cluster
+*ClustersApi* | [**delete_cluster_node_pool**](docs/ClustersApi.md#delete_cluster_node_pool) | **DELETE** /organization/{organizationId}/cluster/{clusterId}/nodePool/{nodePoolName} | Delete a custom node pool
 *ClustersApi* | [**deploy_cluster**](docs/ClustersApi.md#deploy_cluster) | **POST** /organization/{organizationId}/cluster/{clusterId}/deploy | Deploy a cluster
 *ClustersApi* | [**edit_cluster**](docs/ClustersApi.md#edit_cluster) | **PUT** /organization/{organizationId}/cluster/{clusterId} | Edit a cluster
 *ClustersApi* | [**edit_cluster_advanced_settings**](docs/ClustersApi.md#edit_cluster_advanced_settings) | **PUT** /organization/{organizationId}/cluster/{clusterId}/advancedSettings | Edit advanced settings
 *ClustersApi* | [**edit_cluster_dns_provider**](docs/ClustersApi.md#edit_cluster_dns_provider) | **PUT** /cluster/{clusterId}/dnsProvider | Edit cluster DNS provider
 *ClustersApi* | [**edit_cluster_kubeconfig**](docs/ClustersApi.md#edit_cluster_kubeconfig) | **PUT** /organization/{organizationId}/cluster/{clusterId}/kubeconfig | Edit cluster kubeconfig
+*ClustersApi* | [**edit_cluster_node_pool**](docs/ClustersApi.md#edit_cluster_node_pool) | **PUT** /organization/{organizationId}/cluster/{clusterId}/nodePool/{nodePoolName} | Edit a custom node pool
 *ClustersApi* | [**edit_routing_table**](docs/ClustersApi.md#edit_routing_table) | **PUT** /organization/{organizationId}/cluster/{clusterId}/routingTable | Edit routing table
 *ClustersApi* | [**get_cluster_advanced_settings**](docs/ClustersApi.md#get_cluster_advanced_settings) | **GET** /organization/{organizationId}/cluster/{clusterId}/advancedSettings | Get advanced settings
 *ClustersApi* | [**get_cluster_analysis**](docs/ClustersApi.md#get_cluster_analysis) | **GET** /clusters/{clusterId}/analysis/{analysisId} | Get cluster analysis
@@ -208,6 +211,7 @@ Class | Method | HTTP request | Description
 *ClustersApi* | [**get_cluster_kubernetes_events**](docs/ClustersApi.md#get_cluster_kubernetes_events) | **GET** /cluster/{clusterId}/events | List Cluster Kubernetes Events
 *ClustersApi* | [**get_cluster_logs**](docs/ClustersApi.md#get_cluster_logs) | **GET** /cluster/{clusterId}/logs | Fetch cluster logs
 *ClustersApi* | [**get_cluster_metrics**](docs/ClustersApi.md#get_cluster_metrics) | **GET** /cluster/{clusterId}/metrics | Fetch cluster metrics
+*ClustersApi* | [**get_cluster_node_pool**](docs/ClustersApi.md#get_cluster_node_pool) | **GET** /organization/{organizationId}/cluster/{clusterId}/nodePool/{nodePoolName} | Get a custom node pool
 *ClustersApi* | [**get_cluster_status**](docs/ClustersApi.md#get_cluster_status) | **GET** /organization/{organizationId}/cluster/{clusterId}/status | Get cluster status
 *ClustersApi* | [**get_default_cluster_advanced_settings**](docs/ClustersApi.md#get_default_cluster_advanced_settings) | **GET** /defaultClusterAdvancedSettings | List default cluster advanced settings
 *ClustersApi* | [**get_eks_anywhere_cluster_jwt**](docs/ClustersApi.md#get_eks_anywhere_cluster_jwt) | **GET** /organization/{organizationId}/cluster/{clusterId}/eks-anywhere/jwt | Get latest EKS Anywhere cluster JWT
@@ -219,7 +223,9 @@ Class | Method | HTTP request | Description
 *ClustersApi* | [**get_routing_table**](docs/ClustersApi.md#get_routing_table) | **GET** /organization/{organizationId}/cluster/{clusterId}/routingTable | Get routing table
 *ClustersApi* | [**list_cluster_analyses**](docs/ClustersApi.md#list_cluster_analyses) | **GET** /clusters/{clusterId}/analysis | List cluster analyses
 *ClustersApi* | [**list_cluster_analysis_logs**](docs/ClustersApi.md#list_cluster_analysis_logs) | **GET** /clusters/{clusterId}/analysis/{analysisId}/logs | List cluster analysis logs
+*ClustersApi* | [**list_cluster_available_node_pools**](docs/ClustersApi.md#list_cluster_available_node_pools) | **GET** /organization/{organizationId}/cluster/{clusterId}/nodePools | List the node pools of a cluster
 *ClustersApi* | [**list_cluster_logs**](docs/ClustersApi.md#list_cluster_logs) | **GET** /organization/{organizationId}/cluster/{clusterId}/logs | List Cluster Logs
+*ClustersApi* | [**list_cluster_node_pools**](docs/ClustersApi.md#list_cluster_node_pools) | **GET** /organization/{organizationId}/cluster/{clusterId}/nodePool | List custom node pools
 *ClustersApi* | [**list_eks_anywhere_commits**](docs/ClustersApi.md#list_eks_anywhere_commits) | **GET** /organization/{organizationId}/cluster/{clusterId}/eks-anywhere/commits | List EKS Anywhere commits
 *ClustersApi* | [**list_organization_cluster**](docs/ClustersApi.md#list_organization_cluster) | **GET** /organization/{organizationId}/cluster | List organization clusters
 *ClustersApi* | [**lock_cluster**](docs/ClustersApi.md#lock_cluster) | **POST** /cluster/{clusterId}/lock | Lock Cluster
@@ -951,6 +957,13 @@ Class | Method | HTTP request | Description
  - [ClusterLogsResponse](docs/ClusterLogsResponse.md)
  - [ClusterLogsResponseList](docs/ClusterLogsResponseList.md)
  - [ClusterMetricsResponse](docs/ClusterMetricsResponse.md)
+ - [ClusterNodePool](docs/ClusterNodePool.md)
+ - [ClusterNodePoolEditRequest](docs/ClusterNodePoolEditRequest.md)
+ - [ClusterNodePoolRequest](docs/ClusterNodePoolRequest.md)
+ - [ClusterNodePoolResponse](docs/ClusterNodePoolResponse.md)
+ - [ClusterNodePoolResponseList](docs/ClusterNodePoolResponseList.md)
+ - [ClusterNodePoolTaint](docs/ClusterNodePoolTaint.md)
+ - [ClusterNodePoolsResponse](docs/ClusterNodePoolsResponse.md)
  - [ClusterOperatorBootstrapResponse](docs/ClusterOperatorBootstrapResponse.md)
  - [ClusterOperatorFleetInventoryResponse](docs/ClusterOperatorFleetInventoryResponse.md)
  - [ClusterOperatorFleetInventoryResponseList](docs/ClusterOperatorFleetInventoryResponseList.md)

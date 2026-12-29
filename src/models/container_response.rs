@@ -74,6 +74,14 @@ pub struct ContainerResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub cpu_architecture: Option<Option<models::CpuArchitectureEnum>>,
+    /// Karpenter node pool the service runs on, in lowercase. `null` means automatic: Qovery picks the pool. It is the `karpenter.sh/nodepool` entry of the advanced setting `deployment.affinity.node.required`. A value set through that setting can be a name that `GET /organization/{organizationId}/cluster/{clusterId}/nodePools` doesn't list.
+    #[serde(
+        rename = "node_pool",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub node_pool: Option<Option<String>>,
     /// Minimum number of instances running. This resource auto-scale based on the CPU and Memory consumption. Note: 0 means that there is no container running.
     #[serde(rename = "min_running_instances")]
     pub min_running_instances: i32,
@@ -155,6 +163,7 @@ impl ContainerResponse {
             gpu,
             ephemeral_storage_in_gib: None,
             cpu_architecture: None,
+            node_pool: None,
             min_running_instances,
             max_running_instances,
             healthchecks,

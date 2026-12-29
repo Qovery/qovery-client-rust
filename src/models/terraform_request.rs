@@ -45,6 +45,14 @@ pub struct TerraformRequest {
     pub icon_uri: Option<String>,
     #[serde(rename = "job_resources")]
     pub job_resources: models::TerraformRequestJobResources,
+    /// Karpenter node pool the service runs on. `null` means automatic: Qovery picks the pool. - On create, leaving it out means automatic. On update, leaving it out keeps the current value, and `null` sets it back to automatic. - The value must be a pool listed by `GET /organization/{organizationId}/cluster/{clusterId}/nodePools` for the service's cluster, written exactly as listed; another value returns 400. It is checked on create, and on an update that changes `node_pool` or `job_resources.gpu`. Only EKS clusters with Karpenter have pools. - The `gpu` pool is only for a service that requests a GPU (`job_resources.gpu` above 0), and such a service can only use the `gpu` pool or `null`. - It is the `karpenter.sh/nodepool` entry of the advanced setting `deployment.affinity.node.required`: setting one changes the other.
+    #[serde(
+        rename = "node_pool",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub node_pool: Option<Option<String>>,
     #[serde(
         rename = "use_cluster_credentials",
         skip_serializing_if = "Option::is_none"
@@ -97,6 +105,7 @@ impl TerraformRequest {
             timeout_sec: None,
             icon_uri: None,
             job_resources,
+            node_pool: None,
             use_cluster_credentials: None,
             action_extra_arguments: None,
             dockerfile_fragment: None,

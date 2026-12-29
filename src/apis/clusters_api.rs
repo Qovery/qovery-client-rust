@@ -25,6 +25,18 @@ pub enum CreateClusterError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_cluster_node_pool`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateClusterNodePoolError {
+    Status400(),
+    Status401(),
+    Status403(models::ForbiddenErrorResponse),
+    Status404(),
+    Status409(),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_self_managed_cluster`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -44,6 +56,17 @@ pub enum CreateSelfManagedClusterError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DeleteClusterError {
+    Status401(),
+    Status403(models::ForbiddenErrorResponse),
+    Status404(),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`delete_cluster_node_pool`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteClusterNodePoolError {
+    Status400(),
     Status401(),
     Status403(models::ForbiddenErrorResponse),
     Status404(),
@@ -98,6 +121,17 @@ pub enum EditClusterDnsProviderError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum EditClusterKubeconfigError {
+    Status401(),
+    Status403(models::ForbiddenErrorResponse),
+    Status404(),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`edit_cluster_node_pool`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum EditClusterNodePoolError {
+    Status400(),
     Status401(),
     Status403(models::ForbiddenErrorResponse),
     Status404(),
@@ -173,6 +207,16 @@ pub enum GetClusterLogsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetClusterMetricsError {
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_cluster_node_pool`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetClusterNodePoolError {
+    Status401(),
+    Status403(models::ForbiddenErrorResponse),
+    Status404(),
     UnknownValue(serde_json::Value),
 }
 
@@ -286,10 +330,30 @@ pub enum ListClusterAnalysisLogsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`list_cluster_available_node_pools`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListClusterAvailableNodePoolsError {
+    Status401(),
+    Status403(models::ForbiddenErrorResponse),
+    Status404(),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_cluster_logs`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListClusterLogsError {
+    Status401(),
+    Status403(models::ForbiddenErrorResponse),
+    Status404(),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_cluster_node_pools`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListClusterNodePoolsError {
     Status401(),
     Status403(models::ForbiddenErrorResponse),
     Status404(),
@@ -466,6 +530,73 @@ pub async fn create_cluster(
     }
 }
 
+/// Creates a custom node pool on the cluster. Early access: creating and editing custom node pools is enabled per organization. Available only on AWS EKS clusters with Karpenter, at most 10 custom node pools per cluster. A custom pool is applied at the next cluster deployment: the cluster shows as out of date until then, and no deployment starts on its own. The cluster GET and PUT don't carry custom node pools.
+pub async fn create_cluster_node_pool(
+    configuration: &configuration::Configuration,
+    organization_id: &str,
+    cluster_id: &str,
+    cluster_node_pool_request: models::ClusterNodePoolRequest,
+) -> Result<models::ClusterNodePoolResponse, Error<CreateClusterNodePoolError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_organization_id = organization_id;
+    let p_path_cluster_id = cluster_id;
+    let p_body_cluster_node_pool_request = cluster_node_pool_request;
+
+    let uri_str = format!(
+        "{}/organization/{organizationId}/cluster/{clusterId}/nodePool",
+        configuration.base_path,
+        organizationId = crate::apis::urlencode(p_path_organization_id),
+        clusterId = crate::apis::urlencode(p_path_cluster_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_body_cluster_node_pool_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClusterNodePoolResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClusterNodePoolResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<CreateClusterNodePoolError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
 /// Creates a self-managed cluster on an existing cloud credential of the organization: AWS, GCP or Scaleway, or an on-premise credential for any other Kubernetes (`provider` `ON_PREMISE`, `HETZNER`, `OVH`, `CIVO`, `ORACLE` or `IBM`, in region `on-premise`). The on-premise providers are not generally available yet: they are accepted for a short list of Qovery test organizations and answer 400 for the others. The organization's plan, subscription or payment can refuse the creation: it then answers 402 and creates nothing. On AWS the credential only needs ECR permissions for the cluster itself, including `ecr:DescribeRepositories` in `us-east-1`, which Qovery calls to check the credential whatever the cluster region; features that call other AWS services with the credential, such as managed databases or Terraform services using the cluster credentials, need more. Without `platform.templateKey` and `platform.templateVersion`, Qovery selects its self-managed platform template release and the response returns it: `\"platform\": {}` gives that release with its default configuration. Without `clusterInputs`, the cluster has no cluster inputs. The credential, including its registry access in the cluster region, and the platform configuration are checked before anything is created. One transaction then writes the cluster, its Qovery DNS and build providers, its default registry derived from the credential (ECR on AWS, Artifact Registry on GCP, Scaleway Container Registry on Scaleway), its initial deployment status, its platform configuration and its Qovery Operator enrollment. No registry can be derived from an on-premise credential: the cluster gets the registry given in `registry`, or an empty generic registry to configure with the container registry API before the first application deployment. Install the Operator next with the cluster's Operator bootstrap.
 pub async fn create_self_managed_cluster(
     configuration: &configuration::Configuration,
@@ -584,6 +715,62 @@ pub async fn delete_cluster(
     } else {
         let content = resp.text().await?;
         let entity: Option<DeleteClusterError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
+/// Deletes the custom node pool. Its nodes go away at the next cluster deployment. Deleting works whether or not the organization is in the early access, but is refused while saved services still select the pool.
+pub async fn delete_cluster_node_pool(
+    configuration: &configuration::Configuration,
+    organization_id: &str,
+    cluster_id: &str,
+    node_pool_name: &str,
+) -> Result<(), Error<DeleteClusterNodePoolError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_organization_id = organization_id;
+    let p_path_cluster_id = cluster_id;
+    let p_path_node_pool_name = node_pool_name;
+
+    let uri_str = format!(
+        "{}/organization/{organizationId}/cluster/{clusterId}/nodePool/{nodePoolName}",
+        configuration.base_path,
+        organizationId = crate::apis::urlencode(p_path_organization_id),
+        clusterId = crate::apis::urlencode(p_path_cluster_id),
+        nodePoolName = crate::apis::urlencode(p_path_node_pool_name)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(reqwest::Method::DELETE, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        Ok(())
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<DeleteClusterNodePoolError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent {
             status,
             content,
@@ -897,6 +1084,74 @@ pub async fn edit_cluster_kubeconfig(
     } else {
         let content = resp.text().await?;
         let entity: Option<EditClusterKubeconfigError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
+/// Replaces every setting of the custom node pool with the request; the name can't change. Early access: creating and editing custom node pools is enabled per organization. A custom pool is applied at the next cluster deployment: the cluster shows as out of date until then, and no deployment starts on its own. The cluster GET and PUT don't carry custom node pools.
+pub async fn edit_cluster_node_pool(
+    configuration: &configuration::Configuration,
+    organization_id: &str,
+    cluster_id: &str,
+    node_pool_name: &str,
+    cluster_node_pool_edit_request: models::ClusterNodePoolEditRequest,
+) -> Result<models::ClusterNodePoolResponse, Error<EditClusterNodePoolError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_organization_id = organization_id;
+    let p_path_cluster_id = cluster_id;
+    let p_path_node_pool_name = node_pool_name;
+    let p_body_cluster_node_pool_edit_request = cluster_node_pool_edit_request;
+
+    let uri_str = format!(
+        "{}/organization/{organizationId}/cluster/{clusterId}/nodePool/{nodePoolName}",
+        configuration.base_path,
+        organizationId = crate::apis::urlencode(p_path_organization_id),
+        clusterId = crate::apis::urlencode(p_path_cluster_id),
+        nodePoolName = crate::apis::urlencode(p_path_node_pool_name)
+    );
+    let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_body_cluster_node_pool_edit_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClusterNodePoolResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClusterNodePoolResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<EditClusterNodePoolError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent {
             status,
             content,
@@ -1536,6 +1791,71 @@ pub async fn get_cluster_metrics(
     } else {
         let content = resp.text().await?;
         let entity: Option<GetClusterMetricsError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
+/// Returns one custom node pool of the cluster, as stored. Available only on AWS EKS clusters with Karpenter. Early access: creating and editing custom node pools is enabled per organization; reading always works.
+pub async fn get_cluster_node_pool(
+    configuration: &configuration::Configuration,
+    organization_id: &str,
+    cluster_id: &str,
+    node_pool_name: &str,
+) -> Result<models::ClusterNodePoolResponse, Error<GetClusterNodePoolError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_organization_id = organization_id;
+    let p_path_cluster_id = cluster_id;
+    let p_path_node_pool_name = node_pool_name;
+
+    let uri_str = format!(
+        "{}/organization/{organizationId}/cluster/{clusterId}/nodePool/{nodePoolName}",
+        configuration.base_path,
+        organizationId = crate::apis::urlencode(p_path_organization_id),
+        clusterId = crate::apis::urlencode(p_path_cluster_id),
+        nodePoolName = crate::apis::urlencode(p_path_node_pool_name)
+    );
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClusterNodePoolResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClusterNodePoolResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetClusterNodePoolError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent {
             status,
             content,
@@ -2202,6 +2522,69 @@ pub async fn list_cluster_analysis_logs(
     }
 }
 
+/// List the node pools a service on this cluster can use, as the value of its `node_pool`: `stable` and `default`, plus `gpu` while the Karpenter feature's `qovery_node_pools.gpu_override` is set and `cronjob` while `qovery_node_pools.cronjob_override` is set. Qovery's internal pools are not listed. Only EKS clusters with Karpenter have pools: on any other cluster, `results` is empty.
+pub async fn list_cluster_available_node_pools(
+    configuration: &configuration::Configuration,
+    organization_id: &str,
+    cluster_id: &str,
+) -> Result<models::ClusterNodePoolsResponse, Error<ListClusterAvailableNodePoolsError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_organization_id = organization_id;
+    let p_path_cluster_id = cluster_id;
+
+    let uri_str = format!(
+        "{}/organization/{organizationId}/cluster/{clusterId}/nodePools",
+        configuration.base_path,
+        organizationId = crate::apis::urlencode(p_path_organization_id),
+        clusterId = crate::apis::urlencode(p_path_cluster_id)
+    );
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClusterNodePoolsResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClusterNodePoolsResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ListClusterAvailableNodePoolsError> =
+            serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
 /// List Cluster Logs. Deprecated: use listClusterDeploymentLogs instead to fetch the logs of a specific cluster deployment.
 #[deprecated]
 pub async fn list_cluster_logs(
@@ -2257,6 +2640,68 @@ pub async fn list_cluster_logs(
     } else {
         let content = resp.text().await?;
         let entity: Option<ListClusterLogsError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
+/// Lists the custom node pools of the cluster, in addition to its built-in Karpenter node pools (stable, default, gpu, cronjob), which this route doesn't return. Available only on AWS EKS clusters with Karpenter. The cluster GET and PUT don't carry custom node pools: use these routes. Early access: creating and editing custom node pools is enabled per organization; listing always works.
+pub async fn list_cluster_node_pools(
+    configuration: &configuration::Configuration,
+    organization_id: &str,
+    cluster_id: &str,
+) -> Result<models::ClusterNodePoolResponseList, Error<ListClusterNodePoolsError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_organization_id = organization_id;
+    let p_path_cluster_id = cluster_id;
+
+    let uri_str = format!(
+        "{}/organization/{organizationId}/cluster/{clusterId}/nodePool",
+        configuration.base_path,
+        organizationId = crate::apis::urlencode(p_path_organization_id),
+        clusterId = crate::apis::urlencode(p_path_cluster_id)
+    );
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClusterNodePoolResponseList`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClusterNodePoolResponseList`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ListClusterNodePoolsError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent {
             status,
             content,

@@ -62,6 +62,14 @@ pub struct KedaJobResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub cpu_architecture: Option<Option<models::CpuArchitectureEnum>>,
+    /// Karpenter node pool the service runs on, in lowercase. `null` means automatic: Qovery picks the pool. It is the `karpenter.sh/nodepool` entry of the advanced setting `deployment.affinity.node.required`. A value set through that setting can be a name that `GET /organization/{organizationId}/cluster/{clusterId}/nodePools` doesn't list.
+    #[serde(
+        rename = "node_pool",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub node_pool: Option<Option<String>>,
     /// Maximum number of restart allowed before the job is considered as failed 0 means that no restart/crash of the job is allowed
     #[serde(rename = "max_nb_restart", skip_serializing_if = "Option::is_none")]
     pub max_nb_restart: Option<i32>,
@@ -144,6 +152,7 @@ impl KedaJobResponse {
             gpu,
             ephemeral_storage_in_gib: None,
             cpu_architecture: None,
+            node_pool: None,
             max_nb_restart: None,
             max_duration_seconds: None,
             auto_preview,

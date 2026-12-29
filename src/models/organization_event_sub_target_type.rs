@@ -41,6 +41,8 @@ pub enum OrganizationEventSubTargetType {
     CloudProviderCredentials,
     #[serde(rename = "CLUSTER_CREDENTIALS")]
     ClusterCredentials,
+    #[serde(rename = "CLUSTER_NODE_POOL")]
+    ClusterNodePool,
     #[serde(rename = "CLUSTER_ROUTING_TABLE")]
     ClusterRoutingTable,
     #[serde(rename = "CONFIG")]
@@ -117,6 +119,7 @@ impl std::fmt::Display for OrganizationEventSubTargetType {
             Self::BlueprintMigration => write!(f, "BLUEPRINT_MIGRATION"),
             Self::CloudProviderCredentials => write!(f, "CLOUD_PROVIDER_CREDENTIALS"),
             Self::ClusterCredentials => write!(f, "CLUSTER_CREDENTIALS"),
+            Self::ClusterNodePool => write!(f, "CLUSTER_NODE_POOL"),
             Self::ClusterRoutingTable => write!(f, "CLUSTER_ROUTING_TABLE"),
             Self::Config => write!(f, "CONFIG"),
             Self::CreditCard => write!(f, "CREDIT_CARD"),

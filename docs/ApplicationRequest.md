@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **icon_uri** | Option<**String**> | Icon URI representing the application. | [optional]
 **docker_target_build_stage** | Option<**String**> | The target build stage in the Dockerfile to build | [optional]
 **cpu_architecture** | Option<[**models::CpuArchitectureEnum**](CpuArchitectureEnum.md)> | CPU architecture to run this service on. If null, the cluster default architecture is used. | [optional]
+**node_pool** | Option<**String**> | Karpenter node pool the service runs on. `null` means automatic: Qovery picks the pool. - Leaving it out means automatic. - The value must be a pool listed by `GET /organization/{organizationId}/cluster/{clusterId}/nodePools` for the service's cluster, written exactly as listed; another value returns 400. It is checked on create. Only EKS clusters with Karpenter have pools. - The `gpu` pool is only for a service that requests a GPU (`gpu` above 0), and such a service can only use the `gpu` pool or `null`. - It is the `karpenter.sh/nodepool` entry of the advanced setting `deployment.affinity.node.required`: setting one changes the other.  | [optional]
 **autoscaling** | Option<[**models::KedaAutoscalingRequest**](KedaAutoscalingRequest.md)> |  | [optional]
 **build_settings** | Option<[**models::BuildSettings**](BuildSettings.md)> |  | [optional]
 **startup_timeout** | Option<**i32**> |  | [optional][default to 30]

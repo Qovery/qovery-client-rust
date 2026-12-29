@@ -329,6 +329,13 @@ docs/ClusterLogsMessage.md
 docs/ClusterLogsResponse.md
 docs/ClusterLogsResponseList.md
 docs/ClusterMetricsResponse.md
+docs/ClusterNodePool.md
+docs/ClusterNodePoolEditRequest.md
+docs/ClusterNodePoolRequest.md
+docs/ClusterNodePoolResponse.md
+docs/ClusterNodePoolResponseList.md
+docs/ClusterNodePoolTaint.md
+docs/ClusterNodePoolsResponse.md
 docs/ClusterOperatorApi.md
 docs/ClusterOperatorBootstrapResponse.md
 docs/ClusterOperatorFleetInventoryResponse.md
@@ -1611,6 +1618,13 @@ src/models/cluster_logs_message.rs
 src/models/cluster_logs_response.rs
 src/models/cluster_logs_response_list.rs
 src/models/cluster_metrics_response.rs
+src/models/cluster_node_pool.rs
+src/models/cluster_node_pool_edit_request.rs
+src/models/cluster_node_pool_request.rs
+src/models/cluster_node_pool_response.rs
+src/models/cluster_node_pool_response_list.rs
+src/models/cluster_node_pool_taint.rs
+src/models/cluster_node_pools_response.rs
 src/models/cluster_operator_bootstrap_response.rs
 src/models/cluster_operator_fleet_inventory_response.rs
 src/models/cluster_operator_fleet_inventory_response_list.rs
