@@ -255,6 +255,7 @@ docs/BuildEditRequest.md
 docs/BuildModeEnum.md
 docs/BuildRequest.md
 docs/BuildResponse.md
+docs/BuildSettingDetectionStatusEnum.md
 docs/BuildSettings.md
 docs/BuildSource.md
 docs/BuilderUsage.md
@@ -626,6 +627,7 @@ docs/FieldSchemaConstraintsResponse.md
 docs/FieldSchemaResponse.md
 docs/FieldTemplateResponse.md
 docs/ForbiddenErrorResponse.md
+docs/FrontendFrameworkEnum.md
 docs/GatewayConditionEntryResponse.md
 docs/GatewayStatusResponse.md
 docs/GcpCredentialsRequest.md
@@ -652,6 +654,11 @@ docs/GitRepositoriesApi.md
 docs/GitRepository.md
 docs/GitRepositoryBranch.md
 docs/GitRepositoryBranchResponseList.md
+docs/GitRepositoryBuildSettingsOutcomeEnum.md
+docs/GitRepositoryBuildSettingsRequest.md
+docs/GitRepositoryBuildSettingsResponse.md
+docs/GitRepositoryFrameworkDetection.md
+docs/GitRepositoryOutputDirectoryDetection.md
 docs/GitRepositoryResponseList.md
 docs/GitTokenAssociatedServiceResponse.md
 docs/GitTokenAssociatedServiceType.md
@@ -1586,6 +1593,7 @@ src/models/build_edit_request.rs
 src/models/build_mode_enum.rs
 src/models/build_request.rs
 src/models/build_response.rs
+src/models/build_setting_detection_status_enum.rs
 src/models/build_settings.rs
 src/models/build_source.rs
 src/models/builder_usage.rs
@@ -1924,6 +1932,7 @@ src/models/field_schema_constraints_response.rs
 src/models/field_schema_response.rs
 src/models/field_template_response.rs
 src/models/forbidden_error_response.rs
+src/models/frontend_framework_enum.rs
 src/models/gateway_condition_entry_response.rs
 src/models/gateway_status_response.rs
 src/models/gcp_credentials_request.rs
@@ -1949,6 +1958,11 @@ src/models/git_provider_enum.rs
 src/models/git_repository.rs
 src/models/git_repository_branch.rs
 src/models/git_repository_branch_response_list.rs
+src/models/git_repository_build_settings_outcome_enum.rs
+src/models/git_repository_build_settings_request.rs
+src/models/git_repository_build_settings_response.rs
+src/models/git_repository_framework_detection.rs
+src/models/git_repository_output_directory_detection.rs
 src/models/git_repository_response_list.rs
 src/models/git_token_associated_service_response.rs
 src/models/git_token_associated_service_type.rs
