@@ -30,6 +30,7 @@ docs/AdvancedSettingsErrorResponse.md
 docs/AdvancedSettingsHistory.md
 docs/AdvancedSettingsPatchRequest.md
 docs/AdvancedSettingsProblemResponse.md
+docs/AdvancedSettingsWarning.md
 docs/AgentActionOutcome.md
 docs/AgentActionsByType.md
 docs/AgentActivityApi.md
@@ -308,6 +309,7 @@ docs/ClusterEksAnywhereGitRepository.md
 docs/ClusterEnvironmentResponse.md
 docs/ClusterEnvironmentResponseList.md
 docs/ClusterEnvironmentServiceResponse.md
+docs/ClusterEtcdSnapshot.md
 docs/ClusterFailureContextResponse.md
 docs/ClusterFeatureAwsExistingVpc.md
 docs/ClusterFeatureAwsExistingVpcResponse.md
@@ -340,6 +342,7 @@ docs/ClusterInstanceTypeResponseList.md
 docs/ClusterInstanceTypeResponseListResultsInner.md
 docs/ClusterKarpenterPrivateSubnetIdsPutRequest.md
 docs/ClusterKeda.md
+docs/ClusterKubernetesUpgradeStatusResponse.md
 docs/ClusterLabelsGroup.md
 docs/ClusterLock.md
 docs/ClusterLockList.md
@@ -791,6 +794,7 @@ docs/KedaTriggerAuthenticationRequest.md
 docs/KedaTriggerAuthenticationResponse.md
 docs/KedaTriggerAuthenticationResponseList.md
 docs/Key.md
+docs/KubernetesDistributionEnum.md
 docs/KubernetesEnum.md
 docs/KubernetesMetadata.md
 docs/KubernetesSelector.md
@@ -798,6 +802,12 @@ docs/KubernetesService.md
 docs/KubernetesServicePort.md
 docs/KubernetesServiceResponseList.md
 docs/KubernetesServiceSpec.md
+docs/KubernetesUpgrade.md
+docs/KubernetesUpgradeAvailabilityReasonEnum.md
+docs/KubernetesUpgradeNode.md
+docs/KubernetesUpgradeNodeStateEnum.md
+docs/KubernetesUpgradeStateEnum.md
+docs/KubernetesUpgradeStopReasonEnum.md
 docs/Label.md
 docs/LabelsGroupAssociatedItemType.md
 docs/LifecycleJobResponse.md
@@ -1369,6 +1379,7 @@ src/models/advanced_settings_error_response.rs
 src/models/advanced_settings_history.rs
 src/models/advanced_settings_patch_request.rs
 src/models/advanced_settings_problem_response.rs
+src/models/advanced_settings_warning.rs
 src/models/agent_action_outcome.rs
 src/models/agent_actions_by_type.rs
 src/models/agent_activity_by_member.rs
@@ -1626,6 +1637,7 @@ src/models/cluster_eks_anywhere_git_repository.rs
 src/models/cluster_environment_response.rs
 src/models/cluster_environment_response_list.rs
 src/models/cluster_environment_service_response.rs
+src/models/cluster_etcd_snapshot.rs
 src/models/cluster_failure_context_response.rs
 src/models/cluster_feature_aws_existing_vpc.rs
 src/models/cluster_feature_aws_existing_vpc_response.rs
@@ -1658,6 +1670,7 @@ src/models/cluster_instance_type_response_list.rs
 src/models/cluster_instance_type_response_list_results_inner.rs
 src/models/cluster_karpenter_private_subnet_ids_put_request.rs
 src/models/cluster_keda.rs
+src/models/cluster_kubernetes_upgrade_status_response.rs
 src/models/cluster_labels_group.rs
 src/models/cluster_lock.rs
 src/models/cluster_lock_list.rs
@@ -2059,6 +2072,7 @@ src/models/keda_trigger_authentication_request.rs
 src/models/keda_trigger_authentication_response.rs
 src/models/keda_trigger_authentication_response_list.rs
 src/models/key.rs
+src/models/kubernetes_distribution_enum.rs
 src/models/kubernetes_enum.rs
 src/models/kubernetes_metadata.rs
 src/models/kubernetes_selector.rs
@@ -2066,6 +2080,12 @@ src/models/kubernetes_service.rs
 src/models/kubernetes_service_port.rs
 src/models/kubernetes_service_response_list.rs
 src/models/kubernetes_service_spec.rs
+src/models/kubernetes_upgrade.rs
+src/models/kubernetes_upgrade_availability_reason_enum.rs
+src/models/kubernetes_upgrade_node.rs
+src/models/kubernetes_upgrade_node_state_enum.rs
+src/models/kubernetes_upgrade_state_enum.rs
+src/models/kubernetes_upgrade_stop_reason_enum.rs
 src/models/label.rs
 src/models/labels_group_associated_item_type.rs
 src/models/lifecycle_job_response.rs

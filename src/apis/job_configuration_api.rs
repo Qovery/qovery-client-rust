@@ -17,7 +17,7 @@ use serde::{de::Error as _, Deserialize, Serialize};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum EditJobAdvancedSettingsError {
-    Status400(),
+    Status400(models::AdvancedSettingsProblemResponse),
     Status401(),
     Status403(models::ForbiddenErrorResponse),
     Status404(),
@@ -57,7 +57,7 @@ pub enum PatchJobAdvancedSettingsError {
     UnknownValue(serde_json::Value),
 }
 
-/// Edit advanced settings by returning table of advanced settings.
+/// Edit advanced settings by returning table of advanced settings.  A key of the body that names no job setting is ignored, and the 200 lists it in `warnings`. The `warnings` of an answer sent back as a body is ignored.  A 400 saves nothing. Its `detail` is the first problem the checks found, worded as before `errors` existed. The codes in its `errors`: * `INVALID_TYPE`: the value doesn't read as the key's type, such as a text for an object or a   negative number for a key of 0 or more, or is `null` for a key that can't be null. A number   or boolean key reads `null` as 0 or false, refused only when that changes the stored value. * `INVALID_VALUE`: a check of the settings, those of the `build.*` keys included, refused   the value. When saving the build settings fails after the checks, `key` is `\"\"`.  A body that isn't a JSON object, or a refusal outside the settings checks, gets a 400 without `errors`.
 pub async fn edit_job_advanced_settings(
     configuration: &configuration::Configuration,
     job_id: &str,

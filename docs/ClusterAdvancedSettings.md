@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**warnings** | Option<[**Vec<models::AdvancedSettingsWarning>**](AdvancedSettingsWarning.md)> | The keys of a PUT body that name no setting, which the save ignored. Sent only in the 200 of a PUT that ignored keys: absent everywhere else. The API ignores it in a request body, so an answer can be sent back as it is. | [optional][readonly]
 **aws_cloudwatch_eks_logs_retention_days** | Option<**i32**> | Set the number of retention days for EKS Cloudwatch logs | [optional]
 **aws_cloudwatch_eks_logs_types** | Option<**Vec<AwsCloudwatchEksLogsTypes>**> | EKS control plane log types exported to CloudWatch. Defaults to all log types. Use an empty array to disable exports. Redeploy the cluster for changes to take effect. (enum: api, audit, authenticator, controllerManager, scheduler) | [optional][default to ["api","audit","authenticator","controllerManager","scheduler"]]
 **aws_vpc_enable_s3_flow_logs** | Option<**bool**> | Enable flow logs for on the VPC and store them in an S3 bucket | [optional]

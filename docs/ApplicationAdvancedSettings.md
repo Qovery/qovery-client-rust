@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**warnings** | Option<[**Vec<models::AdvancedSettingsWarning>**](AdvancedSettingsWarning.md)> | The keys of a PUT body that name no setting, which the save ignored. Sent only in the 200 of a PUT that ignored keys: absent everywhere else. The API ignores it in a request body, so an answer can be sent back as it is. | [optional][readonly]
 **deployment_custom_domain_check_enabled** | Option<**bool**> | disable custom domain check when deploying an application | [optional]
 **deployment_termination_grace_period_seconds** | Option<**i32**> | define how long in seconds an application is supposed to be stopped gracefully | [optional]
 **deployment_affinity_node_required** | Option<**std::collections::HashMap<String, String>**> | Set pod placement on specific Kubernetes nodes labels. Its `karpenter.sh/nodepool` entry is the service's `node_pool`: prefer that field.  | [optional]

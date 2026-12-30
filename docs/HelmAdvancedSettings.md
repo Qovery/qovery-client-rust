@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**warnings** | Option<[**Vec<models::AdvancedSettingsWarning>**](AdvancedSettingsWarning.md)> | The keys of a PUT body that name no setting, which the save ignored. Sent only in the 200 of a PUT that ignored keys: absent everywhere else. The API ignores it in a request body, so an answer can be sent back as it is. | [optional][readonly]
 **deployment_custom_domain_check_enabled** | Option<**bool**> | disable custom domain check when deploying a helm | [optional]
 **network_ingress_proxy_body_size_mb** | Option<**i32**> |  | [optional]
 **network_ingress_force_ssl_redirect** | Option<**bool**> | When using SSL offloading outside of cluster, you can enforce a redirect to HTTPS even when there is no TLS certificate available | [optional]

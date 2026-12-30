@@ -13,6 +13,9 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ClusterAdvancedSettings {
+    /// The keys of a PUT body that name no setting, which the save ignored. Sent only in the 200 of a PUT that ignored keys: absent everywhere else. The API ignores it in a request body, so an answer can be sent back as it is.
+    #[serde(rename = "warnings", skip_serializing_if = "Option::is_none")]
+    pub warnings: Option<Vec<models::AdvancedSettingsWarning>>,
     /// Set the number of retention days for EKS Cloudwatch logs
     #[serde(
         rename = "aws.cloudwatch.eks_logs_retention_days",
@@ -908,6 +911,7 @@ pub struct ClusterAdvancedSettings {
 impl ClusterAdvancedSettings {
     pub fn new() -> ClusterAdvancedSettings {
         ClusterAdvancedSettings {
+            warnings: None,
             aws_cloudwatch_eks_logs_retention_days: None,
             aws_cloudwatch_eks_logs_types: None,
             aws_vpc_enable_s3_flow_logs: None,

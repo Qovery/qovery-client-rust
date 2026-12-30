@@ -13,6 +13,9 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct HelmAdvancedSettings {
+    /// The keys of a PUT body that name no setting, which the save ignored. Sent only in the 200 of a PUT that ignored keys: absent everywhere else. The API ignores it in a request body, so an answer can be sent back as it is.
+    #[serde(rename = "warnings", skip_serializing_if = "Option::is_none")]
+    pub warnings: Option<Vec<models::AdvancedSettingsWarning>>,
     /// disable custom domain check when deploying a helm
     #[serde(
         rename = "deployment.custom_domain_check_enabled",
@@ -423,6 +426,7 @@ pub struct HelmAdvancedSettings {
 impl HelmAdvancedSettings {
     pub fn new() -> HelmAdvancedSettings {
         HelmAdvancedSettings {
+            warnings: None,
             deployment_custom_domain_check_enabled: None,
             network_ingress_proxy_body_size_mb: None,
             network_ingress_force_ssl_redirect: None,

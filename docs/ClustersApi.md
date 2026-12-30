@@ -22,6 +22,7 @@ Method | HTTP request | Description
 [**get_cluster_dns_provider**](ClustersApi.md#get_cluster_dns_provider) | **GET** /cluster/{clusterId}/dnsProvider | Get cluster DNS provider
 [**get_cluster_kubeconfig**](ClustersApi.md#get_cluster_kubeconfig) | **GET** /organization/{organizationId}/cluster/{clusterId}/kubeconfig | Get cluster kubeconfig
 [**get_cluster_kubernetes_events**](ClustersApi.md#get_cluster_kubernetes_events) | **GET** /cluster/{clusterId}/events | List Cluster Kubernetes Events
+[**get_cluster_kubernetes_upgrade_status**](ClustersApi.md#get_cluster_kubernetes_upgrade_status) | **GET** /cluster/{clusterId}/kubernetesUpgradeStatus | Get the Kubernetes upgrade status of a cluster
 [**get_cluster_logs**](ClustersApi.md#get_cluster_logs) | **GET** /cluster/{clusterId}/logs | Fetch cluster logs
 [**get_cluster_metrics**](ClustersApi.md#get_cluster_metrics) | **GET** /cluster/{clusterId}/metrics | Fetch cluster metrics
 [**get_cluster_node_pool**](ClustersApi.md#get_cluster_node_pool) | **GET** /organization/{organizationId}/cluster/{clusterId}/nodePool/{nodePoolName} | Get a custom node pool
@@ -275,7 +276,7 @@ Name | Type | Description  | Required | Notes
 > models::ClusterAdvancedSettings edit_cluster_advanced_settings(organization_id, cluster_id, cluster_advanced_settings)
 Edit advanced settings
 
-Edit advanced settings by returning table of advanced settings.
+Edit advanced settings by returning table of advanced settings.  A key of the body that names no cluster setting is ignored, and the 200 lists it in `warnings`. An old name of a setting is read into that setting, with no warning. The `warnings` of an answer sent back as a body is ignored.  A 400 saves nothing. Its `detail` is the first problem the checks found, worded as before `errors` existed. The codes in its `errors`: * `INVALID_TYPE`: the value doesn't read as the key's type, such as a text for an object or a   negative number for a key of 0 or more, or is `null` for a key that can't be null. A number   or boolean key reads `null` as 0 or false, refused only when that changes the stored value.   `key` is the setting's name, also when the body used an old one. * `INVALID_VALUE`: a check of the settings refused the value.  On a cluster the platform catalog manages (`is_catalog_managed`), only the few keys left to edit are saved: the others keep their stored value, with no warning. An error about a setting outside the few left to edit has `key` set to `\"\"` and a message that doesn't name it, and `related_keys` lists only settings left to edit.  A body that isn't a JSON object, or a refusal outside the settings checks, gets a 400 without `errors`. 
 
 ### Parameters
 
@@ -297,7 +298,7 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -604,6 +605,36 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::GetClusterKubernetesEvents200Response**](get_cluster_kubernetes_events_200_response.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_cluster_kubernetes_upgrade_status
+
+> models::ClusterKubernetesUpgradeStatusResponse get_cluster_kubernetes_upgrade_status(cluster_id)
+Get the Kubernetes upgrade status of a cluster
+
+What Qovery observes on an on-premise cluster's nodes: the Kubernetes distribution and version, the latest etcd snapshots RKE2 recorded, whether `POST /cluster/{clusterId}/upgrade` can upgrade the cluster now (and why not), and the cluster's latest upgrade, node by node. Qovery refreshes what it observes about every 10 minutes, without a deployment. Every cluster answers: on a cluster Qovery doesn't observe, `distribution` is `NOT_REPORTED`. The response holds no node address, annotation, S3 bucket, endpoint or credential. Requires VIEWER role. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**cluster_id** | **uuid::Uuid** | Cluster ID | [required] |
+
+### Return type
+
+[**models::ClusterKubernetesUpgradeStatusResponse**](ClusterKubernetesUpgradeStatusResponse.md)
 
 ### Authorization
 
@@ -1466,7 +1497,7 @@ Name | Type | Description  | Required | Notes
 > models::ClusterStatus upgrade_cluster(cluster_id)
 Upgrade a cluster
 
-allows to upgrade a cluster to next available kubernetes version
+allows to upgrade a cluster to next available kubernetes version  On an on-premise cluster attached to the Qovery Operator (`is_catalog_managed` true), in an organization where Kubernetes upgrades from Qovery are enabled, this call upgrades RKE2 clusters only, when `GET /cluster/{clusterId}/kubernetesUpgradeStatus` says `available`, to its `next_version`. Otherwise it answers 400 with that endpoint's `reason_message`. Every other cluster, an on-premise one with `is_catalog_managed` false included, keeps the behaviour above. On a cluster the new behaviour covers: * Before each run that upgrades a node, Qovery takes an etcd snapshot to the customer's own S3   bucket, the one set with etcd-s3 in the cluster's RKE2 configuration, and refuses to start   when it can't prove the snapshot is there. Qovery never holds the bucket's credentials. * It upgrades one node at a time, control plane nodes first, then workers, and stops when a   node doesn't come back, leaving that node cordoned. * A paused upgrade, whose run ran out of time, continues by itself. * The same call resumes a stopped or paused upgrade, or one whose run Qovery lost contact with,   to that upgrade's own target version. * Qovery never restores a snapshot or downgrades a node: a restore from the snapshot is done by   hand. * The cluster needs at least 3 etcd members, and every control plane node must also run etcd:   a node that runs only etcd, or only the control plane, makes the upgrade unavailable.  Progress shows node by node in `GET /cluster/{clusterId}/kubernetesUpgradeStatus`. Requires ADMIN role. 
 
 ### Parameters
 

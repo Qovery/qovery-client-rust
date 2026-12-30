@@ -19,6 +19,7 @@ pub struct ClusterStatus {
     pub status: models::ClusterStateEnum,
     #[serde(rename = "is_deployed")]
     pub is_deployed: bool,
+    /// Next Kubernetes version `POST /cluster/{clusterId}/upgrade` upgrades the cluster to. Null when there is none. Also set for on-premise RKE2 clusters eligible for an upgrade, whose full target version is `next_version` in `GET /cluster/{clusterId}/kubernetesUpgradeStatus`.
     #[serde(
         rename = "next_k8s_available_version",
         default,

@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**warnings** | Option<[**Vec<models::AdvancedSettingsWarning>**](AdvancedSettingsWarning.md)> | The keys of a PUT body that name no setting, which the save ignored. Sent only in the 200 of a PUT that ignored keys: absent everywhere else. The API ignores it in a request body, so an answer can be sent back as it is. | [optional][readonly]
 **build_timeout_max_sec** | Option<**i32**> | define the max timeout for the build | [optional]
 **build_cpu_max_in_milli** | Option<**i32**> | define the max cpu resources (in milli) | [optional]
 **build_ram_max_in_gib** | Option<**i32**> | define the max ram resources (in gib) | [optional]

@@ -13,6 +13,9 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ApplicationAdvancedSettings {
+    /// The keys of a PUT body that name no setting, which the save ignored. Sent only in the 200 of a PUT that ignored keys: absent everywhere else. The API ignores it in a request body, so an answer can be sent back as it is.
+    #[serde(rename = "warnings", skip_serializing_if = "Option::is_none")]
+    pub warnings: Option<Vec<models::AdvancedSettingsWarning>>,
     /// disable custom domain check when deploying an application
     #[serde(
         rename = "deployment.custom_domain_check_enabled",
@@ -568,6 +571,7 @@ pub struct ApplicationAdvancedSettings {
 impl ApplicationAdvancedSettings {
     pub fn new() -> ApplicationAdvancedSettings {
         ApplicationAdvancedSettings {
+            warnings: None,
             deployment_custom_domain_check_enabled: None,
             deployment_termination_grace_period_seconds: None,
             deployment_affinity_node_required: None,

@@ -23,7 +23,7 @@ pub struct ClusterDeploymentHistory {
     pub action_status: models::DeploymentHistoryActionStatus,
     #[serde(rename = "trigger_action")]
     pub trigger_action: models::DeploymentHistoryTriggerAction,
-    /// OPERATOR_UPDATE for a Qovery Operator update, CLUSTER for any other cluster deployment, stop, or delete. Deployments recorded before this field existed read as CLUSTER.
+    /// OPERATOR_UPDATE for a Qovery Operator update, KUBERNETES_UPGRADE for a run of a Kubernetes upgrade of an on-premise cluster (see `GET /cluster/{clusterId}/kubernetesUpgradeStatus`), CLUSTER for any other cluster deployment, stop, or delete. Deployments recorded before this field existed read as CLUSTER.
     #[serde(rename = "operation")]
     pub operation: Operation,
     #[serde(rename = "is_dry_run")]
@@ -63,13 +63,15 @@ impl ClusterDeploymentHistory {
         }
     }
 }
-/// OPERATOR_UPDATE for a Qovery Operator update, CLUSTER for any other cluster deployment, stop, or delete. Deployments recorded before this field existed read as CLUSTER.
+/// OPERATOR_UPDATE for a Qovery Operator update, KUBERNETES_UPGRADE for a run of a Kubernetes upgrade of an on-premise cluster (see `GET /cluster/{clusterId}/kubernetesUpgradeStatus`), CLUSTER for any other cluster deployment, stop, or delete. Deployments recorded before this field existed read as CLUSTER.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Operation {
     #[serde(rename = "CLUSTER")]
     Cluster,
     #[serde(rename = "OPERATOR_UPDATE")]
     OperatorUpdate,
+    #[serde(rename = "KUBERNETES_UPGRADE")]
+    KubernetesUpgrade,
 }
 
 impl Default for Operation {

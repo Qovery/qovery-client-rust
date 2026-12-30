@@ -13,6 +13,9 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TerraformAdvancedSettings {
+    /// The keys of a PUT body that name no setting, which the save ignored. Sent only in the 200 of a PUT that ignored keys: absent everywhere else. The API ignores it in a request body, so an answer can be sent back as it is.
+    #[serde(rename = "warnings", skip_serializing_if = "Option::is_none")]
+    pub warnings: Option<Vec<models::AdvancedSettingsWarning>>,
     /// define the max timeout for the build
     #[serde(
         rename = "build.timeout_max_sec",
@@ -78,6 +81,7 @@ pub struct TerraformAdvancedSettings {
 impl TerraformAdvancedSettings {
     pub fn new() -> TerraformAdvancedSettings {
         TerraformAdvancedSettings {
+            warnings: None,
             build_timeout_max_sec: None,
             build_cpu_max_in_milli: None,
             build_ram_max_in_gib: None,

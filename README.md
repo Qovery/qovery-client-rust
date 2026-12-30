@@ -214,6 +214,7 @@ Class | Method | HTTP request | Description
 *ClustersApi* | [**get_cluster_dns_provider**](docs/ClustersApi.md#get_cluster_dns_provider) | **GET** /cluster/{clusterId}/dnsProvider | Get cluster DNS provider
 *ClustersApi* | [**get_cluster_kubeconfig**](docs/ClustersApi.md#get_cluster_kubeconfig) | **GET** /organization/{organizationId}/cluster/{clusterId}/kubeconfig | Get cluster kubeconfig
 *ClustersApi* | [**get_cluster_kubernetes_events**](docs/ClustersApi.md#get_cluster_kubernetes_events) | **GET** /cluster/{clusterId}/events | List Cluster Kubernetes Events
+*ClustersApi* | [**get_cluster_kubernetes_upgrade_status**](docs/ClustersApi.md#get_cluster_kubernetes_upgrade_status) | **GET** /cluster/{clusterId}/kubernetesUpgradeStatus | Get the Kubernetes upgrade status of a cluster
 *ClustersApi* | [**get_cluster_logs**](docs/ClustersApi.md#get_cluster_logs) | **GET** /cluster/{clusterId}/logs | Fetch cluster logs
 *ClustersApi* | [**get_cluster_metrics**](docs/ClustersApi.md#get_cluster_metrics) | **GET** /cluster/{clusterId}/metrics | Fetch cluster metrics
 *ClustersApi* | [**get_cluster_node_pool**](docs/ClustersApi.md#get_cluster_node_pool) | **GET** /organization/{organizationId}/cluster/{clusterId}/nodePool/{nodePoolName} | Get a custom node pool
@@ -692,6 +693,7 @@ Class | Method | HTTP request | Description
  - [AdvancedSettingsHistory](docs/AdvancedSettingsHistory.md)
  - [AdvancedSettingsPatchRequest](docs/AdvancedSettingsPatchRequest.md)
  - [AdvancedSettingsProblemResponse](docs/AdvancedSettingsProblemResponse.md)
+ - [AdvancedSettingsWarning](docs/AdvancedSettingsWarning.md)
  - [AgentActionOutcome](docs/AgentActionOutcome.md)
  - [AgentActionsByType](docs/AgentActionsByType.md)
  - [AgentActivityByMember](docs/AgentActivityByMember.md)
@@ -949,6 +951,7 @@ Class | Method | HTTP request | Description
  - [ClusterEnvironmentResponse](docs/ClusterEnvironmentResponse.md)
  - [ClusterEnvironmentResponseList](docs/ClusterEnvironmentResponseList.md)
  - [ClusterEnvironmentServiceResponse](docs/ClusterEnvironmentServiceResponse.md)
+ - [ClusterEtcdSnapshot](docs/ClusterEtcdSnapshot.md)
  - [ClusterFailureContextResponse](docs/ClusterFailureContextResponse.md)
  - [ClusterFeatureAwsExistingVpc](docs/ClusterFeatureAwsExistingVpc.md)
  - [ClusterFeatureAwsExistingVpcResponse](docs/ClusterFeatureAwsExistingVpcResponse.md)
@@ -981,6 +984,7 @@ Class | Method | HTTP request | Description
  - [ClusterInstanceTypeResponseListResultsInner](docs/ClusterInstanceTypeResponseListResultsInner.md)
  - [ClusterKarpenterPrivateSubnetIdsPutRequest](docs/ClusterKarpenterPrivateSubnetIdsPutRequest.md)
  - [ClusterKeda](docs/ClusterKeda.md)
+ - [ClusterKubernetesUpgradeStatusResponse](docs/ClusterKubernetesUpgradeStatusResponse.md)
  - [ClusterLabelsGroup](docs/ClusterLabelsGroup.md)
  - [ClusterLock](docs/ClusterLock.md)
  - [ClusterLockList](docs/ClusterLockList.md)
@@ -1382,6 +1386,7 @@ Class | Method | HTTP request | Description
  - [KedaTriggerAuthenticationResponse](docs/KedaTriggerAuthenticationResponse.md)
  - [KedaTriggerAuthenticationResponseList](docs/KedaTriggerAuthenticationResponseList.md)
  - [Key](docs/Key.md)
+ - [KubernetesDistributionEnum](docs/KubernetesDistributionEnum.md)
  - [KubernetesEnum](docs/KubernetesEnum.md)
  - [KubernetesMetadata](docs/KubernetesMetadata.md)
  - [KubernetesSelector](docs/KubernetesSelector.md)
@@ -1389,6 +1394,12 @@ Class | Method | HTTP request | Description
  - [KubernetesServicePort](docs/KubernetesServicePort.md)
  - [KubernetesServiceResponseList](docs/KubernetesServiceResponseList.md)
  - [KubernetesServiceSpec](docs/KubernetesServiceSpec.md)
+ - [KubernetesUpgrade](docs/KubernetesUpgrade.md)
+ - [KubernetesUpgradeAvailabilityReasonEnum](docs/KubernetesUpgradeAvailabilityReasonEnum.md)
+ - [KubernetesUpgradeNode](docs/KubernetesUpgradeNode.md)
+ - [KubernetesUpgradeNodeStateEnum](docs/KubernetesUpgradeNodeStateEnum.md)
+ - [KubernetesUpgradeStateEnum](docs/KubernetesUpgradeStateEnum.md)
+ - [KubernetesUpgradeStopReasonEnum](docs/KubernetesUpgradeStopReasonEnum.md)
  - [Label](docs/Label.md)
  - [LabelsGroupAssociatedItemType](docs/LabelsGroupAssociatedItemType.md)
  - [LifecycleJobResponse](docs/LifecycleJobResponse.md)

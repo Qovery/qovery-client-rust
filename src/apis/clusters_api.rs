@@ -99,7 +99,7 @@ pub enum EditClusterError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum EditClusterAdvancedSettingsError {
-    Status400(),
+    Status400(models::AdvancedSettingsProblemResponse),
     Status401(),
     Status403(models::ForbiddenErrorResponse),
     Status404(),
@@ -203,6 +203,17 @@ pub enum GetClusterKubeconfigError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetClusterKubernetesEventsError {
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_cluster_kubernetes_upgrade_status`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetClusterKubernetesUpgradeStatusError {
+    Status400(),
+    Status401(),
+    Status403(models::ForbiddenErrorResponse),
+    Status404(),
     UnknownValue(serde_json::Value),
 }
 
@@ -935,7 +946,7 @@ pub async fn edit_cluster(
     }
 }
 
-/// Edit advanced settings by returning table of advanced settings.
+/// Edit advanced settings by returning table of advanced settings.  A key of the body that names no cluster setting is ignored, and the 200 lists it in `warnings`. An old name of a setting is read into that setting, with no warning. The `warnings` of an answer sent back as a body is ignored.  A 400 saves nothing. Its `detail` is the first problem the checks found, worded as before `errors` existed. The codes in its `errors`: * `INVALID_TYPE`: the value doesn't read as the key's type, such as a text for an object or a   negative number for a key of 0 or more, or is `null` for a key that can't be null. A number   or boolean key reads `null` as 0 or false, refused only when that changes the stored value.   `key` is the setting's name, also when the body used an old one. * `INVALID_VALUE`: a check of the settings refused the value.  On a cluster the platform catalog manages (`is_catalog_managed`), only the few keys left to edit are saved: the others keep their stored value, with no warning. An error about a setting outside the few left to edit has `key` set to `\"\"` and a message that doesn't name it, and `related_keys` lists only settings left to edit.  A body that isn't a JSON object, or a refusal outside the settings checks, gets a 400 without `errors`.
 pub async fn edit_cluster_advanced_settings(
     configuration: &configuration::Configuration,
     organization_id: &str,
@@ -1638,6 +1649,69 @@ pub async fn get_cluster_kubernetes_events(
     } else {
         let content = resp.text().await?;
         let entity: Option<GetClusterKubernetesEventsError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent {
+            status,
+            content,
+            entity,
+        }))
+    }
+}
+
+/// What Qovery observes on an on-premise cluster's nodes: the Kubernetes distribution and version, the latest etcd snapshots RKE2 recorded, whether `POST /cluster/{clusterId}/upgrade` can upgrade the cluster now (and why not), and the cluster's latest upgrade, node by node. Qovery refreshes what it observes about every 10 minutes, without a deployment. Every cluster answers: on a cluster Qovery doesn't observe, `distribution` is `NOT_REPORTED`. The response holds no node address, annotation, S3 bucket, endpoint or credential. Requires VIEWER role.
+pub async fn get_cluster_kubernetes_upgrade_status(
+    configuration: &configuration::Configuration,
+    cluster_id: &str,
+) -> Result<
+    models::ClusterKubernetesUpgradeStatusResponse,
+    Error<GetClusterKubernetesUpgradeStatusError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_cluster_id = cluster_id;
+
+    let uri_str = format!(
+        "{}/cluster/{clusterId}/kubernetesUpgradeStatus",
+        configuration.base_path,
+        clusterId = crate::apis::urlencode(p_path_cluster_id)
+    );
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ClusterKubernetesUpgradeStatusResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ClusterKubernetesUpgradeStatusResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetClusterKubernetesUpgradeStatusError> =
+            serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent {
             status,
             content,
@@ -3416,7 +3490,7 @@ pub async fn update_karpenter_private_fargate_subnet_ids(
     }
 }
 
-/// allows to upgrade a cluster to next available kubernetes version
+/// allows to upgrade a cluster to next available kubernetes version  On an on-premise cluster attached to the Qovery Operator (`is_catalog_managed` true), in an organization where Kubernetes upgrades from Qovery are enabled, this call upgrades RKE2 clusters only, when `GET /cluster/{clusterId}/kubernetesUpgradeStatus` says `available`, to its `next_version`. Otherwise it answers 400 with that endpoint's `reason_message`. Every other cluster, an on-premise one with `is_catalog_managed` false included, keeps the behaviour above. On a cluster the new behaviour covers: * Before each run that upgrades a node, Qovery takes an etcd snapshot to the customer's own S3   bucket, the one set with etcd-s3 in the cluster's RKE2 configuration, and refuses to start   when it can't prove the snapshot is there. Qovery never holds the bucket's credentials. * It upgrades one node at a time, control plane nodes first, then workers, and stops when a   node doesn't come back, leaving that node cordoned. * A paused upgrade, whose run ran out of time, continues by itself. * The same call resumes a stopped or paused upgrade, or one whose run Qovery lost contact with,   to that upgrade's own target version. * Qovery never restores a snapshot or downgrades a node: a restore from the snapshot is done by   hand. * The cluster needs at least 3 etcd members, and every control plane node must also run etcd:   a node that runs only etcd, or only the control plane, makes the upgrade unavailable.  Progress shows node by node in `GET /cluster/{clusterId}/kubernetesUpgradeStatus`. Requires ADMIN role.
 pub async fn upgrade_cluster(
     configuration: &configuration::Configuration,
     cluster_id: &str,
