@@ -15,7 +15,10 @@ use serde::{Deserialize, Serialize};
 pub struct GitRepositoryBuildSettingsResponse {
     #[serde(rename = "outcome")]
     pub outcome: models::GitRepositoryBuildSettingsOutcomeEnum,
-    /// The frontend framework. Present only when `outcome` is `ANALYZED`.
+    /// The build tool or meta-framework that builds the application, such as Vite or Next.js. Present only when `outcome` is `ANALYZED`.
+    #[serde(rename = "build_preset", skip_serializing_if = "Option::is_none")]
+    pub build_preset: Option<models::GitRepositoryBuildPresetDetection>,
+    /// The UI framework the application is written with, such as React or Vue. It is read from the same `package.json` as `build_preset`: both have the same `source_path`, and the same `status` unless one is `DETECTED` and the other `NOT_RECOGNIZED`. Present only when `outcome` is `ANALYZED`.
     #[serde(rename = "framework", skip_serializing_if = "Option::is_none")]
     pub framework: Option<models::GitRepositoryFrameworkDetection>,
     /// The folder of the static files. Present only when `outcome` is `ANALYZED`.
@@ -29,6 +32,7 @@ impl GitRepositoryBuildSettingsResponse {
     ) -> GitRepositoryBuildSettingsResponse {
         GitRepositoryBuildSettingsResponse {
             outcome,
+            build_preset: None,
             framework: None,
             output_directory: None,
         }

@@ -11,48 +11,39 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// FrontendFrameworkEnum : Frontend framework of an application. A framework outside this list is reported with the status `NOT_RECOGNIZED` and no value.
-/// Frontend framework of an application. A framework outside this list is reported with the status `NOT_RECOGNIZED` and no value.
+/// FrontendFrameworkEnum : UI framework a frontend application is written with, found among the keys of `dependencies` and `devDependencies` in `package.json`. When several are found, the first in this order wins: `@angular/core` (`ANGULAR`), `vue` (`VUE`), `svelte` (`SVELTE`), `solid-js` (`SOLID`), `preact` (`PREACT`), `react` (`REACT`). A build tool alone, such as Vite, gives no framework: the status is then `NOT_RECOGNIZED` with no value, as for a framework outside this list.
+/// UI framework a frontend application is written with, found among the keys of `dependencies` and `devDependencies` in `package.json`. When several are found, the first in this order wins: `@angular/core` (`ANGULAR`), `vue` (`VUE`), `svelte` (`SVELTE`), `solid-js` (`SOLID`), `preact` (`PREACT`), `react` (`REACT`). A build tool alone, such as Vite, gives no framework: the status is then `NOT_RECOGNIZED` with no value, as for a framework outside this list.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum FrontendFrameworkEnum {
-    #[serde(rename = "VITE")]
-    Vite,
-    #[serde(rename = "CREATE_REACT_APP")]
-    CreateReactApp,
-    #[serde(rename = "NEXTJS")]
-    Nextjs,
-    #[serde(rename = "ASTRO")]
-    Astro,
-    #[serde(rename = "ANGULAR")]
-    Angular,
+    #[serde(rename = "REACT")]
+    React,
     #[serde(rename = "VUE")]
     Vue,
-    #[serde(rename = "NUXT")]
-    Nuxt,
-    #[serde(rename = "SVELTEKIT")]
-    Sveltekit,
-    #[serde(rename = "GATSBY")]
-    Gatsby,
+    #[serde(rename = "SVELTE")]
+    Svelte,
+    #[serde(rename = "ANGULAR")]
+    Angular,
+    #[serde(rename = "SOLID")]
+    Solid,
+    #[serde(rename = "PREACT")]
+    Preact,
 }
 
 impl std::fmt::Display for FrontendFrameworkEnum {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         match self {
-            Self::Vite => write!(f, "VITE"),
-            Self::CreateReactApp => write!(f, "CREATE_REACT_APP"),
-            Self::Nextjs => write!(f, "NEXTJS"),
-            Self::Astro => write!(f, "ASTRO"),
-            Self::Angular => write!(f, "ANGULAR"),
+            Self::React => write!(f, "REACT"),
             Self::Vue => write!(f, "VUE"),
-            Self::Nuxt => write!(f, "NUXT"),
-            Self::Sveltekit => write!(f, "SVELTEKIT"),
-            Self::Gatsby => write!(f, "GATSBY"),
+            Self::Svelte => write!(f, "SVELTE"),
+            Self::Angular => write!(f, "ANGULAR"),
+            Self::Solid => write!(f, "SOLID"),
+            Self::Preact => write!(f, "PREACT"),
         }
     }
 }
 
 impl Default for FrontendFrameworkEnum {
     fn default() -> FrontendFrameworkEnum {
-        Self::Vite
+        Self::React
     }
 }

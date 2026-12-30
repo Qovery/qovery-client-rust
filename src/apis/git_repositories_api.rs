@@ -35,7 +35,7 @@ pub enum ListDirectoriesFromGitRepositoryError {
     UnknownValue(serde_json::Value),
 }
 
-/// Read the repository's `package.json` and Dockerfile with the organization's Git connection and return the settings derived from them: the frontend framework, and the folder of the final image that holds the static files. A setting that isn't detected has a `status` that says why. `package.json` is read next to the Dockerfile, else in `root_path`. The response holds only derived settings, never file contents. Nothing is saved.  A 400 means that the input is invalid, or that the host of `url` isn't the Git connection's. A 404 means that the organization or the Git token doesn't exist.
+/// Read the repository's `package.json` and Dockerfile with the organization's Git connection and return the settings derived from them: the build preset that builds the application, the UI framework it is written with, and the folder of the final image that holds the static files. A setting that isn't detected has a `status` that says why. `package.json` is read next to the Dockerfile, else in `root_path`. The build preset and the framework both come from that one `package.json`. The response holds only derived settings, never file contents. Nothing is saved.  A 400 means that the input is invalid, or that the host of `url` isn't the Git connection's. A 404 means that the organization or the Git token doesn't exist.
 pub async fn detect_build_settings_from_git_repository(
     configuration: &configuration::Configuration,
     organization_id: &str,

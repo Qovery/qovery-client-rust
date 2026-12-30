@@ -627,6 +627,7 @@ docs/FieldSchemaConstraintsResponse.md
 docs/FieldSchemaResponse.md
 docs/FieldTemplateResponse.md
 docs/ForbiddenErrorResponse.md
+docs/FrontendBuildPresetEnum.md
 docs/FrontendFrameworkEnum.md
 docs/GatewayConditionEntryResponse.md
 docs/GatewayStatusResponse.md
@@ -654,6 +655,7 @@ docs/GitRepositoriesApi.md
 docs/GitRepository.md
 docs/GitRepositoryBranch.md
 docs/GitRepositoryBranchResponseList.md
+docs/GitRepositoryBuildPresetDetection.md
 docs/GitRepositoryBuildSettingsOutcomeEnum.md
 docs/GitRepositoryBuildSettingsRequest.md
 docs/GitRepositoryBuildSettingsResponse.md
@@ -1932,6 +1934,7 @@ src/models/field_schema_constraints_response.rs
 src/models/field_schema_response.rs
 src/models/field_template_response.rs
 src/models/forbidden_error_response.rs
+src/models/frontend_build_preset_enum.rs
 src/models/frontend_framework_enum.rs
 src/models/gateway_condition_entry_response.rs
 src/models/gateway_status_response.rs
@@ -1958,6 +1961,7 @@ src/models/git_provider_enum.rs
 src/models/git_repository.rs
 src/models/git_repository_branch.rs
 src/models/git_repository_branch_response_list.rs
+src/models/git_repository_build_preset_detection.rs
 src/models/git_repository_build_settings_outcome_enum.rs
 src/models/git_repository_build_settings_request.rs
 src/models/git_repository_build_settings_response.rs

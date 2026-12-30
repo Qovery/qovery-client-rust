@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 pub struct GitRepositoryFrameworkDetection {
     #[serde(rename = "status")]
     pub status: models::BuildSettingDetectionStatusEnum,
-    /// The framework detected. Set only when `status` is `DETECTED`.
+    /// The UI framework detected. Set only when `status` is `DETECTED`.
     #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
     pub value: Option<models::FrontendFrameworkEnum>,
     /// Path of the file that `status` is about, relative to the root of the repository, with no leading slash. Absent when no file was read, except for `FILE_NOT_FOUND`: it is then the last path looked up, the `package.json` in `root_path` after the fallback.

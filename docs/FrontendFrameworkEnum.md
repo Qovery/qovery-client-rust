@@ -4,15 +4,12 @@
 
 | Name | Value |
 |---- | -----|
-| Vite | VITE |
-| CreateReactApp | CREATE_REACT_APP |
-| Nextjs | NEXTJS |
-| Astro | ASTRO |
-| Angular | ANGULAR |
+| React | REACT |
 | Vue | VUE |
-| Nuxt | NUXT |
-| Sveltekit | SVELTEKIT |
-| Gatsby | GATSBY |
+| Svelte | SVELTE |
+| Angular | ANGULAR |
+| Solid | SOLID |
+| Preact | PREACT |
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
