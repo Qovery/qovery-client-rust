@@ -69,6 +69,7 @@
 | SkillView | SKILL_VIEW |
 | IpAllowlistRefused | IP_ALLOWLIST_REFUSED |
 | IpAllowlistWouldRefuse | IP_ALLOWLIST_WOULD_REFUSE |
+| Investigation | INVESTIGATION |
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

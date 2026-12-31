@@ -11,8 +11,8 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// OrganizationEventType : Type of the organization event. - `IP_ALLOWLIST_REFUSED`: requests refused because their API or policy token was used from an address outside its `allowed_cidrs`. - `IP_ALLOWLIST_WOULD_REFUSE`: requests from outside the token's `allowed_cidrs` that Qovery let through, while it runs the check in report-only mode.  Both are recorded at most once an hour for the same token, client address and type, with the number of requests.
-/// Type of the organization event. - `IP_ALLOWLIST_REFUSED`: requests refused because their API or policy token was used from an address outside its `allowed_cidrs`. - `IP_ALLOWLIST_WOULD_REFUSE`: requests from outside the token's `allowed_cidrs` that Qovery let through, while it runs the check in report-only mode.  Both are recorded at most once an hour for the same token, client address and type, with the number of requests.
+/// OrganizationEventType : Type of the organization event. - `IP_ALLOWLIST_REFUSED`: requests refused because their API or policy token was used from an address outside its `allowed_cidrs`. - `IP_ALLOWLIST_WOULD_REFUSE`: requests from outside the token's `allowed_cidrs` that Qovery let through, while it runs the check in report-only mode.  Both are recorded at most once an hour for the same token, client address and type, with the number of requests.  - `INVESTIGATION`: Qovery staff accessed the organization. Written at most once an hour per staff member, organization and endpoint for any staff request into an organization the staff member is not a member of, reads included, and once per staff kubeconfig download. The target is the organization (or the cluster for a kubeconfig download). Its `change` is a JSON object with `action` (`Viewed` or `Changed`), `resource` (what kind of data, in plain words), `method`, `route` (the route template, never a raw path), `hour` (start of the hour, UTC) and `via` (`staff session` or `staff-minted token`).
+/// Type of the organization event. - `IP_ALLOWLIST_REFUSED`: requests refused because their API or policy token was used from an address outside its `allowed_cidrs`. - `IP_ALLOWLIST_WOULD_REFUSE`: requests from outside the token's `allowed_cidrs` that Qovery let through, while it runs the check in report-only mode.  Both are recorded at most once an hour for the same token, client address and type, with the number of requests.  - `INVESTIGATION`: Qovery staff accessed the organization. Written at most once an hour per staff member, organization and endpoint for any staff request into an organization the staff member is not a member of, reads included, and once per staff kubeconfig download. The target is the organization (or the cluster for a kubeconfig download). Its `change` is a JSON object with `action` (`Viewed` or `Changed`), `resource` (what kind of data, in plain words), `method`, `route` (the route template, never a raw path), `hour` (start of the hour, UTC) and `via` (`staff session` or `staff-minted token`).
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum OrganizationEventType {
     #[serde(rename = "CREATE")]
@@ -145,6 +145,8 @@ pub enum OrganizationEventType {
     IpAllowlistRefused,
     #[serde(rename = "IP_ALLOWLIST_WOULD_REFUSE")]
     IpAllowlistWouldRefuse,
+    #[serde(rename = "INVESTIGATION")]
+    Investigation,
 }
 
 impl std::fmt::Display for OrganizationEventType {
@@ -215,6 +217,7 @@ impl std::fmt::Display for OrganizationEventType {
             Self::SkillView => write!(f, "SKILL_VIEW"),
             Self::IpAllowlistRefused => write!(f, "IP_ALLOWLIST_REFUSED"),
             Self::IpAllowlistWouldRefuse => write!(f, "IP_ALLOWLIST_WOULD_REFUSE"),
+            Self::Investigation => write!(f, "INVESTIGATION"),
         }
     }
 }
