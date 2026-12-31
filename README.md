@@ -516,6 +516,8 @@ Class | Method | HTTP request | Description
 *OrganizationAnnotationsGroupApi* | [**get_organization_annotations_group**](docs/OrganizationAnnotationsGroupApi.md#get_organization_annotations_group) | **GET** /organization/{organizationId}/annotationsGroups/{annotationsGroupId} | Get organization annotations group
 *OrganizationAnnotationsGroupApi* | [**get_organization_annotations_group_associated_items**](docs/OrganizationAnnotationsGroupApi.md#get_organization_annotations_group_associated_items) | **GET** /organization/{organizationId}/annotationsGroups/{annotationsGroupId}/associatedItems | Get organization annotations group associated items
 *OrganizationAnnotationsGroupApi* | [**list_organization_annotations_group**](docs/OrganizationAnnotationsGroupApi.md#list_organization_annotations_group) | **GET** /organization/{organizationId}/annotationsGroups | List organization annotations group
+*OrganizationAnomalyApi* | [**get_organization_anomaly**](docs/OrganizationAnomalyApi.md#get_organization_anomaly) | **GET** /organization/{organizationId}/anomaly/{anomalyId} | Get an organization anomaly
+*OrganizationAnomalyApi* | [**list_organization_anomalies**](docs/OrganizationAnomalyApi.md#list_organization_anomalies) | **GET** /organization/{organizationId}/anomaly | List organization anomalies
 *OrganizationApiTokenApi* | [**create_organization_api_token**](docs/OrganizationApiTokenApi.md#create_organization_api_token) | **POST** /organization/{organizationId}/apiToken | Create an organization api token
 *OrganizationApiTokenApi* | [**delete_organization_api_token**](docs/OrganizationApiTokenApi.md#delete_organization_api_token) | **DELETE** /organization/{organizationId}/apiToken/{apiTokenId} | Delete organization api token
 *OrganizationApiTokenApi* | [**list_organization_api_tokens**](docs/OrganizationApiTokenApi.md#list_organization_api_tokens) | **GET** /organization/{organizationId}/apiToken | List organization api tokens
@@ -1475,6 +1477,16 @@ Class | Method | HTTP request | Description
  - [OrganizationAnnotationsGroupEnrichedResponse](docs/OrganizationAnnotationsGroupEnrichedResponse.md)
  - [OrganizationAnnotationsGroupResponse](docs/OrganizationAnnotationsGroupResponse.md)
  - [OrganizationAnnotationsGroupScopeEnum](docs/OrganizationAnnotationsGroupScopeEnum.md)
+ - [OrganizationAnomalyCredentialKind](docs/OrganizationAnomalyCredentialKind.md)
+ - [OrganizationAnomalyKind](docs/OrganizationAnomalyKind.md)
+ - [OrganizationAnomalyPaginatedResponseList](docs/OrganizationAnomalyPaginatedResponseList.md)
+ - [OrganizationAnomalyResponse](docs/OrganizationAnomalyResponse.md)
+ - [OrganizationAnomalyResponseCredential](docs/OrganizationAnomalyResponseCredential.md)
+ - [OrganizationAnomalyResponseFacts](docs/OrganizationAnomalyResponseFacts.md)
+ - [OrganizationAnomalyResponseReviewFilter](docs/OrganizationAnomalyResponseReviewFilter.md)
+ - [OrganizationAnomalyResponseTargetsInner](docs/OrganizationAnomalyResponseTargetsInner.md)
+ - [OrganizationAnomalyResponseWindow](docs/OrganizationAnomalyResponseWindow.md)
+ - [OrganizationAnomalyTone](docs/OrganizationAnomalyTone.md)
  - [OrganizationApiToken](docs/OrganizationApiToken.md)
  - [OrganizationApiTokenCreate](docs/OrganizationApiTokenCreate.md)
  - [OrganizationApiTokenCreateRequest](docs/OrganizationApiTokenCreateRequest.md)

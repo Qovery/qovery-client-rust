@@ -193,6 +193,7 @@ pub mod mcp_servers_api;
 pub mod members_api;
 pub mod organization_account_git_repositories_api;
 pub mod organization_annotations_group_api;
+pub mod organization_anomaly_api;
 pub mod organization_api;
 pub mod organization_api_token_api;
 pub mod organization_cluster_lock_api;
