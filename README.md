@@ -501,6 +501,9 @@ Class | Method | HTTP request | Description
 *MembersApi* | [**post_invite_member**](docs/MembersApi.md#post_invite_member) | **POST** /organization/{organizationId}/inviteMember | Invite someone in the organization
 *MembersApi* | [**post_organization_transfer_ownership**](docs/MembersApi.md#post_organization_transfer_ownership) | **POST** /organization/{organizationId}/transferOwnership | Transfer organization ownership to another user
 *OrganizationApi* | [**track_skill_call**](docs/OrganizationApi.md#track_skill_call) | **POST** /organization/{organizationId}/skill-tracking | Track a skill call
+*OrganizationAccessHistoryApi* | [**list_organization_access_history**](docs/OrganizationAccessHistoryApi.md#list_organization_access_history) | **GET** /organization/{organizationId}/accessHistory | List the organization's access history
+*OrganizationAccessHistoryApi* | [**list_organization_access_history_credentials**](docs/OrganizationAccessHistoryApi.md#list_organization_access_history_credentials) | **GET** /organization/{organizationId}/accessHistory/credentials | List the members and tokens of the organization's access history
+*OrganizationAccessHistoryApi* | [**list_organization_access_history_ip_addresses**](docs/OrganizationAccessHistoryApi.md#list_organization_access_history_ip_addresses) | **GET** /organization/{organizationId}/accessHistory/ipAddresses | List the IP addresses of the organization's access history
 *OrganizationAccountGitRepositoriesApi* | [**get_git_provider_repositories**](docs/OrganizationAccountGitRepositoriesApi.md#get_git_provider_repositories) | **GET** /organization/{organizationId}/account/{gitProviderName}/repository | List repositories from a Git provider
 *OrganizationAccountGitRepositoriesApi* | [**get_git_provider_repository_branches**](docs/OrganizationAccountGitRepositoriesApi.md#get_git_provider_repository_branches) | **GET** /organization/{organizationId}/account/{gitProviderName}/repository/branch | List repository branches from a Git provider
 *OrganizationAccountGitRepositoriesApi* | [**get_organization_bitbucket_repositories**](docs/OrganizationAccountGitRepositoriesApi.md#get_organization_bitbucket_repositories) | **GET** /organization/{organizationId}/account/bitbucket/repository | Get bitbucket repositories of the connected user
@@ -672,6 +675,10 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
+ - [AccessHistoryClientFamily](docs/AccessHistoryClientFamily.md)
+ - [AccessHistoryCredential](docs/AccessHistoryCredential.md)
+ - [AccessHistoryCredentialKind](docs/AccessHistoryCredentialKind.md)
+ - [AccessHistoryIpStatus](docs/AccessHistoryIpStatus.md)
  - [AccountInfo](docs/AccountInfo.md)
  - [AccountInfoEditRequest](docs/AccountInfoEditRequest.md)
  - [AdvancedSettingBooleanTexts](docs/AdvancedSettingBooleanTexts.md)
@@ -1469,6 +1476,11 @@ Class | Method | HTTP request | Description
  - [ObservabilityResourceProfile](docs/ObservabilityResourceProfile.md)
  - [OnPremiseCredentialsRequest](docs/OnPremiseCredentialsRequest.md)
  - [Organization](docs/Organization.md)
+ - [OrganizationAccessHistoryCredentialResponseList](docs/OrganizationAccessHistoryCredentialResponseList.md)
+ - [OrganizationAccessHistoryEntry](docs/OrganizationAccessHistoryEntry.md)
+ - [OrganizationAccessHistoryIpAddress](docs/OrganizationAccessHistoryIpAddress.md)
+ - [OrganizationAccessHistoryIpAddressResponseList](docs/OrganizationAccessHistoryIpAddressResponseList.md)
+ - [OrganizationAccessHistoryResponseList](docs/OrganizationAccessHistoryResponseList.md)
  - [OrganizationAiFeaturesRequest](docs/OrganizationAiFeaturesRequest.md)
  - [OrganizationAllOfOrganizationPlan](docs/OrganizationAllOfOrganizationPlan.md)
  - [OrganizationAnnotationsGroupAssociatedItemsResponseList](docs/OrganizationAnnotationsGroupAssociatedItemsResponseList.md)

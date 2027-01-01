@@ -191,6 +191,7 @@ pub mod lifecycle_template_main_calls_api;
 pub mod llm_providers_api;
 pub mod mcp_servers_api;
 pub mod members_api;
+pub mod organization_access_history_api;
 pub mod organization_account_git_repositories_api;
 pub mod organization_annotations_group_api;
 pub mod organization_anomaly_api;

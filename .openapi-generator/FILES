@@ -3,6 +3,10 @@
 .travis.yml
 Cargo.toml
 README.md
+docs/AccessHistoryClientFamily.md
+docs/AccessHistoryCredential.md
+docs/AccessHistoryCredentialKind.md
+docs/AccessHistoryIpStatus.md
 docs/AccountInfo.md
 docs/AccountInfoApi.md
 docs/AccountInfoEditRequest.md
@@ -878,6 +882,12 @@ docs/ObjectFieldSchemaResponse.md
 docs/ObservabilityResourceProfile.md
 docs/OnPremiseCredentialsRequest.md
 docs/Organization.md
+docs/OrganizationAccessHistoryApi.md
+docs/OrganizationAccessHistoryCredentialResponseList.md
+docs/OrganizationAccessHistoryEntry.md
+docs/OrganizationAccessHistoryIpAddress.md
+docs/OrganizationAccessHistoryIpAddressResponseList.md
+docs/OrganizationAccessHistoryResponseList.md
 docs/OrganizationAccountGitRepositoriesApi.md
 docs/OrganizationAiFeaturesRequest.md
 docs/OrganizationAllOfOrganizationPlan.md
@@ -1341,6 +1351,7 @@ src/apis/llm_providers_api.rs
 src/apis/mcp_servers_api.rs
 src/apis/members_api.rs
 src/apis/mod.rs
+src/apis/organization_access_history_api.rs
 src/apis/organization_account_git_repositories_api.rs
 src/apis/organization_annotations_group_api.rs
 src/apis/organization_anomaly_api.rs
@@ -1376,6 +1387,10 @@ src/apis/terraforms_api.rs
 src/apis/user_sign_up_api.rs
 src/apis/variable_main_calls_api.rs
 src/lib.rs
+src/models/access_history_client_family.rs
+src/models/access_history_credential.rs
+src/models/access_history_credential_kind.rs
+src/models/access_history_ip_status.rs
 src/models/account_info.rs
 src/models/account_info_edit_request.rs
 src/models/advanced_setting_boolean_texts.rs
@@ -2174,6 +2189,11 @@ src/models/object_field_schema_response.rs
 src/models/observability_resource_profile.rs
 src/models/on_premise_credentials_request.rs
 src/models/organization.rs
+src/models/organization_access_history_credential_response_list.rs
+src/models/organization_access_history_entry.rs
+src/models/organization_access_history_ip_address.rs
+src/models/organization_access_history_ip_address_response_list.rs
+src/models/organization_access_history_response_list.rs
 src/models/organization_ai_features_request.rs
 src/models/organization_all_of_organization_plan.rs
 src/models/organization_annotations_group_associated_items_response_list.rs
