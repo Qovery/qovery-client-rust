@@ -41,6 +41,8 @@ pub enum OrganizationEventSubTargetType {
     CloudProviderCredentials,
     #[serde(rename = "CLUSTER_CREDENTIALS")]
     ClusterCredentials,
+    #[serde(rename = "CLUSTER_LOGS")]
+    ClusterLogs,
     #[serde(rename = "CLUSTER_NODE_POOL")]
     ClusterNodePool,
     #[serde(rename = "CLUSTER_ROUTING_TABLE")]
@@ -55,12 +57,18 @@ pub enum OrganizationEventSubTargetType {
     CustomDomain,
     #[serde(rename = "CUSTOM_ROLE")]
     CustomRole,
+    #[serde(rename = "DATABASE_CREDENTIALS")]
+    DatabaseCredentials,
+    #[serde(rename = "DEPLOYMENT_LOGS")]
+    DeploymentLogs,
     #[serde(rename = "DEPLOYMENT_RULE")]
     DeploymentRule,
     #[serde(rename = "DEPLOYMENT_STAGE")]
     DeploymentStage,
     #[serde(rename = "DNS_PROVIDER")]
     DnsProvider,
+    #[serde(rename = "EXTERNAL_SECRETS")]
+    ExternalSecrets,
     #[serde(rename = "GITHUB_APP")]
     GithubApp,
     #[serde(rename = "GIT_REPOSITORY")]
@@ -89,6 +97,8 @@ pub enum OrganizationEventSubTargetType {
     RemoteAccess,
     #[serde(rename = "SECRET")]
     Secret,
+    #[serde(rename = "SERVICE_LOGS")]
+    ServiceLogs,
     #[serde(rename = "SKILL_PRESET")]
     SkillPreset,
     #[serde(rename = "SSO")]
@@ -119,6 +129,7 @@ impl std::fmt::Display for OrganizationEventSubTargetType {
             Self::BlueprintMigration => write!(f, "BLUEPRINT_MIGRATION"),
             Self::CloudProviderCredentials => write!(f, "CLOUD_PROVIDER_CREDENTIALS"),
             Self::ClusterCredentials => write!(f, "CLUSTER_CREDENTIALS"),
+            Self::ClusterLogs => write!(f, "CLUSTER_LOGS"),
             Self::ClusterNodePool => write!(f, "CLUSTER_NODE_POOL"),
             Self::ClusterRoutingTable => write!(f, "CLUSTER_ROUTING_TABLE"),
             Self::Config => write!(f, "CONFIG"),
@@ -126,9 +137,12 @@ impl std::fmt::Display for OrganizationEventSubTargetType {
             Self::CreditCode => write!(f, "CREDIT_CODE"),
             Self::CustomDomain => write!(f, "CUSTOM_DOMAIN"),
             Self::CustomRole => write!(f, "CUSTOM_ROLE"),
+            Self::DatabaseCredentials => write!(f, "DATABASE_CREDENTIALS"),
+            Self::DeploymentLogs => write!(f, "DEPLOYMENT_LOGS"),
             Self::DeploymentRule => write!(f, "DEPLOYMENT_RULE"),
             Self::DeploymentStage => write!(f, "DEPLOYMENT_STAGE"),
             Self::DnsProvider => write!(f, "DNS_PROVIDER"),
+            Self::ExternalSecrets => write!(f, "EXTERNAL_SECRETS"),
             Self::GithubApp => write!(f, "GITHUB_APP"),
             Self::GitRepository => write!(f, "GIT_REPOSITORY"),
             Self::GitToken => write!(f, "GIT_TOKEN"),
@@ -143,6 +157,7 @@ impl std::fmt::Display for OrganizationEventSubTargetType {
             Self::PolicyApiToken => write!(f, "POLICY_API_TOKEN"),
             Self::RemoteAccess => write!(f, "REMOTE_ACCESS"),
             Self::Secret => write!(f, "SECRET"),
+            Self::ServiceLogs => write!(f, "SERVICE_LOGS"),
             Self::SkillPreset => write!(f, "SKILL_PRESET"),
             Self::Sso => write!(f, "SSO"),
             Self::Terraform => write!(f, "TERRAFORM"),

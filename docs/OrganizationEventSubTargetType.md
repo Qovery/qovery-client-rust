@@ -17,6 +17,7 @@
 | BlueprintMigration | BLUEPRINT_MIGRATION |
 | CloudProviderCredentials | CLOUD_PROVIDER_CREDENTIALS |
 | ClusterCredentials | CLUSTER_CREDENTIALS |
+| ClusterLogs | CLUSTER_LOGS |
 | ClusterNodePool | CLUSTER_NODE_POOL |
 | ClusterRoutingTable | CLUSTER_ROUTING_TABLE |
 | Config | CONFIG |
@@ -24,9 +25,12 @@
 | CreditCode | CREDIT_CODE |
 | CustomDomain | CUSTOM_DOMAIN |
 | CustomRole | CUSTOM_ROLE |
+| DatabaseCredentials | DATABASE_CREDENTIALS |
+| DeploymentLogs | DEPLOYMENT_LOGS |
 | DeploymentRule | DEPLOYMENT_RULE |
 | DeploymentStage | DEPLOYMENT_STAGE |
 | DnsProvider | DNS_PROVIDER |
+| ExternalSecrets | EXTERNAL_SECRETS |
 | GithubApp | GITHUB_APP |
 | GitRepository | GIT_REPOSITORY |
 | GitToken | GIT_TOKEN |
@@ -41,6 +45,7 @@
 | PolicyApiToken | POLICY_API_TOKEN |
 | RemoteAccess | REMOTE_ACCESS |
 | Secret | SECRET |
+| ServiceLogs | SERVICE_LOGS |
 | SkillPreset | SKILL_PRESET |
 | Sso | SSO |
 | Terraform | TERRAFORM |

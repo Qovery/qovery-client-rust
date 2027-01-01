@@ -38,6 +38,7 @@ pub struct OrganizationEventResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub sub_target_type: Option<Option<models::OrganizationEventSubTargetType>>,
+    /// JSON-encoded. For `event_type` `READ`, an `OrganizationEventReadChange`.
     #[serde(rename = "change", skip_serializing_if = "Option::is_none")]
     pub change: Option<String>,
     #[serde(rename = "origin", skip_serializing_if = "Option::is_none")]

@@ -47,6 +47,8 @@ pub enum OrganizationEventTargetType {
     Webhook,
     #[serde(rename = "TERRAFORM")]
     Terraform,
+    #[serde(rename = "BUILD")]
+    Build,
 }
 
 impl std::fmt::Display for OrganizationEventTargetType {
@@ -68,6 +70,7 @@ impl std::fmt::Display for OrganizationEventTargetType {
             Self::Project => write!(f, "PROJECT"),
             Self::Webhook => write!(f, "WEBHOOK"),
             Self::Terraform => write!(f, "TERRAFORM"),
+            Self::Build => write!(f, "BUILD"),
         }
     }
 }

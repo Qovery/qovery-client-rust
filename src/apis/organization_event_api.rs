@@ -137,7 +137,7 @@ pub async fn get_organization_event_targets(
     }
 }
 
-/// Get all events inside the organization
+/// Get all events inside the organization.  Events of type `READ` and `SESSION_ENDED` are returned only when `includeAccessEvents` is true, or when `eventType` names one of them.
 pub async fn get_organization_events(
     configuration: &configuration::Configuration,
     organization_id: &str,
@@ -154,6 +154,7 @@ pub async fn get_organization_events(
     origin: Option<models::OrganizationEventOrigin>,
     service_project_id: Option<&str>,
     service_environment_id: Option<&str>,
+    include_access_events: Option<bool>,
 ) -> Result<models::OrganizationEventResponseList, Error<GetOrganizationEventsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_organization_id = organization_id;
@@ -170,6 +171,7 @@ pub async fn get_organization_events(
     let p_query_origin = origin;
     let p_query_service_project_id = service_project_id;
     let p_query_service_environment_id = service_environment_id;
+    let p_query_include_access_events = include_access_events;
 
     let uri_str = format!(
         "{}/organization/{organizationId}/events",
@@ -216,6 +218,9 @@ pub async fn get_organization_events(
     }
     if let Some(ref param_value) = p_query_service_environment_id {
         req_builder = req_builder.query(&[("serviceEnvironmentId", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_include_access_events {
+        req_builder = req_builder.query(&[("includeAccessEvents", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());

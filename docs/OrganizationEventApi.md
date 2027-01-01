@@ -50,10 +50,10 @@ Name | Type | Description  | Required | Notes
 
 ## get_organization_events
 
-> models::OrganizationEventResponseList get_organization_events(organization_id, page_size, from_timestamp, to_timestamp, continue_token, step_back_token, event_type, target_type, target_id, sub_target_type, triggered_by, origin, service_project_id, service_environment_id)
+> models::OrganizationEventResponseList get_organization_events(organization_id, page_size, from_timestamp, to_timestamp, continue_token, step_back_token, event_type, target_type, target_id, sub_target_type, triggered_by, origin, service_project_id, service_environment_id, include_access_events)
 Get all events inside the organization
 
-Get all events inside the organization
+Get all events inside the organization.  Events of type `READ` and `SESSION_ENDED` are returned only when `includeAccessEvents` is true, or when `eventType` names one of them. 
 
 ### Parameters
 
@@ -74,6 +74,7 @@ Name | Type | Description  | Required | Notes
 **origin** | Option<[**OrganizationEventOrigin**](OrganizationEventOrigin.md)> |  |  |
 **service_project_id** | Option<**String**> | The project chosen when filtering on a service type |  |
 **service_environment_id** | Option<**String**> | The environment chosen when filtering on a service type |  |
+**include_access_events** | Option<**bool**> | When false or absent, rows of type `READ` and `SESSION_ENDED` are left out, unless `eventType` names one of them. When true, they are returned with the other rows. Read rows may have gaps while the audit store is unavailable.  |  |[default to false]
 
 ### Return type
 
