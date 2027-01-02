@@ -21,6 +21,7 @@ pub enum ListOrganizationAccessHistoryError {
     Status401(),
     Status403(models::ForbiddenErrorResponse),
     Status404(),
+    Status503(),
     UnknownValue(serde_json::Value),
 }
 
@@ -32,6 +33,7 @@ pub enum ListOrganizationAccessHistoryCredentialsError {
     Status401(),
     Status403(models::ForbiddenErrorResponse),
     Status404(),
+    Status503(),
     UnknownValue(serde_json::Value),
 }
 
@@ -43,6 +45,7 @@ pub enum ListOrganizationAccessHistoryIpAddressesError {
     Status401(),
     Status403(models::ForbiddenErrorResponse),
     Status404(),
+    Status503(),
     UnknownValue(serde_json::Value),
 }
 
